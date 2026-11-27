@@ -47,6 +47,28 @@ ok(b("oak_stairs")?.fullBlock === "no", `橡木楼梯不是完整方块（实际
 ok(b("stone")?.firstVersion?.k === 0, `石头首现 pre-alpha（实际 ${b("stone")?.firstVersion?.id}）`);
 ok(b("obsidian")?.creativeCategory?.length > 0, "黑曜石有创造分类");
 
+// 掉落物：blockDrop 是「自身 / 非自身」的集合（可以两者都有），blockDropList 只放具体掉落物名
+const byName = (n) => blocks.find((x) => x.name === n);
+const grass = byName("草方块");
+ok(
+  Array.isArray(grass?.blockDrop) && grass.blockDrop.includes("自身") && grass.blockDrop.includes("非自身"),
+  `草方块掉落物同时含 自身+非自身（实际 ${JSON.stringify(grass?.blockDrop)}）`
+);
+ok(
+  Array.isArray(grass?.blockDropList) && grass.blockDropList.join() === "泥土",
+  `草方块具体掉落物 = 泥土（实际 ${JSON.stringify(grass?.blockDropList)}）`
+);
+ok(byName("玻璃")?.blockDropList?.length === 0, "玻璃的具体掉落物为空（只掉自身）");
+ok(byName("胡萝卜")?.blockDrop?.join() === "非自身", `胡萝卜只掉非自身（实际 ${JSON.stringify(byName("胡萝卜")?.blockDrop)}）`);
+ok(byName("胡萝卜")?.blockDropList?.join() === "胡萝卜", "胡萝卜具体掉落物 = 胡萝卜");
+ok(byName("刷怪笼")?.blockDrop?.length === 0, "刷怪笼明确不掉落（blockDrop 为空数组，不是未知的 null）");
+const dirtyList = blocks.filter((r) => Array.isArray(r.blockDropList) && r.blockDropList.some((x) => x === "自身" || x === "无"));
+ok(dirtyList.length === 0, `全表具体掉落物里没有「自身/无」（异常 ${dirtyList.length} 条${dirtyList.length ? "：" + dirtyList.slice(0, 5).map((r) => r.name).join("、") : ""}）`);
+const badBin = blocks.filter(
+  (r) => Array.isArray(r.blockDropList) && r.blockDropList.length && !(Array.isArray(r.blockDrop) && r.blockDrop.includes("非自身"))
+);
+ok(badBin.length === 0, `有具体掉落物的行都带「非自身」标记（异常 ${badBin.length} 条）`);
+
 console.log("\n=== 3. 物品 ===");
 const it = (id) => items.find((x) => x.id === id);
 ok(it("ender_pearl")?.stackSize === 16, `末影珍珠堆叠 16（实际 ${it("ender_pearl")?.stackSize}）`);
@@ -101,6 +123,22 @@ for (const [rows, keys, label] of [
 }
 ok(!leftovers.length, `旧口径已清（${leftovers.slice(0, 5).join("、") || "无残留"}）`);
 ok(new Set(allVals(mobs, "spawn")).size >= 8, `生物生成方式词表 ${new Set(allVals(mobs, "spawn")).size} 种`);
+
+// 名字即检索键：同一个名字对应两行不同的东西 = 前端分不清（蛋糕/花盆/炼药锅是同一物品的方块形态，放行）
+const NAME_COLLIDE_OK = new Set(["蛋糕", "花盆", "炼药锅"]);
+for (const [rows, label] of [
+  [blocks, "方块"],
+  [mobs, "生物"],
+  [items, "物品"],
+]) {
+  const by = new Map();
+  for (const r of rows) {
+    if (!by.has(r.name)) by.set(r.name, new Set());
+    by.get(r.name).add((r.enName || "").toLowerCase());
+  }
+  const bad = [...by].filter(([k, s]) => s.size > 1 && !NAME_COLLIDE_OK.has(k)).map(([k, s]) => `${k}(${s.size})`);
+  ok(!bad.length, `${label}名唯一（同名不同物 ${bad.length} 组：${bad.slice(0, 6).join("、") || "无"}）`);
+}
 
 console.log("\n=== 6. 字段覆盖率 ===");
 const cov = (rows, key, label, f) => {

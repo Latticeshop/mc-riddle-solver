@@ -156,33 +156,40 @@
     items: [
       { key: "renewable", label: "可再生性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
       { key: "stackSize", label: "堆叠数量", type: "multi", union: true, opts: ["1", "16", "64"], num: true },
-      { key: "rarity", label: "稀有度", type: "multi", opts: ["普通", "不常见", "稀有", "史诗"] },
+      { key: "rarity", label: "稀有度", type: "multi", opts: ["普通", "不常见", "稀有", "史诗", "混合"] },
       { key: "obtain", label: "获得方式", type: "multi",
         opts: ["合成", "容器战利品", "生物掉落", "村民礼物", "交易", "熔炼", "采矿", "收获", "升级", "生成物品",
-          "破坏", "自然生成", "钓鱼", "以物易物"] },
+          "破坏", "自然生成", "钓鱼", "以物易物", "考古", "创造模式", "签书和羽毛笔", "复制",
+          "食用", "烹饪", "拾取箭矢", "方块掉落", "猫的礼物", "战术钓鱼", "实体掉落", "交互", "耕作"] },
       { key: "usage", label: "用途", type: "multi",
         opts: ["合成材料", "近战攻击", "伤害", "破坏方块耗时", "可附魔", "用于附魔", "燃料", "熔炼材料",
           "修理", "猪灵", "锻造台材料", "酿造材料", "交易", "告示牌", "打蜡", "治疗铁傀儡", "信标",
-          "红石组件", "放置", "行为", "织机材料", "染料", "繁殖", "海龟壳效果", "护甲修饰"] },
-      { key: "inventoryCategory", label: "库存类别", type: "multi", opts: ["材料", "工具与实用物品", "战斗物品", "食物与饮品", "功能性方块", "红石方块"] },
-      { key: "craft", label: "合成方式", type: "multi", opts: ["无", "工作台", "熔炉", "营火", "锻造台"] },
-      { key: "itemDrop", label: "掉落方式", type: "multi", opts: ["容器战利品", "生物掉落", "交易", "无", "钓鱼"] },
+          "红石组件", "放置", "行为", "织机材料", "染料", "繁殖", "海龟壳效果", "护甲修饰",
+          "投掷", "发射器", "食物", "生成小鸡", "生成生物", "幼年生物", "刷怪笼", "讲台", "雕纹书架",
+          "装饰", "犰狳", "保护", "马", "考古", "染色",
+          "运输", "武器", "堆肥", "耕作", "喂养", "驯服", "解锁", "存储", "爆炸", "特殊属性",
+          "鹦鹉", "蘑菇牛", "猫", "海豚", "狼", "防御", "应用图案", "物品展示", "旋转", "荧光物品展示框",
+          "染色护甲", "染色项圈", "给绵羊染色", "染色告示牌", "悦灵复制", "发射烟花", "鞘翅", "弩", "以物易物",
+          "砍伐", "剥树皮", "剪毛", "破坏方块", "狼铠", "点燃", "炼药锅", "用桶捕捉生物", "下坐骑",
+          "拾取物品", "热带鱼桶", "美西螈桶", "蝌蚪桶", "治疗末影龙", "重生末影龙", "光束", "属性"] },
+      { key: "inventoryCategory", label: "库存类别", type: "multi", opts: ["材料", "工具与实用物品", "战斗物品", "食物与饮品", "功能性方块", "红石方块", "生成蛋", "自然方块", "无"] },
+      { key: "craft", label: "合成方式", type: "multi", emptyAs: "无", opts: ["无", "工作台", "熔炉", "营火", "锻造台"] },
+      { key: "itemDrop", label: "掉落方式", type: "multi", emptyAs: "无", opts: ["容器", "生物掉落", "交易", "无", "钓鱼"] },
       { key: "firstVersion", label: "初始版本", type: "ver" },
     ],
     blocks: [
       { key: "renewable", label: "可再生性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
-      { key: "tool", label: "工具", type: "multi", opts: ["任意工具", "镐", "斧头", "铲子", "锄头", "剪刀", "剑", "无"] },
+      { key: "tool", label: "工具", type: "multi", opts: ["任意工具", "镐", "斧头", "铲子", "锄头", "剪刀", "剑", "桶", "无"] },
       { key: "luminance", label: "发光性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
       { key: "fullBlock", label: "完整方块", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
       { key: "blockDrop", label: "掉落物", type: "multi", opts: ["自身", "非自身"] },
-      { key: "blockDropList", label: "具体掉落物", type: "text", hint: "输入掉落物名，如：泥土" },
       { key: "hardness", label: "硬度", type: "num" },
       { key: "transparency", label: "透明性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
       { key: "creativeCategory", label: "创造模式分类", type: "multi",
         opts: ["原材料", "染色方块", "建筑方块", "功能方块", "红石方块", "自然方块", "工具与实用物品", "食物与饮品", "刷怪蛋", "战斗用品", "不在创造物品栏"] },
       { key: "obtain", label: "获取方式", type: "multi", emptyAs: "无",
         opts: ["自然生成", "合成", "种植生长", "容器战利品", "生物产出", "交易", "方块掉落", "方块转化", "切石",
-          "机制生成", "考古", "熔炼", "以物易物", "钓鱼", "繁殖"] },
+          "机制生成", "考古", "熔炼", "以物易物", "钓鱼", "繁殖", "无"] },
       { key: "firstVersion", label: "初始版本", type: "ver" },
     ],
   };
@@ -528,7 +535,7 @@
     if (row.creativeCategory?.length) p.push(row.creativeCategory.join("+"));
     return p.join(" · ");
   }
-  const NAMESRC = { wiki: "中文维基条目", "wiki-langlink": "中文维基跨语言链接", composed: "按材质+类型拼接（待核实）", en: "仅英文名，中文名待补" };
+  const NAMESRC = { wiki: "中文维基条目", "wiki-langlink": "中文维基跨语言链接", composed: "按材质+类型拼接（待核实）", en: "仅英文名，中文名待补", official: "Mojang 官方语言文件" };
 
   function detailRow(label, text, hit) {
     const kv = el("div", "kv" + (hit ? " hit" : ""));
