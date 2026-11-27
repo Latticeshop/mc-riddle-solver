@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1f24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MC 猜谜解析器</title>
+<style>
+  :root{
+    --bg:#14171a; --panel:#1e2329; --panel2:#262c33; --line:#333b44;
+    --fg:#e8edf2; --dim:#9aa7b4; --accent:#5ec26a; --accent2:#3d9be9;
+    --warn:#e0b341; --r:12px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  header{position:sticky;top:0;z-index:20;background:rgba(20,23,26,.95);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .hd{display:flex;align-items:baseline;gap:8px;padding:9px 12px 7px}
+  .hd h1{font-size:16px;margin:0;font-weight:600;flex:1}
+  .hd .meta{font-size:11px;color:var(--dim)}
+  .tabs{display:flex;gap:6px;padding:0 10px 9px}
+  .tabs button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);color:var(--dim);font-size:14px;font-weight:600}
+  .tabs button.on{background:var(--accent);border-color:var(--accent);color:#08130a}
+  main{padding:8px 10px 4px}
+  section.dim{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+    margin-bottom:7px;padding:8px 10px 10px}
+  .dimhead{display:flex;align-items:center;gap:8px;min-height:26px;margin-bottom:4px}
+  .dimhead .name{font-weight:600;font-size:14px;white-space:nowrap}
+  .dimhead .state{font-size:12px;color:var(--dim);margin-left:auto;text-align:right;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+  .dimhead .state.set{color:var(--accent)}
+  .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);
+    color:var(--fg);font-size:13px;line-height:1.2}
+  .chip.on{background:var(--accent2);border-color:var(--accent2);color:#04121d;font-weight:600}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
+  .seg button{padding:8px 12px;border:0;background:var(--panel2);color:var(--dim);font-size:13px}
+  .seg button.on{background:var(--accent2);color:#04121d;font-weight:600}
+  input[type=number],input[type=text],select{background:var(--panel2);border:1px solid var(--line);
+    color:var(--fg);border-radius:9px;padding:8px 9px;font-size:14px;min-width:0}
+  input[type=number]{width:78px;text-align:center}
+  select{max-width:100%}
+  select.ver{flex:1 1 0;min-width:0}
+  .dash{color:var(--dim);flex:none}
+  .lbl{font-size:12px;color:var(--dim);flex:none}
+  footer{position:fixed;left:0;right:0;bottom:0;z-index:30;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(20,23,26,0),rgba(20,23,26,.97) 30%)}
+  .actions{display:flex;gap:8px}
+  .actions button{padding:12px 10px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--fg);font-size:15px;font-weight:600}
+  .actions .go{flex:1;background:var(--accent);border-color:var(--accent);color:#08130a}
+  .actions .reset{width:84px}
+  .count{font-size:12px;color:var(--dim);text-align:center;padding-bottom:5px;min-height:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+    margin-bottom:7px;overflow:hidden}
+  .card>.ch{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}
+  .card .nm{font-weight:600;white-space:nowrap}
+  .card .sub{font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+  .card>.cb{display:none;border-top:1px solid var(--line);padding:8px 12px;font-size:13px}
+  .card.open>.cb{display:block}
+  .kv{display:flex;gap:8px;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .kv:last-child{border-bottom:0}
+  .kv .k{color:var(--dim);min-width:92px;flex:none}
+  .kv .v{flex:1;word-break:break-all}
+  .kv.hit .v{color:var(--accent);font-weight:600}
+  .miss{color:var(--warn)}
+  .empty{padding:22px 12px;text-align:center;color:var(--dim);font-size:14px;line-height:1.9}
+  .tag{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--panel2);
+    border:1px solid var(--line);font-size:11px;flex:none}
+  .tag.warn{border-color:var(--warn);color:var(--warn)}
+  .note{font-size:12px;color:var(--dim);padding:5px 2px}
+  .ed{margin-top:8px}
+  .ed textarea{width:100%;min-height:170px;background:#0f1215;color:#cfe3d0;border:1px solid var(--line);
+    border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+  .ed .bar{display:flex;gap:8px;margin-top:8px}
+  .ed .bar button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg)}
+  .ed .bar .prim{background:var(--accent);border-color:var(--accent);color:#08130a;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <h1>MC 猜谜解析器</h1>
+    <span class="meta" id="metaInfo"></span>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-tab="mobs" class="on">猜生物</button>
+    <button data-tab="items">猜物品</button>
+    <button data-tab="blocks">猜方块</button>
+    <button data-tab="data">数据</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="count" id="countBar"></div>
+  <div class="actions">
+    <button class="reset" id="btnReset">重置</button>
+    <button class="go" id="btnRun">分析</button>
+  </div>
+</footer>
+
+<script id="mcs-data" type="application/json">__MCS_DATA__</script>
+<script>
+(() => {
+  "use strict";
+  const boot = JSON.parse(document.getElementById("mcs-data").textContent || "{}");
+  const DATA = {
+    versions: boot.versions || [],
+    mobs: boot.mobs || [],
+    items: boot.items || [],
+    blocks: boot.blocks || [],
+    meta: boot.meta || {},
+  };
+  const VER = DATA.versions;
+  const verByK = new Map(VER.map(v => [v.k, v]));
+  // 显示名与答案口径对齐：Alpha v1.0.1 → Alpha 1.0.1
+  const cleanLabel = s => String(s).replace(/^Alpha v/, "Alpha ").replace(/^Beta v/, "Beta ");
+  const verLabel = k => (k == null ? "?" : cleanLabel(verByK.get(k)?.label ?? String(k)));
+  // 只列出「数据里真的出现过」的版本，避免几十个空选项
+  const usedKCache = {};
+  function versionsFor(tab) {
+    if (usedKCache[tab]) return usedKCache[tab];
+    const ks = new Set();
+    for (const row of DATA[tab] || []) {
+      const k = row.firstVersion?.k;
+      if (k != null) ks.add(k);
+    }
+    usedKCache[tab] = VER.filter(v => ks.has(v.k));
+    return usedKCache[tab];
+  }
+
+  // ---------- 维度 ----------
+  // type: num=数字(区间/精确值)  multi=多选标签  ver=版本(区间/精确版本)
+  // 选项词表 = tests/reference.mjs 真实答案里出现过的全部取值（同类命名已统一：
+  //   食物与饮品 / 红石方块 / 容器战利品 / 熔炼 / 可附魔 / 破坏方块耗时），数据必须用同一套词。
+  // 维度顺序 = 答案表的列顺序。
+  const DIMS = {
+    mobs: [
+      { key: "health", label: "生命值", type: "num", rangeKey: "healthRange" },
+      { key: "behavior", label: "行为", type: "multi", opts: ["敌对", "中立", "被动", "防御"] },
+      { key: "spawn", label: "生成方式", type: "multi",
+        opts: ["生物群系", "繁殖", "方块", "转换", "生成结构", "闪电", "骑乘", "增援", "主世界"] },
+      { key: "category", label: "分类", type: "multi", opts: ["无", "动物", "亡灵", "节肢动物", "水生", "傀儡", "灾厄村民"], emptyAs: "无" },
+      { key: "height", label: "高度（格）", type: "num" },
+      { key: "firstVersion", label: "初始版本", type: "ver" },
+    ],
+    items: [
+      { key: "renewable", label: "可再生性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
+      { key: "stackSize", label: "堆叠数量", type: "multi", union: true, opts: ["1", "16", "64"], num: true },
+      { key: "rarity", label: "稀有度", type: "multi", opts: ["普通", "不常见", "稀有", "史诗"] },
+      { key: "obtain", label: "获得方式", type: "multi",
+        opts: ["合成", "容器战利品", "生物掉落", "村民礼物", "交易", "熔炼", "采矿", "收获", "升级", "生成物品",
+          "破坏", "自然生成", "钓鱼", "以物易物"] },
+      { key: "usage", label: "用途", type: "multi",
+        opts: ["合成材料", "近战攻击", "伤害", "破坏方块耗时", "可附魔", "用于附魔", "燃料", "熔炼材料",
+          "修理", "猪灵", "锻造台材料", "酿造材料", "交易", "告示牌", "打蜡", "治疗铁傀儡", "信标",
+          "红石组件", "放置", "行为", "织机材料", "染料", "繁殖", "海龟壳效果", "护甲修饰"] },
+      { key: "inventoryCategory", label: "库存类别", type: "multi", opts: ["材料", "工具与实用物品", "战斗物品", "食物与饮品", "功能性方块", "红石方块"] },
+      { key: "craft", label: "合成方式", type: "multi", opts: ["无", "工作台", "熔炉", "营火", "锻造台"] },
+      { key: "itemDrop", label: "掉落方式", type: "multi", opts: ["容器战利品", "生物掉落", "交易", "无", "钓鱼"] },
+      { key: "firstVersion", label: "初始版本", type: "ver" },
+    ],
+    blocks: [
+      { key: "renewable", label: "可再生性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
+      { key: "tool", label: "工具", type: "multi", opts: ["任意工具", "镐", "斧头", "铲子", "锄头", "剪刀", "剑", "无"] },
+      { key: "luminance", label: "发光性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
+      { key: "fullBlock", label: "完整方块", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
+      { key: "blockDrop", label: "掉落物", type: "multi", opts: ["自身", "非自身"] },
+      { key: "blockDropList", label: "具体掉落物", type: "text", hint: "输入掉落物名，如：泥土" },
+      { key: "hardness", label: "硬度", type: "num" },
+      { key: "transparency", label: "透明性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
+      { key: "creativeCategory", label: "创造模式分类", type: "multi",
+        opts: ["原材料", "染色方块", "建筑方块", "功能方块", "红石方块", "自然方块", "工具与实用物品", "食物与饮品", "刷怪蛋", "战斗用品", "不在创造物品栏"] },
+      { key: "obtain", label: "获取方式", type: "multi", emptyAs: "无",
+        opts: ["自然生成", "合成", "种植生长", "容器战利品", "生物产出", "交易", "方块掉落", "方块转化", "切石",
+          "机制生成", "考古", "熔炼", "以物易物", "钓鱼", "繁殖"] },
+      { key: "firstVersion", label: "初始版本", type: "ver" },
+    ],
+  };
+
+  const state = { tab: "mobs", conds: { mobs: {}, items: {}, blocks: {} }, results: null };
+  const condOf = tab => (state.conds[tab] ||= {});
+
+  // ---------- 本机校正 ----------
+  const OV_KEY = "mcsolver.overrides.v1";
+  let overrides = {};
+  try { overrides = JSON.parse(localStorage.getItem(OV_KEY) || "{}"); } catch { overrides = {}; }
+  function applyOverrides() {
+    for (const kind of ["mobs", "items", "blocks"]) {
+      const ov = overrides[kind];
+      if (!ov) continue;
+      for (const row of DATA[kind]) {
+        const patch = ov[row.id];
+        if (patch) Object.assign(row, patch);
+      }
+    }
+  }
+  const saveOverrides = () => { try { localStorage.setItem(OV_KEY, JSON.stringify(overrides)); } catch {} };
+  applyOverrides();
+
+  // ---------- 小工具 ----------
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  const num = v => (v === "" || v == null || Number.isNaN(Number(v)) ? null : Number(v));
+  const rowArray = (row, d) => {
+    let v = row[d.key];
+    if (v == null) return null;
+    if (!Array.isArray(v)) v = [v];
+    if (d.map) v = v.map(x => d.map[x] ?? x);
+    if (!v.length && d.emptyAs) v = [d.emptyAs];
+    if (d.num) v = v.map(String);
+    return v;
+  };
+  // 维度显示顺序（物品按答案表列序，其余保持）
+  {
+    const ORDER = {
+      items: ["renewable", "stackSize", "rarity", "obtain", "usage", "inventoryCategory", "craft", "itemDrop", "firstVersion"],
+    };
+    for (const t of Object.keys(ORDER)) {
+      const ord = ORDER[t];
+      DIMS[t].sort((a, b) => {
+        const ia = ord.indexOf(a.key), ib = ord.indexOf(b.key);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+    }
+  }
+  const dimState = (tab, d) => {
+    const c = condOf(tab);
+    return (c[d.key] ||= d.type === "multi" ? { values: [] } : d.type === "text" ? { text: "" } : { mode: "range", lo: null, hi: null, v: null });
+  };
+
+  // ---------- 匹配 ----------
+  // 数字：区间=开区间（不含端点），精确值=相等。区间型数据（如羊驼 15~30）按重叠判定。
+  function matchNum(c, row, d) {
+    if (c.mode === "exact") {
+      const V = c.v;
+      if (V == null) return { ok: true, skip: true };
+      const raw = row[d.key];
+      if (raw == null) return { ok: false, missing: true };
+      const rng = d.rangeKey ? row[d.rangeKey] : null;
+      if (Array.isArray(rng) && rng.length === 2) return { ok: V >= rng[0] && V <= rng[1] };
+      return { ok: raw === V };
+    }
+    const lo = c.lo, hi = c.hi;
+    if (lo == null && hi == null) return { ok: true, skip: true };
+    const raw = row[d.key];
+    if (raw == null) return { ok: false, missing: true };
+    let rlo = raw, rhi = raw;
+    const rng = d.rangeKey ? row[d.rangeKey] : null;
+    if (Array.isArray(rng) && rng.length === 2) { rlo = rng[0]; rhi = rng[1]; }
+    if (lo != null && !(rhi > lo)) return { ok: false };
+    if (hi != null && !(rlo < hi)) return { ok: false };
+    return { ok: true };
+  }
+  // 多选：必须**同时包含**所有选中的标签（选几项就得占几项）；
+  // 结果再按「准确包含」排序——多余标签越少越靠前（标签集合正好等于所选者第一）
+  function matchMulti(c, row, d) {
+    const vals = rowArray(row, d);
+    if (vals == null) return { ok: false, missing: true };
+    if (!c.values.length) return { ok: true, skip: true };
+    const set = new Set(vals.map(String));
+    const matched = c.values.filter(w => set.has(w)).length;
+    // union：勾多项表示「任一项命中即可」（堆叠数量 1+16 → 1 或 16）
+    const ok = d.union ? matched > 0 : matched === c.values.length;
+    return { ok, matched, extra: set.size - matched };
+  }
+  // 文本：数据是数组（如 blockDropList），命中任一元素包含关键词即可
+  function matchText(c, row, d) {
+    const q = (c.text || "").trim();
+    if (!q) return { ok: true, skip: true };
+    const v = row[d.key];
+    if (v == null) return { ok: false, missing: true };
+    const vals = (Array.isArray(v) ? v : [v]).map(String);
+    return { ok: vals.some(x => x.includes(q)) };
+  }
+  // 版本：区间=开区间，精确版本=相等
+  function matchVer(c, row) {
+    const k = row.firstVersion?.k;
+    if (k == null) return { ok: false, missing: true };
+    if (c.mode === "exact") {
+      if (c.v == null) return { ok: true, skip: true };
+      return { ok: k === c.v };
+    }
+    if (c.lo == null && c.hi == null) return { ok: true, skip: true };
+    if (c.lo != null && !(k > c.lo)) return { ok: false };
+    if (c.hi != null && !(k < c.hi)) return { ok: false };
+    return { ok: true };
+  }
+  const isUnknown = (c, d) => {
+    if (!c) return true;
+    if (d.type === "multi") return !c.values.length;
+    if (d.type === "text") return !(c.text || "").trim();
+    if (c.mode === "exact") return c.v == null;
+    return c.lo == null && c.hi == null;
+  };
+
+  function runAnalysis(tab) {
+    const dims = DIMS[tab], rows = DATA[tab] || [], conds = condOf(tab);
+    const hits = [];
+    let missCount = 0;
+    for (const row of rows) {
+      let ok = true, miss = false, score = 0;
+      for (const d of dims) {
+        const c = conds[d.key];
+        if (isUnknown(c, d)) continue;
+        const r = d.type === "num" ? matchNum(c, row, d)
+          : d.type === "multi" ? matchMulti(c, row, d)
+          : d.type === "text" ? matchText(c, row, d)
+          : matchVer(c, row);
+        if (r.missing) miss = true;
+        if (!r.ok) { ok = false; break; }
+        if (d.type === "multi") score += r.matched * 10 - r.extra;
+      }
+      if (ok) hits.push({ row, score, i: hits.length });
+      else if (miss) missCount++;
+    }
+    // 「准确包含的优先」：命中标签多、多余标签少的排前面，同分保持原顺序
+    hits.sort((a, b) => (b.score - a.score) || (a.i - b.i));
+    state.results = { tab, hits: hits.map(x => x.row), total: rows.length, missCount };
+    renderResults();
+  }
+
+  // ---------- 条件摘要 ----------
+  function summarize(tab) {
+    const out = [];
+    for (const d of DIMS[tab]) {
+      const c = condOf(tab)[d.key];
+      if (!c || isUnknown(c, d)) continue;
+      if (d.type === "multi") {
+        const more = c.values.length > 1 ? "（全含）" : "";
+        out.push({ key: d.key, label: d.label, text: c.values.join("+") + more });
+      }
+      else if (d.type === "text") out.push({ key: d.key, label: d.label, text: `含「${c.text.trim()}」` });
+      else if (c.mode === "exact") out.push({ key: d.key, label: d.label, text: `= ${d.type === "ver" ? verLabel(c.v) : c.v}` });
+      else {
+        const a = c.lo == null ? "…" : (d.type === "ver" ? verLabel(c.lo) : c.lo);
+        const b = c.hi == null ? "…" : (d.type === "ver" ? verLabel(c.hi) : c.hi);
+        out.push({ key: d.key, label: d.label, text: `(${a} ~ ${b})` });
+      }
+    }
+    return out;
+  }
+  function refreshSummaries() {
+    const tab = state.tab;
+    if (tab === "data") return;
+    const sum = summarize(tab);
+    for (const sec of document.querySelectorAll("section.dim")) {
+      const key = sec.dataset.key;
+      const badge = sec.querySelector(".state");
+      const hit = sum.find(s => s.key === key);
+      badge.textContent = hit ? hit.text : "未填";
+      badge.classList.toggle("set", !!hit);
+    }
+    const bar = document.getElementById("countBar");
+    bar.textContent = sum.length ? `${sum.length} 项条件：${sum.map(s => `${s.label} ${s.text}`).join("，")}` : "所有维度都未填 → 分析列出全部条目";
+  }
+
+  // ---------- 控件：分段按钮 ----------
+  function seg(items, current, onPick) {
+    const box = el("div", "seg");
+    for (const [val, lab] of items) {
+      const b = el("button", val === current ? "on" : "", lab);
+      b.onclick = () => onPick(val, box);
+      box.append(b);
+    }
+    return box;
+  }
+
+  // ---------- 控件：数字 ----------
+  function numControl(tab, d) {
+    const c = dimState(tab, d);
+    const line = el("div", "row");
+    let fields = null;
+    const rebuild = () => {
+      if (fields) fields.remove();
+      fields = el("div", "row");
+      fields.style.flex = "1 1 auto";
+      if (c.mode === "exact") {
+        const i = el("input"); i.type = "number"; i.inputMode = "decimal"; i.placeholder = "精确值";
+        if (c.v != null) i.value = String(c.v);
+        i.oninput = () => { c.v = num(i.value); onEditState(); };
+        fields.append(i);
+      } else {
+        const lo = el("input"); lo.type = "number"; lo.inputMode = "decimal"; lo.placeholder = "下限";
+        if (c.lo != null) lo.value = String(c.lo);
+        lo.oninput = () => { c.lo = num(lo.value); onEditState(); };
+        const hi = el("input"); hi.type = "number"; hi.inputMode = "decimal"; hi.placeholder = "上限";
+        if (c.hi != null) hi.value = String(c.hi);
+        hi.oninput = () => { c.hi = num(hi.value); onEditState(); };
+        fields.append(lo, el("span", "dash", "—"), hi);
+      }
+      line.append(fields);
+    };
+    line.append(seg([["range", "区间"], ["exact", "精确值"]], c.mode, (v, box) => {
+      c.mode = v;
+      for (const b of box.children) b.classList.toggle("on", b.textContent === (v === "range" ? "区间" : "精确值"));
+      rebuild();
+      onEditState();
+    }));
+    rebuild();
+    return line;
+  }
+
+  // ---------- 控件：多选标签 ----------
+  function multiControl(tab, d) {
+    const c = dimState(tab, d);
+    const row = el("div", "row");
+    for (const o of d.opts) {
+      const b = el("button", "chip" + (c.values.includes(o) ? " on" : ""), o);
+      b.onclick = () => {
+        const i = c.values.indexOf(o);
+        if (i >= 0) c.values.splice(i, 1);
+        else c.values.push(o);
+        b.classList.toggle("on", i < 0);
+        onEditState();
+      };
+      row.append(b);
+    }
+    return row;
+  }
+
+  // ---------- 控件：关键词 ----------
+  function textControl(tab, d) {
+    const c = dimState(tab, d);
+    const row = el("div", "row");
+    const i = el("input");
+    i.type = "text";
+    i.placeholder = d.hint || "关键词";
+    i.value = c.text || "";
+    i.style.flex = "1 1 auto";
+    i.oninput = () => { c.text = i.value; onEditState(); };
+    row.append(i);
+    return row;
+  }
+
+  // ---------- 控件：版本 ----------
+  function mkVerSelect(placeholder, tab) {
+    const s = el("select", "ver");
+    const ph = el("option", null, placeholder);
+    ph.value = "";
+    s.append(ph);
+    let group = null, og = null;
+    for (const v of versionsFor(tab)) {
+      if (v.group !== group) {
+        group = v.group;
+        og = el("optgroup");
+        og.label = cleanLabel(v.group);
+        s.append(og);
+      }
+      const o = el("option", null, verLabel(v.k));
+      o.value = String(v.k);
+      og.append(o);
+    }
+    s.value = "";
+    return s;
+  }
+  function verControl(tab, d) {
+    const c = dimState(tab, d);
+    const line = el("div", "row");
+    const segEl = seg([["range", "区间"], ["exact", "精确版本"]], c.mode, (v, box) => {
+      c.mode = v;
+      for (const b of box.children) b.classList.toggle("on", b.textContent === (v === "range" ? "区间" : "精确版本"));
+      build();
+      onEditState();
+    });
+    line.append(segEl);
+    const build = () => {
+      for (const n of [...line.querySelectorAll("select")]) n.remove();
+      for (const n of [...line.querySelectorAll(".dash,.lbl")]) n.remove();
+      if (c.mode === "exact") {
+        const s = mkVerSelect("选择版本", tab);
+        if (c.v != null) s.value = String(c.v);
+        s.onchange = () => { c.v = num(s.value); onEditState(); };
+        line.append(s);
+      } else {
+        const s1 = mkVerSelect("下限版本", tab);
+        const s2 = mkVerSelect("上限版本", tab);
+        if (c.lo != null) s1.value = String(c.lo);
+        if (c.hi != null) s2.value = String(c.hi);
+        s1.onchange = () => { c.lo = num(s1.value); onEditState(); };
+        s2.onchange = () => { c.hi = num(s2.value); onEditState(); };
+        line.append(s1, el("span", "dash", "—"), s2);
+      }
+    };
+    build();
+    return line;
+  }
+
+  // ---------- 编辑后：清空结果、刷新摘要 ----------
+  function onEditState() {
+    if (state.results) {
+      state.results = null;
+      const r = document.getElementById("results");
+      if (r) r.remove();
+    }
+    refreshSummaries();
+  }
+
+  // ---------- 结果 ----------
+  function brief(row, tab) {
+    if (tab === "mobs") {
+      const p = [];
+      if (row.health != null) p.push(`生命 ${Array.isArray(row.healthRange) ? `${row.healthRange[0]}~${row.healthRange[1]}` : row.health}`);
+      if (row.behavior?.length) p.push(row.behavior.join("+"));
+      if (row.category?.length) p.push(row.category.join("+"));
+      return p.join(" · ");
+    }
+    if (tab === "items") {
+      const p = [];
+      if (row.stackSize != null) p.push(`堆叠 ${row.stackSize}`);
+      if (row.rarity && row.rarity !== "普通") p.push(row.rarity);
+      if (row.inventoryCategory?.length) p.push(row.inventoryCategory.slice(0, 2).join("+"));
+      if (row.craft?.length && row.craft[0] !== "无") p.push(row.craft.includes("工作台") || row.craft.includes("工作台（无序）") ? "工作台" : row.craft.join("+"));
+      return p.join(" · ");
+    }
+    const p = [];
+    if (row.hardness != null) p.push(`硬度 ${row.hardness}`);
+    if (row.tool?.length) p.push(row.tool.join("+"));
+    if (row.luminance === "yes") p.push("发光");
+    if (row.creativeCategory?.length) p.push(row.creativeCategory.join("+"));
+    return p.join(" · ");
+  }
+  const NAMESRC = { wiki: "中文维基条目", "wiki-langlink": "中文维基跨语言链接", composed: "按材质+类型拼接（待核实）", en: "仅英文名，中文名待补" };
+
+  function detailRow(label, text, hit) {
+    const kv = el("div", "kv" + (hit ? " hit" : ""));
+    kv.append(el("div", "k", label), el("div", "v", text));
+    return kv;
+  }
+  function dimText(row, d) {
+    if (d.type === "ver") {
+      const fv = row.firstVersion || {};
+      if (fv.k == null) return "未知";
+      const lab = verLabel(fv.k);
+      return fv.raw && fv.raw !== lab ? `${lab}（wiki 记录：${fv.raw}）` : lab;
+    }
+    if (d.type === "num") {
+      const rng = d.rangeKey ? row[d.rangeKey] : null;
+      if (row[d.key] == null) return "未知";
+      return Array.isArray(rng) ? `${rng[0]} ~ ${rng[1]}` : String(row[d.key]);
+    }
+    if (d.type === "text") {
+      const v = row[d.key];
+      if (v == null) return "未知";
+      const arr = (Array.isArray(v) ? v : [v]).filter(Boolean);
+      return arr.length ? arr.join("、") : "—";
+    }
+    const arr = rowArray(row, d);
+    if (arr == null) return "未知";
+    return arr.length ? arr.join("、") : "—";
+  }
+
+  function renderResults() {
+    document.getElementById("results")?.remove();
+    const r = state.results;
+    if (!r || r.tab !== state.tab) return;
+    const wrap = el("div");
+    wrap.id = "results";
+    const head = el("div", "note");
+    head.innerHTML = `命中 <b style="color:var(--accent)">${r.hits.length}</b> / 共 ${r.total} 条`
+      + (r.missCount ? `　<span class="miss">（另有 ${r.missCount} 条因该维度数据缺失被排除）</span>` : "");    wrap.append(head);
+    if (!r.hits.length) {
+      const multiMany = DIMS[state.tab].some(d => d.type === "multi" && (condOf(state.tab)[d.key]?.values?.length ?? 0) > 1);
+      const e = el("div", "empty");
+      e.innerHTML = "没有命中。<br>"
+        + (multiMany ? "多选维度是「必须同时包含」，去掉一个试试；" : "")
+        + "也可以把数字维度从区间改成「精确值」看看。";
+      wrap.append(e);
+    }
+    const dims = DIMS[state.tab];
+    for (const row of r.hits.slice(0, 300)) {
+      const card = el("div", "card");
+      const ch = el("div", "ch");
+      ch.append(el("div", "nm", row.name || row.id), el("div", "sub", brief(row, state.tab)));
+      if (row.nameSrc === "en") ch.append(el("span", "tag warn", "英文名"));
+      else if (row.nameSrc === "composed") ch.append(el("span", "tag", "拼名"));
+      if (row.firstVersion?.k == null) ch.append(el("span", "tag warn", "版本缺"));
+      const cb = el("div", "cb");
+      cb.append(detailRow("ID", row.id ?? "—"));
+      cb.append(detailRow("英文名", row.enName ?? "—"));
+      for (const d of dims) {
+        const c = condOf(state.tab)[d.key];
+        cb.append(detailRow(d.label, dimText(row, d), !isUnknown(c, d)));
+      }
+      cb.append(detailRow("名字来源", NAMESRC[row.nameSrc] ?? row.nameSrc ?? "—"));
+      ch.onclick = () => card.classList.toggle("open");
+      card.append(ch, cb);
+      wrap.append(card);
+    }
+    if (r.hits.length > 300) wrap.append(el("div", "note", `（只显示前 300 条，共 ${r.hits.length} 条）`));
+    document.getElementById("app").append(wrap);
+  }
+
+  // ---------- 数据页 ----------
+  function renderDataTab() {
+    const wrap = el("div");
+    const m = DATA.meta || {};
+    wrap.append(el("div", "note",
+      `基准版本 ${m.baseVersion ?? "?"} · 版本表最新 ${m.latestVersion ?? "?"} · 生成于 ${(m.generatedAt || "").slice(0, 19).replace("T", " ")}`));
+    for (const [k, lab] of [["mobs", "生物"], ["items", "物品"], ["blocks", "方块"]]) {
+      const arr = DATA[k] || [];
+      const okFirst = arr.filter(r => r.firstVersion?.k != null).length;
+      const zh = arr.filter(r => r.nameSrc === "wiki" || r.nameSrc === "wiki-langlink").length;
+      const composed = arr.filter(r => r.nameSrc === "composed").length;
+      const en = arr.filter(r => r.nameSrc === "en").length;
+      const card = el("div", "card");
+      const ch = el("div", "ch");
+      ch.append(el("div", "nm", lab), el("div", "sub", `${arr.length} 条`));
+      const cb = el("div", "cb");
+      cb.append(detailRow("首现版本", `${okFirst} / ${arr.length}`));
+      cb.append(detailRow("中文名(维基)", `${zh} / ${arr.length}`));
+      cb.append(detailRow("拼名", `${composed}`));
+      cb.append(detailRow("仅英文名", `${en}（条目里打「英文名」标）`));
+      ch.onclick = () => card.classList.toggle("open");
+      card.append(ch, cb);
+      wrap.append(card);
+    }
+    const card = el("div", "card");
+    const ch = el("div", "ch");
+    ch.append(el("div", "nm", "校正数据"), el("div", "sub", "实测后在这里改"));
+    const cb = el("div", "cb ed");
+    const ta = el("textarea");
+    ta.value = JSON.stringify(overrides, null, 2);
+    const bar = el("div", "bar");
+    const b1 = el("button", "prim", "保存到本机");
+    const b2 = el("button", null, "导出 JSON");
+    const b3 = el("button", null, "清空覆盖");
+    bar.append(b1, b2, b3);
+    const tip = el("div", "note", '格式：{ "mobs": { "llama": { "behavior": ["中立","敌对"] } } }　保存后立即生效。');
+    b1.onclick = () => {
+      try {
+        overrides = JSON.parse(ta.value || "{}");
+        saveOverrides();
+        for (const kind of ["mobs", "items", "blocks"]) {
+          for (const row of DATA[kind]) {
+            const patch = overrides[kind]?.[row.id];
+            if (patch) Object.assign(row, patch);
+          }
+        }
+        state.results = null;
+        render();
+      } catch (e) { alert("JSON 解析失败：" + e.message); }
+    };
+    b2.onclick = () => {
+      const blob = new Blob([JSON.stringify(overrides, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mcsolver-overrides.json";
+      a.click();
+    };
+    b3.onclick = () => { if (confirm("清空所有本机校正？")) { overrides = {}; saveOverrides(); location.reload(); } };
+    cb.append(ta, bar, tip);
+    ch.onclick = () => card.classList.toggle("open");
+    card.append(ch, cb);
+    wrap.append(card);
+    return wrap;
+  }
+
+  // ---------- 主渲染 ----------
+  const app = document.getElementById("app");
+  function render() {
+    app.innerHTML = "";
+    for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.tab === state.tab);
+    document.getElementById("metaInfo").textContent =
+      `基准 ${DATA.meta?.baseVersion ?? "?"} · ${VER.length} 版本`;
+    if (state.tab === "data") {
+      app.append(renderDataTab());
+      document.getElementById("countBar").textContent = "";
+      return;
+    }
+    for (const d of DIMS[state.tab]) {
+      const sec = el("section", "dim");
+      sec.dataset.key = d.key;
+      const head = el("div", "dimhead");
+      head.append(el("span", "name", d.label), el("span", "state", "未填"));
+      sec.append(head);
+      if (d.type === "num") sec.append(numControl(state.tab, d));
+      else if (d.type === "multi") sec.append(multiControl(state.tab, d));
+      else if (d.type === "text") sec.append(textControl(state.tab, d));
+      else sec.append(verControl(state.tab, d));
+      app.append(sec);
+    }
+    refreshSummaries();
+    renderResults();
+  }
+
+  document.getElementById("tabs").onclick = e => {
+    const b = e.target.closest("button[data-tab]");
+    if (!b) return;
+    state.tab = b.dataset.tab;
+    state.results = null;
+    render();
+    window.scrollTo({ top: 0 });
+  };
+  document.getElementById("btnRun").onclick = () => {
+    if (state.tab === "data") { render(); return; }
+    runAnalysis(state.tab);
+    document.getElementById("results")?.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  document.getElementById("btnReset").onclick = () => {
+    state.conds[state.tab] = {};
+    state.results = null;
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

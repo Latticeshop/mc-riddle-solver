@@ -1,0 +1,2693 @@
+{
+	"generatedAt": "2026-11-27T10:27:05.415Z",
+	"sources": {
+		"numbers": "minecraft-data（游戏本体导出；npm 包 minecraft-data@3.119.0，经 unpkg 获取）",
+		"names": "zh.minecraft.wiki 导航框",
+		"taxonomy": "minecraft.wiki 分类（Undead/Arthropod/Aquatic/Golem/Illager/Animal mobs、Renewable resources、Resources with invalid renewability）",
+		"firstVersion": "minecraft-data 跨版本扫描（1.8→26.1）+ wiki 条目 History 解析",
+		"craft": "minecraft-data recipes + minecraft.wiki Smelting/Smithing 表格"
+	},
+	"kind": "mobs",
+	"rows": [
+		{
+			"id": "ocelot",
+			"name": "豹猫",
+			"nameSrc": "wiki",
+			"enName": "Ocelot",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "攻击非玩家",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.7,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 73,
+				"id": "1.2.1",
+				"raw": "12w04a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "polar_bear",
+			"name": "北极熊",
+			"nameSrc": "wiki",
+			"enName": "Polar Bear",
+			"health": 30,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.4,
+			"width": 1.4,
+			"firstVersion": {
+				"k": 114,
+				"id": "1.10",
+				"raw": "16w20a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "bat",
+			"name": "蝙蝠",
+			"nameSrc": "wiki",
+			"enName": "Bat",
+			"health": 6,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.9,
+			"width": 0.5,
+			"firstVersion": {
+				"k": 80,
+				"id": "1.4.2",
+				"raw": "12w38a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "strider",
+			"name": "炽足兽",
+			"nameSrc": "wiki",
+			"enName": "Strider",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.7,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 134,
+				"id": "1.16",
+				"raw": "20w13a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "villager",
+			"name": "村民",
+			"nameSrc": "wiki",
+			"enName": "Villager",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "wither",
+			"name": "凋灵",
+			"nameSrc": "wiki",
+			"enName": "Wither",
+			"health": 300,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "Boss",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 3.5,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 80,
+				"id": "1.4.2",
+				"raw": "12w34a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "wither_skeleton",
+			"name": "凋灵骷髅",
+			"nameSrc": "wiki",
+			"enName": "Wither Skeleton",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 2.4,
+			"width": 0.7,
+			"firstVersion": {
+				"k": 80,
+				"id": "1.4.2",
+				"raw": "12w36a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "frostbite",
+			"name": "冻尸",
+			"nameSrc": "wiki",
+			"enName": "Frostbite",
+			"health": 24,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": null,
+			"width": null,
+			"firstVersion": {
+				"k": null,
+				"id": null,
+				"raw": "snapshot-3",
+				"src": "未解析",
+				"confidence": "none"
+			}
+		},
+		{
+			"id": "cave_spider",
+			"name": "洞穴蜘蛛",
+			"nameSrc": "wiki",
+			"enName": "Cave Spider",
+			"health": 12,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"节肢动物"
+			],
+			"height": 0.5,
+			"width": 0.7,
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "silverfish",
+			"name": "蠹虫",
+			"nameSrc": "wiki",
+			"enName": "Silverfish",
+			"health": 8,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"节肢动物"
+			],
+			"height": 0.3,
+			"width": 0.4,
+			"firstVersion": {
+				"k": 69,
+				"id": "Beta 1.8",
+				"raw": "Beta 1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "ghast",
+			"name": "恶魂",
+			"nameSrc": "wiki",
+			"enName": "Ghast",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 4,
+			"width": 4,
+			"firstVersion": {
+				"k": 37,
+				"id": "Alpha v1.2.0",
+				"raw": "Alpha 1.2.0",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "glow_squid",
+			"name": "发光鱿鱼",
+			"nameSrc": "wiki",
+			"enName": "Glow Squid",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"水生",
+				"动物"
+			],
+			"height": 0.8,
+			"width": 0.8,
+			"firstVersion": {
+				"k": 140,
+				"id": "1.17",
+				"raw": "21w03a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "creaking",
+			"name": "嘎枝",
+			"nameSrc": "wiki",
+			"enName": "Creaking",
+			"health": 1,
+			"healthRange": null,
+			"behavior": [
+				"中立"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [],
+			"height": 2.7,
+			"width": 0.9,
+			"firstVersion": {
+				"k": null,
+				"id": null,
+				"raw": "24w40a",
+				"src": "未解析",
+				"confidence": "none"
+			}
+		},
+		{
+			"id": "leatherworker",
+			"name": "工具匠",
+			"nameSrc": "wiki",
+			"enName": "Toolsmith",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w02a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "salmon",
+			"name": "鲑鱼",
+			"nameSrc": "wiki",
+			"enName": "Salmon",
+			"health": 3,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": [
+				"生物群系"
+			],
+			"category": [
+				"动物",
+				"水生"
+			],
+			"height": 0.4,
+			"width": 0.7,
+			"firstVersion": {
+				"k": 123,
+				"id": "1.13",
+				"raw": "18w08b",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "turtle",
+			"name": "海龟",
+			"nameSrc": "wiki",
+			"enName": "Turtle",
+			"health": 30,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"水生",
+				"动物"
+			],
+			"height": 0.4,
+			"width": 1.2,
+			"firstVersion": {
+				"k": 123,
+				"id": "1.13",
+				"raw": "1.13",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "dolphin",
+			"name": "海豚",
+			"nameSrc": "wiki",
+			"enName": "Dolphin",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"水生",
+				"动物"
+			],
+			"height": 0.6,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 123,
+				"id": "1.13",
+				"raw": "18w15a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "pufferfish",
+			"name": "河豚",
+			"nameSrc": "wiki",
+			"enName": "Pufferfish",
+			"health": 3,
+			"healthRange": null,
+			"behavior": [
+				"被动",
+				"防御"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": [
+				"生物群系"
+			],
+			"category": [
+				"动物",
+				"水生"
+			],
+			"height": 0.7,
+			"width": 0.7,
+			"firstVersion": {
+				"k": 123,
+				"id": "1.13",
+				"raw": "1.13",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "fox",
+			"name": "狐狸",
+			"nameSrc": "wiki",
+			"enName": "Fox",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.7,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 126,
+				"id": "1.14",
+				"raw": "19w07a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "illusioner",
+			"name": "幻术师",
+			"nameSrc": "wiki",
+			"enName": "Illusioner",
+			"health": 32,
+			"healthRange": null,
+			"behavior": null,
+			"behaviorSource": "仅Java版",
+			"spawn": null,
+			"category": [
+				"灾厄村民"
+			],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 120,
+				"id": "1.12",
+				"raw": "17w16a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "phantom",
+			"name": "幻翼",
+			"nameSrc": "wiki",
+			"enName": "Phantom",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 0.5,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 123,
+				"id": "1.13",
+				"raw": "18w07a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "evoker",
+			"name": "唤魔者",
+			"nameSrc": "wiki",
+			"enName": "Evoker",
+			"health": 24,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"灾厄村民"
+			],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 117,
+				"id": "1.11",
+				"raw": "16w39a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "chicken",
+			"name": "鸡",
+			"nameSrc": "wiki",
+			"enName": "Chicken",
+			"health": 4,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.7,
+			"width": 0.4,
+			"firstVersion": {
+				"k": 23,
+				"id": "Alpha v1.0.14",
+				"raw": "Alpha vv1.0.14",
+				"src": "wiki History（zh）",
+				"confidence": "edition-line"
+			}
+		},
+		{
+			"id": "warden",
+			"name": "监守者",
+			"nameSrc": "wiki",
+			"enName": "Warden",
+			"health": 500,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 2.9,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 145,
+				"id": "1.19",
+				"raw": "exp1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "zombie",
+			"name": "僵尸",
+			"nameSrc": "wiki",
+			"enName": "Zombie",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "zombie_villager",
+			"name": "僵尸村民",
+			"nameSrc": "wiki",
+			"enName": "Zombie Villager",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 80,
+				"id": "1.4.2",
+				"raw": "12w32a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "zombie_horse",
+			"name": "僵尸马",
+			"nameSrc": "wiki",
+			"enName": "Zombie Horse",
+			"health": 25,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"亡灵",
+				"动物"
+			],
+			"height": 1.6,
+			"width": 1.3964844,
+			"firstVersion": {
+				"k": 88,
+				"id": "1.6.1",
+				"raw": "1.6.1",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "zombie_nautilus",
+			"name": "僵尸鹦鹉螺",
+			"nameSrc": "wiki",
+			"enName": "Zombie Nautilus",
+			"health": 15,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"亡灵",
+				"水生",
+				"动物"
+			],
+			"height": 0.95,
+			"width": 0.875,
+			"firstVersion": {
+				"k": 167,
+				"id": "1.21.11",
+				"raw": "25w41a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "zoglin",
+			"name": "僵尸疣猪兽",
+			"nameSrc": "wiki",
+			"enName": "Zoglin",
+			"health": 40,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 1.4,
+			"width": 1.3964844,
+			"firstVersion": {
+				"k": 134,
+				"id": "1.16",
+				"raw": "20w14a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "zombified_piglin",
+			"name": "僵尸猪灵",
+			"nameSrc": "wiki",
+			"enName": "Zombified Piglin",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"中立"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": [
+				"生物群系",
+				"生成结构",
+				"转换",
+				"闪电",
+				"骑乘",
+				"增援",
+				"方块"
+			],
+			"category": [
+				"亡灵"
+			],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 37,
+				"id": "Alpha v1.2.0",
+				"raw": "Alpha 1.2.0",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "parched",
+			"name": "焦骸",
+			"nameSrc": "wiki",
+			"enName": "Parched",
+			"health": 16,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 1.99,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 167,
+				"id": "1.21.11",
+				"raw": "25w44a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "ravager",
+			"name": "劫掠兽",
+			"nameSrc": "wiki",
+			"enName": "Ravager",
+			"health": 100,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 2.2,
+			"width": 1.95,
+			"firstVersion": {
+				"k": 126,
+				"id": "1.14",
+				"raw": "18w43a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "giant",
+			"name": "巨人",
+			"nameSrc": "wiki",
+			"enName": "Giant",
+			"health": 100,
+			"healthRange": null,
+			"behavior": null,
+			"behaviorSource": "仅Java版",
+			"spawn": null,
+			"category": [],
+			"height": 12,
+			"width": 3.6,
+			"firstVersion": {
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "Indev 0.31 20100205-1558",
+				"src": "wiki History（zh）",
+				"confidence": "edition-line"
+			}
+		},
+		{
+			"id": "tadpole",
+			"name": "蝌蚪",
+			"nameSrc": "wiki",
+			"enName": "Tadpole",
+			"health": 6,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"水生",
+				"动物"
+			],
+			"height": 0.3,
+			"width": 0.4,
+			"firstVersion": {
+				"k": 145,
+				"id": "1.19",
+				"raw": "22w11a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "skeleton",
+			"name": "骷髅",
+			"nameSrc": "wiki",
+			"enName": "Skeleton",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 1.99,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "skeleton_horse",
+			"name": "骷髅马",
+			"nameSrc": "wiki",
+			"enName": "Skeleton Horse",
+			"health": 15,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"亡灵",
+				"动物"
+			],
+			"height": 1.6,
+			"width": 1.3964844,
+			"firstVersion": {
+				"k": 88,
+				"id": "1.6.1",
+				"raw": "1.6.1",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "creeper",
+			"name": "苦力怕",
+			"nameSrc": "wiki",
+			"enName": "Creeper",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 1.7,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "Classic 0.24 SURVIVAL_TEST",
+				"src": "wiki History（zh）",
+				"confidence": "edition-line"
+			}
+		},
+		{
+			"id": "happy_ghast",
+			"name": "快乐恶魂",
+			"nameSrc": "wiki",
+			"enName": "Happy Ghast",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 4,
+			"width": 4,
+			"firstVersion": {
+				"k": 162,
+				"id": "1.21.6",
+				"raw": "25w15a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "armor_stand",
+			"name": "盔甲架",
+			"nameSrc": "wiki",
+			"enName": "Armor Stand",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [],
+			"height": 1.975,
+			"width": 0.5,
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w32a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "armorer",
+			"name": "盔甲匠",
+			"nameSrc": "wiki",
+			"enName": "Armorer",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w02a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "wolf",
+			"name": "狼",
+			"nameSrc": "wiki",
+			"enName": "Wolf",
+			"health": 8,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.85,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 61,
+				"id": "Beta 1.4",
+				"raw": "Beta 1.4",
+				"src": "wiki History（zh）",
+				"confidence": "edition-line"
+			}
+		},
+		{
+			"id": "blaze",
+			"name": "烈焰人",
+			"nameSrc": "wiki",
+			"enName": "Blaze",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 1.8,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "Beta 1.9-pre1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "wandering_trader",
+			"name": "流浪商人",
+			"nameSrc": "wiki",
+			"enName": "Wandering Trader",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 126,
+				"id": "1.14",
+				"raw": "19w05a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "stray",
+			"name": "流浪者",
+			"nameSrc": "wiki",
+			"enName": "Stray",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 1.99,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 114,
+				"id": "1.10",
+				"raw": "16w20a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "sulfur_cube",
+			"name": "硫方怪",
+			"nameSrc": "wiki",
+			"enName": "Sulfur Cube",
+			"health": 8,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": null,
+			"width": null,
+			"firstVersion": {
+				"k": 171,
+				"id": "26.2",
+				"raw": "snapshot-1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "donkey",
+			"name": "驴",
+			"nameSrc": "wiki",
+			"enName": "Donkey",
+			"health": 15,
+			"healthRange": [
+				15,
+				30
+			],
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.5,
+			"width": 1.3964844,
+			"firstVersion": {
+				"k": 88,
+				"id": "1.6.1",
+				"raw": "13w16a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "pillager",
+			"name": "掠夺者",
+			"nameSrc": "wiki",
+			"enName": "Pillager",
+			"health": 24,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"灾厄村民"
+			],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 126,
+				"id": "1.14",
+				"raw": "18w43a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "mule",
+			"name": "骡",
+			"nameSrc": "wiki",
+			"enName": "Mule",
+			"health": 15,
+			"healthRange": [
+				15,
+				30
+			],
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.6,
+			"width": 1.3964844,
+			"firstVersion": {
+				"k": 88,
+				"id": "1.6.1",
+				"raw": "13w16a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "camel",
+			"name": "骆驼",
+			"nameSrc": "wiki",
+			"enName": "Camel",
+			"health": 32,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 2.375,
+			"width": 1.7,
+			"firstVersion": {
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "camel_husk",
+			"name": "骆驼尸壳",
+			"nameSrc": "wiki",
+			"enName": "Camel Husk",
+			"health": 32,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"亡灵",
+				"动物"
+			],
+			"height": 2.375,
+			"width": 1.7,
+			"firstVersion": {
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "horse",
+			"name": "马",
+			"nameSrc": "wiki",
+			"enName": "Horse",
+			"health": 15,
+			"healthRange": [
+				15,
+				30
+			],
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.6,
+			"width": 1.3964844,
+			"firstVersion": {
+				"k": 88,
+				"id": "1.6.1",
+				"raw": "13w16a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "cat",
+			"name": "猫",
+			"nameSrc": "wiki",
+			"enName": "Cat",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "攻击非玩家",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.7,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 73,
+				"id": "1.2.1",
+				"raw": "12w04a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "axolotl",
+			"name": "美西螈",
+			"nameSrc": "wiki",
+			"enName": "Axolotl",
+			"health": 14,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "攻击非玩家",
+			"spawn": null,
+			"category": [
+				"水生",
+				"动物"
+			],
+			"height": 0.42,
+			"width": 0.75,
+			"firstVersion": {
+				"k": 140,
+				"id": "1.17",
+				"raw": "20w51a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "bee",
+			"name": "蜜蜂",
+			"nameSrc": "wiki",
+			"enName": "Bee",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"节肢动物",
+				"动物"
+			],
+			"height": 0.6,
+			"width": 0.7,
+			"firstVersion": {
+				"k": 131,
+				"id": "1.15",
+				"raw": "19w34a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "sheep",
+			"name": "绵羊",
+			"nameSrc": "wiki",
+			"enName": "Sheep",
+			"health": 8,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.3,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "ender_dragon",
+			"name": "末影龙",
+			"nameSrc": "wiki",
+			"enName": "Ender Dragon",
+			"health": 200,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "Boss",
+			"spawn": null,
+			"category": [],
+			"height": 8,
+			"width": 16,
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "Beta 1.9-pre4",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "endermite",
+			"name": "末影螨",
+			"nameSrc": "wiki",
+			"enName": "Endermite",
+			"health": 8,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"节肢动物"
+			],
+			"height": 0.3,
+			"width": 0.4,
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "enderman",
+			"name": "末影人",
+			"nameSrc": "wiki",
+			"enName": "Enderman",
+			"health": 40,
+			"healthRange": null,
+			"behavior": [
+				"中立"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [],
+			"height": 2.9,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 69,
+				"id": "Beta 1.8",
+				"raw": "Beta 1.8",
+				"src": "wiki History（zh）",
+				"confidence": "edition-line"
+			}
+		},
+		{
+			"id": "mooshroom",
+			"name": "哞菇",
+			"nameSrc": "wiki",
+			"enName": "Mooshroom",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.4,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "Beta 1.9-pre1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "cleric",
+			"name": "牧师",
+			"nameSrc": "wiki",
+			"enName": "Cleric",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "Beta 1.9-pre1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "shepherd",
+			"name": "牧羊人",
+			"nameSrc": "wiki",
+			"enName": "Shepherd",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w02a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "vex",
+			"name": "恼鬼",
+			"nameSrc": "wiki",
+			"enName": "Vex",
+			"health": 14,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 0.8,
+			"width": 0.4,
+			"firstVersion": {
+				"k": 117,
+				"id": "1.11",
+				"raw": "16w39a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "drowned",
+			"name": "溺尸",
+			"nameSrc": "wiki",
+			"enName": "Drowned",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 123,
+				"id": "1.13",
+				"raw": "1.13",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "cow",
+			"name": "牛",
+			"nameSrc": "wiki",
+			"enName": "Cow",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.4,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 15,
+				"id": "Alpha v1.0.8",
+				"raw": "Alpha 1.0.8",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "farmer",
+			"name": "农民",
+			"nameSrc": "wiki",
+			"enName": "Farmer",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "Beta 1.9-pre1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "witch",
+			"name": "女巫",
+			"nameSrc": "wiki",
+			"enName": "Witch",
+			"health": 26,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 80,
+				"id": "1.4.2",
+				"raw": "12w38a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "leatherworker",
+			"name": "皮匠",
+			"nameSrc": "wiki",
+			"enName": "Leatherworker",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w02a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "shulker",
+			"name": "潜影贝",
+			"nameSrc": "wiki",
+			"enName": "Shulker",
+			"health": 30,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 1,
+			"width": 1,
+			"firstVersion": {
+				"k": 109,
+				"id": "1.9",
+				"raw": "15w31a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "frog",
+			"name": "青蛙",
+			"nameSrc": "wiki",
+			"enName": "Frog",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "攻击非玩家",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.5,
+			"width": 0.5,
+			"firstVersion": {
+				"k": 145,
+				"id": "1.19",
+				"raw": "22w11a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "armadillo",
+			"name": "犰狳",
+			"nameSrc": "wiki",
+			"enName": "Armadillo",
+			"health": 12,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.65,
+			"width": 0.7,
+			"firstVersion": {
+				"k": 155,
+				"id": "1.20.5",
+				"raw": "23w51a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "tropical_fish",
+			"name": "热带鱼",
+			"nameSrc": "wiki",
+			"enName": "Tropical Fish",
+			"health": 3,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"水生",
+				"动物"
+			],
+			"height": 0.4,
+			"width": 0.5,
+			"firstVersion": {
+				"k": 123,
+				"id": "1.13",
+				"raw": "18w10a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "goat",
+			"name": "山羊",
+			"nameSrc": "wiki",
+			"enName": "Goat",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.3,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 140,
+				"id": "1.17",
+				"raw": "21w13a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "husk",
+			"name": "尸壳",
+			"nameSrc": "wiki",
+			"enName": "Husk",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 114,
+				"id": "1.10",
+				"raw": "16w20a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "leatherworker",
+			"name": "石匠",
+			"nameSrc": "wiki",
+			"enName": "Mason",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 126,
+				"id": "1.14",
+				"raw": "18w50a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "slime",
+			"name": "史莱姆",
+			"nameSrc": "wiki",
+			"enName": "Slime",
+			"health": 16,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 0.52,
+			"width": 0.52,
+			"firstVersion": {
+				"k": 19,
+				"id": "Alpha v1.0.11",
+				"raw": "Alpha vv1.0.11",
+				"src": "wiki History（zh）",
+				"confidence": "edition-line"
+			}
+		},
+		{
+			"id": "guardian",
+			"name": "守卫者",
+			"nameSrc": "wiki",
+			"enName": "Guardian",
+			"health": 30,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"水生"
+			],
+			"height": 0.85,
+			"width": 0.85,
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w25a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "iron_golem",
+			"name": "铁傀儡",
+			"nameSrc": "wiki",
+			"enName": "Iron Golem",
+			"health": 100,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"傀儡"
+			],
+			"height": 2.7,
+			"width": 1.4,
+			"firstVersion": {
+				"k": 73,
+				"id": "1.2.1",
+				"raw": "1.2.1",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "copper_golem",
+			"name": "铜傀儡",
+			"nameSrc": "wiki",
+			"enName": "Copper Golem",
+			"health": 12,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"傀儡"
+			],
+			"height": 0.98,
+			"width": 0.49,
+			"firstVersion": {
+				"k": 165,
+				"id": "1.21.9",
+				"raw": "25w31a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "librarian",
+			"name": "图书管理员",
+			"nameSrc": "wiki",
+			"enName": "Librarian",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "Beta 1.9-pre1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "butcher",
+			"name": "屠夫",
+			"nameSrc": "wiki",
+			"enName": "Butcher",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "Beta 1.9-pre1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "rabbit",
+			"name": "兔子",
+			"nameSrc": "wiki",
+			"enName": "Rabbit",
+			"health": 3,
+			"healthRange": null,
+			"behavior": [
+				"被动",
+				"敌对"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
+			"category": [
+				"动物"
+			],
+			"height": 0.6,
+			"width": 0.49,
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "mannequin",
+			"name": "玩家模型",
+			"nameSrc": "wiki",
+			"enName": "Mannequin",
+			"health": 20,
+			"healthRange": null,
+			"behavior": null,
+			"behaviorSource": "仅Java版",
+			"spawn": null,
+			"category": [],
+			"height": 1.8,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 165,
+				"id": "1.21.9",
+				"raw": "25w36a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "vindicator",
+			"name": "卫道士",
+			"nameSrc": "wiki",
+			"enName": "Vindicator",
+			"health": 24,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"灾厄村民"
+			],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 117,
+				"id": "1.11",
+				"raw": "16w39a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "villager_jungle_weaponsmith",
+			"name": "武器匠",
+			"nameSrc": "wiki",
+			"enName": "Weaponsmith",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w02a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "happy_ghast",
+			"name": "小恶魂",
+			"nameSrc": "wiki",
+			"enName": "Happy Ghast",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 4,
+			"width": 4,
+			"firstVersion": {
+				"k": 162,
+				"id": "1.21.6",
+				"raw": "25w15a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "trader_llama",
+			"name": "行商羊驼",
+			"nameSrc": "wiki",
+			"enName": "Trader Llama",
+			"health": 15,
+			"healthRange": [
+				15,
+				30
+			],
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.87,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 126,
+				"id": "1.14",
+				"raw": "19w05a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "panda",
+			"name": "熊猫",
+			"nameSrc": "wiki",
+			"enName": "Panda",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"中立"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
+			"category": [
+				"动物"
+			],
+			"height": 1.25,
+			"width": 1.3,
+			"firstVersion": {
+				"k": 126,
+				"id": "1.14",
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "sniffer",
+			"name": "嗅探兽",
+			"nameSrc": "wiki",
+			"enName": "Sniffer",
+			"health": 14,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.75,
+			"width": 1.9,
+			"firstVersion": {
+				"k": 149,
+				"id": "1.19.4",
+				"raw": "23w07a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "breeze",
+			"name": "旋风人",
+			"nameSrc": "wiki",
+			"enName": "Breeze",
+			"health": 30,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 1.77,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 153,
+				"id": "1.20.3",
+				"raw": "23w45a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "snow_golem",
+			"name": "雪傀儡",
+			"nameSrc": "wiki",
+			"enName": "Snow Golem",
+			"health": 4,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "攻击非玩家",
+			"spawn": null,
+			"category": [
+				"傀儡"
+			],
+			"height": 1.9,
+			"width": 0.7,
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "Beta 1.9-pre1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "cod",
+			"name": "鳕鱼",
+			"nameSrc": "wiki",
+			"enName": "Cod",
+			"health": 3,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"水生",
+				"动物"
+			],
+			"height": 0.3,
+			"width": 0.5,
+			"firstVersion": {
+				"k": 123,
+				"id": "1.13",
+				"raw": "18w08b",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "magma_cube",
+			"name": "岩浆怪",
+			"nameSrc": "wiki",
+			"enName": "Magma Cube",
+			"health": 16,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 0.52,
+			"width": 0.52,
+			"firstVersion": {
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "Beta 1.9-pre1",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "llama",
+			"name": "羊驼",
+			"nameSrc": "wiki",
+			"enName": "Llama",
+			"health": 22,
+			"healthRange": null,
+			"behavior": [
+				"中立"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": [
+				"生物群系",
+				"繁殖",
+				"主世界"
+			],
+			"category": [
+				"动物"
+			],
+			"height": 1.87,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 117,
+				"id": "1.11",
+				"raw": "1.11",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "parrot",
+			"name": "鹦鹉",
+			"nameSrc": "wiki",
+			"enName": "Parrot",
+			"health": 6,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.9,
+			"width": 0.5,
+			"firstVersion": {
+				"k": 120,
+				"id": "1.12",
+				"raw": "17w13a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "nautilus",
+			"name": "鹦鹉螺",
+			"nameSrc": "wiki",
+			"enName": "Nautilus",
+			"health": 15,
+			"healthRange": null,
+			"behavior": [
+				"中立",
+				"被动"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"水生",
+				"动物"
+			],
+			"height": 0.95,
+			"width": 0.875,
+			"firstVersion": {
+				"k": 167,
+				"id": "1.21.11",
+				"raw": "25w41a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "hoglin",
+			"name": "疣猪兽",
+			"nameSrc": "wiki",
+			"enName": "Hoglin",
+			"health": 40,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 1.4,
+			"width": 1.3964844,
+			"firstVersion": {
+				"k": 134,
+				"id": "1.16",
+				"raw": "20w06a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "squid",
+			"name": "鱿鱼",
+			"nameSrc": "wiki",
+			"enName": "Squid",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"水生",
+				"动物"
+			],
+			"height": 0.8,
+			"width": 0.8,
+			"firstVersion": {
+				"k": 56,
+				"id": "Beta 1.2",
+				"raw": "Beta 1.2",
+				"src": "wiki History（zh）",
+				"confidence": "edition-line"
+			}
+		},
+		{
+			"id": "fisherman",
+			"name": "渔夫",
+			"nameSrc": "wiki",
+			"enName": "Fisherman",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w02a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "elder_guardian",
+			"name": "远古守卫者",
+			"nameSrc": "wiki",
+			"enName": "Elder Guardian",
+			"health": 80,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"水生"
+			],
+			"height": 1.9975,
+			"width": 1.9975,
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w25a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "allay",
+			"name": "悦灵",
+			"nameSrc": "wiki",
+			"enName": "Allay",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [],
+			"height": 0.6,
+			"width": 0.35,
+			"firstVersion": {
+				"k": 145,
+				"id": "1.19",
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "bogged",
+			"name": "沼骸",
+			"nameSrc": "wiki",
+			"enName": "Bogged",
+			"health": 16,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [
+				"亡灵"
+			],
+			"height": 1.99,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 153,
+				"id": "1.20.3",
+				"raw": "23w45a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "spider",
+			"name": "蜘蛛",
+			"nameSrc": "wiki",
+			"enName": "Spider",
+			"health": 16,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [
+				"节肢动物"
+			],
+			"height": 0.9,
+			"width": 1.4,
+			"firstVersion": {
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "fletcher",
+			"name": "制箭师",
+			"nameSrc": "wiki",
+			"enName": "Fletcher",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 99,
+				"id": "1.8",
+				"raw": "14w02a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "cartographer",
+			"name": "制图师",
+			"nameSrc": "wiki",
+			"enName": "Cartographer",
+			"health": 20,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无攻击行为",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"inheritedFrom": "村民",
+			"firstVersion": {
+				"k": 117,
+				"id": "1.11",
+				"raw": "16w39a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "pig",
+			"name": "猪",
+			"nameSrc": "wiki",
+			"enName": "Pig",
+			"health": 10,
+			"healthRange": null,
+			"behavior": [
+				"被动"
+			],
+			"behaviorSource": "无伤害能力",
+			"spawn": null,
+			"category": [
+				"动物"
+			],
+			"height": 0.9,
+			"width": 0.9,
+			"firstVersion": {
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
+			"id": "piglin",
+			"name": "猪灵",
+			"nameSrc": "wiki",
+			"enName": "Piglin",
+			"health": 16,
+			"healthRange": null,
+			"behavior": [
+				"中立"
+			],
+			"behaviorSource": "条件敌对",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 134,
+				"id": "1.16",
+				"raw": "20w07a",
+				"src": "wiki History（zh）",
+				"confidence": "dev-mapped"
+			}
+		},
+		{
+			"id": "piglin_brute",
+			"name": "猪灵蛮兵",
+			"nameSrc": "wiki",
+			"enName": "Piglin Brute",
+			"health": 50,
+			"healthRange": null,
+			"behavior": [
+				"敌对"
+			],
+			"behaviorSource": "始终敌对",
+			"spawn": null,
+			"category": [],
+			"height": 1.95,
+			"width": 0.6,
+			"firstVersion": {
+				"k": 136,
+				"id": "1.16.2",
+				"raw": "1.16.2",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		}
+	]
+}

@@ -1,0 +1,19 @@
+# ---- 开发过程生成物，不进 git ----
+# 临时脚本、日志、截图（校准报告等本地产物）
+logs/
+
+# ---- 依赖与本地环境 ----
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# ---- 系统/编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- 本地覆盖数据（界面「数据」页导出的实测校正，按需决定是否提交）----
+mcsolver-overrides.json
