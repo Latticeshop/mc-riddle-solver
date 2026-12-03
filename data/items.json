@@ -77,9 +77,22 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"钓鱼",
+				"交易",
+				"合成"
+			],
+			"usage": [
+				"骑乘生物"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -95,16 +108,23 @@
 			"enName": "White Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -120,16 +140,23 @@
 			"enName": "Orange Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -145,16 +172,23 @@
 			"enName": "Magenta Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -170,16 +204,23 @@
 			"enName": "Light Blue Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -195,16 +236,23 @@
 			"enName": "Yellow Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -220,16 +268,23 @@
 			"enName": "Lime Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -245,16 +300,23 @@
 			"enName": "Pink Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -270,16 +332,23 @@
 			"enName": "Gray Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -295,16 +364,23 @@
 			"enName": "Light Gray Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -320,16 +396,23 @@
 			"enName": "Cyan Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -345,16 +428,23 @@
 			"enName": "Purple Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -370,16 +460,23 @@
 			"enName": "Blue Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -395,16 +492,23 @@
 			"enName": "Brown Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -420,16 +524,23 @@
 			"enName": "Green Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -445,16 +556,23 @@
 			"enName": "Red Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -470,16 +588,23 @@
 			"enName": "Black Harness",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
@@ -531,6 +656,7 @@
 			"stackSize": 1,
 			"maxDurability": null,
 			"inventoryCategory": [
+				"红石方块",
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
@@ -539,15 +665,20 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"自然生成",
+				"合成"
+			],
+			"usage": [
+				"物品运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
-				"raw": "Alpha vv1.0.14",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.0.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -558,6 +689,7 @@
 			"stackSize": 1,
 			"maxDurability": null,
 			"inventoryCategory": [
+				"红石方块",
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
@@ -566,15 +698,19 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"火车机制"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
-				"raw": "Alpha vv1.0.14",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.0.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -657,15 +793,20 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑猪",
+				"可附魔"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w36a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -747,19 +888,25 @@
 			],
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "史诗",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"自然生成"
+			],
+			"usage": [
+				"飞行",
+				"修理",
+				"可附魔"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
 				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -777,16 +924,23 @@
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 10,
 				"id": "Alpha v1.0.6",
-				"raw": "Alpha vv1.0.6",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.0.6",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -829,16 +983,25 @@
 			"enName": "Spruce Boat",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
@@ -887,16 +1050,25 @@
 			"enName": "Birch Boat",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
@@ -945,16 +1117,25 @@
 			"enName": "Jungle Boat",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
@@ -1003,16 +1184,25 @@
 			"enName": "Acacia Boat",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
@@ -1061,16 +1251,25 @@
 			"enName": "Cherry Boat",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 10,
 				"id": "Alpha v1.0.6",
@@ -1127,10 +1326,17 @@
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
@@ -1187,10 +1393,17 @@
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 10,
 				"id": "Alpha v1.0.6",
@@ -1239,16 +1452,25 @@
 			"enName": "Mangrove Boat",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 10,
 				"id": "Alpha v1.0.6",
@@ -1654,15 +1876,32 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"拾取箭矢",
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"交易",
+				"村民礼物",
+				"回收"
+			],
+			"usage": [
+				"红石电路",
+				"爆炸",
+				"合成材料",
+				"交易"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Classic 0.24_SURVIVAL_TEST",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1723,15 +1962,21 @@
 				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"采矿",
+				"熔炼"
+			],
+			"usage": [
+				"合成材料",
+				"燃料"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 56,
 				"id": "Beta 1.2",
 				"raw": "Beta 1.2",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2199,18 +2444,39 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易"
+			],
+			"usage": [
+				"近战攻击",
+				"伤害",
+				"破坏方块耗时",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20100128-2200",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2226,18 +2492,41 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"挖掘",
+				"土垠",
+				"篝火",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20100128-2200",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2253,18 +2542,40 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"采矿",
+				"挖掘",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20100128-2200",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2334,16 +2645,37 @@
 				"工作台",
 				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"耕作",
+				"土垠",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 20100206-2034",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2359,12 +2691,33 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易"
+			],
+			"usage": [
+				"近战攻击",
+				"伤害",
+				"破坏方块耗时",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
@@ -2386,12 +2739,35 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"挖掘",
+				"土垠",
+				"篝火",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
@@ -2413,12 +2789,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"采矿",
+				"挖掘",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
@@ -2491,12 +2889,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"耕作",
+				"土垠",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
@@ -2518,12 +2938,33 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易"
+			],
+			"usage": [
+				"近战攻击",
+				"伤害",
+				"破坏方块耗时",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2545,12 +2986,35 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"挖掘",
+				"土垠",
+				"篝火",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2572,12 +3036,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"采矿",
+				"挖掘",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2650,12 +3136,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"耕作",
+				"土垠",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2677,12 +3185,33 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易"
+			],
+			"usage": [
+				"近战攻击",
+				"伤害",
+				"破坏方块耗时",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2704,12 +3233,35 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"挖掘",
+				"土垠",
+				"篝火",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2731,12 +3283,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"采矿",
+				"挖掘",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2809,12 +3383,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"耕作",
+				"土垠",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2888,9 +3484,31 @@
 				"锻造台"
 			],
 			"renewable": "partial",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"挖掘",
+				"土垠",
+				"篝火",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2912,12 +3530,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"采矿",
+				"挖掘",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -2990,12 +3630,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"耕作",
+				"土垠",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3017,12 +3679,33 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易"
+			],
+			"usage": [
+				"近战攻击",
+				"伤害",
+				"破坏方块耗时",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3044,12 +3727,35 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"挖掘",
+				"土垠",
+				"篝火",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3071,12 +3777,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"采矿",
+				"挖掘",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3149,12 +3877,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"耕作",
+				"土垠",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3176,12 +3926,33 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
+				"工作台",
 				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易"
+			],
+			"usage": [
+				"近战攻击",
+				"伤害",
+				"破坏方块耗时",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -3203,12 +3974,35 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
+				"工作台",
 				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"挖掘",
+				"土垠",
+				"篝火",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -3230,12 +4024,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
+				"工作台",
 				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"采矿",
+				"挖掘",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -3308,12 +4124,34 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
+				"工作台",
 				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"耕作",
+				"土垠",
+				"近战攻击",
+				"可附魔",
+				"燃料",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -3380,9 +4218,16 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"收获"
+			],
+			"usage": [
+				"食物"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3447,19 +4292,27 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"猫的礼物"
+			],
+			"usage": [
+				"合成材料",
+				"交易"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20100130",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -3474,19 +4327,29 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"交易",
+				"考古"
+			],
+			"usage": [
+				"合成材料",
+				"酿造材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20100130",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -3496,22 +4359,37 @@
 			"enName": "Wheat Seeds",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"自然方块"
+			],
 			"wikiSubGroup": "自然方块",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"自然生成",
+				"容器战利品",
+				"交易",
+				"村民礼物",
+				"考古"
+			],
+			"usage": [
+				"农作物",
+				"繁殖",
+				"驯服",
+				"堆肥"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev Indev 20100206-2034",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -3530,15 +4408,27 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"食物",
+				"繁殖",
+				"堆肥"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 20100206-2034",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -3552,20 +4442,44 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20091231-2147",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -3579,20 +4493,44 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20091231-2147",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -3606,20 +4544,43 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20091231-2147",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -3633,20 +4594,47 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"以物易物",
+				"钓鱼",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"猪灵",
+				"修理",
+				"细雪",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20091231-2147",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -3660,14 +4648,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
@@ -3687,14 +4699,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
@@ -3714,14 +4750,37 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
@@ -3741,14 +4800,41 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"以物易物",
+				"钓鱼",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"猪灵",
+				"修理",
+				"细雪",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
@@ -3768,14 +4854,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3795,14 +4905,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3822,14 +4956,37 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3849,14 +5006,41 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"以物易物",
+				"钓鱼",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"猪灵",
+				"修理",
+				"细雪",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3876,14 +5060,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3903,14 +5111,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3930,14 +5162,37 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3957,14 +5212,41 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"以物易物",
+				"钓鱼",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"猪灵",
+				"修理",
+				"细雪",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -3984,14 +5266,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -4011,14 +5317,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -4038,14 +5368,37 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -4065,14 +5418,41 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"以物易物",
+				"钓鱼",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"猪灵",
+				"修理",
+				"细雪",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -4092,14 +5472,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -4119,14 +5523,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -4146,14 +5574,37 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -4173,14 +5624,41 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"以物易物",
+				"钓鱼",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"猪灵",
+				"修理",
+				"细雪",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
@@ -4200,14 +5678,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
+				"工作台",
 				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -4227,14 +5729,38 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
+				"工作台",
 				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"自然生成",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -4254,14 +5780,37 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
+				"工作台",
 				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"修理",
+				"猪灵",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -4281,14 +5830,41 @@
 				"战斗物品"
 			],
 			"wikiSubGroup": "战斗用品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
+				"工作台",
 				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"升级",
+				"容器战利品",
+				"生物掉落",
+				"交易",
+				"以物易物",
+				"钓鱼",
+				"村民礼物"
+			],
+			"usage": [
+				"防御点数",
+				"击退抗性",
+				"耐久度",
+				"可附魔",
+				"护甲修饰",
+				"熔炼材料",
+				"猪灵",
+				"修理",
+				"细雪",
+				"染色",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -4309,19 +5885,27 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"采矿",
+				"容器战利品",
+				"交易"
+			],
+			"usage": [
+				"合成材料",
+				"交易"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 20100219",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -4374,19 +5958,32 @@
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
 			"craft": [
-				"熔炉",
-				"营火"
+				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"烹饪",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"食物",
+				"狼",
+				"猪灵"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 20100219",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -4397,7 +5994,8 @@
 			"stackSize": 64,
 			"maxDurability": null,
 			"inventoryCategory": [
-				"功能性方块"
+				"功能方块",
+				"管理员工具"
 			],
 			"wikiSubGroup": "功能方块",
 			"rarity": "普通",
@@ -4405,15 +6003,24 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"合成",
+				"交易"
+			],
+			"usage": [
+				"放置",
+				"属性"
+			],
+			"itemDrop": [
+				"交易"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 20100223",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -4432,15 +6039,25 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"合成"
+			],
+			"usage": [
+				"食物",
+				"治愈僵尸村民",
+				"马",
+				"猪灵"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Infdev 20100227-1414",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -4486,15 +6103,22 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"合成"
+			],
+			"usage": [
+				"可装填"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Infdev 20100615",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -4547,13 +6171,19 @@
 			"rarity": "普通",
 			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"交互"
+			],
+			"usage": [
+				"熔炼",
+				"交易",
+				"炼药锅"
+			],
+			"itemDrop": [],
 			"firstVersion": {
-				"k": 19,
-				"id": "Alpha v1.0.11",
-				"raw": "Alpha 1.0.11",
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "pre-alpha",
 				"src": "reference 答案",
 				"confidence": "answer"
 			}
@@ -4570,19 +6200,21 @@
 			],
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"交互"
+			],
+			"usage": [
+				"放置"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -4680,9 +6312,20 @@
 			"rarity": "普通",
 			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"收获",
+				"生物掉落",
+				"容器战利品"
+			],
+			"usage": [
+				"合成材料",
+				"食物",
+				"交易"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 15,
 				"id": "Alpha v1.0.8",
@@ -4911,15 +6554,26 @@
 				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"采矿",
+				"容器战利品",
+				"熔炼",
+				"交易",
+				"考古"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 19,
 				"id": "Alpha v1.0.11",
-				"raw": "Alpha vv1.0.11",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.0.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -5005,20 +6659,34 @@
 				"材料"
 			],
 			"wikiSubGroup": "原材料",
-			"rarity": "不常见",
+			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"方块掉落",
+				"容器战利品",
+				"合成",
+				"砂轮",
+				"村民礼物"
+			],
+			"usage": [
+				"合成材料",
+				"雕纹书架",
+				"用于附魔",
+				"交易"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 19,
 				"id": "Alpha v1.0.11",
-				"raw": "Alpha vv1.0.11",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.0.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -5182,15 +6850,26 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"可附魔"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 33,
 				"id": "Alpha v1.1.0",
-				"raw": "Alpha vv1.1.0",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.1.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -5831,15 +7510,34 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"钓鱼",
+				"交易",
+				"胡萝卜/扭曲菌棒"
+			],
+			"usage": [
+				"钓鱼",
+				"合成材料",
+				"钓住生物和其他实体",
+				"燃料",
+				"其他用途",
+				"可附魔"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 34,
 				"id": "Alpha v1.1.1",
-				"raw": "Alpha vv1.1.1",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.1.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -5858,15 +7556,24 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易"
+			],
+			"usage": [
+				"猪灵"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 37,
 				"id": "Alpha v1.2.0",
-				"raw": "Alpha vv1.2.0",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.2.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -5885,15 +7592,22 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品"
+			],
+			"usage": [
+				"放大"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -5908,19 +7622,25 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"采矿",
+				"生物掉落"
+			],
+			"usage": [
+				"合成材料",
+				"酿造材料"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 37,
 				"id": "Alpha v1.2.0",
-				"raw": "Alpha vv1.2.0",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.2.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -5935,19 +7655,34 @@
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"钓鱼",
+				"村民礼物"
+			],
+			"usage": [
+				"熔炼材料",
+				"食物",
+				"猫",
+				"海豚",
+				"交易",
+				"狼"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 37,
 				"id": "Alpha v1.2.0",
-				"raw": "Alpha vv1.2.0",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.2.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -6057,19 +7792,30 @@
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
 			"craft": [
-				"熔炉",
-				"营火"
+				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"烹饪",
+				"交易"
+			],
+			"usage": [
+				"食物",
+				"狼"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 37,
 				"id": "Alpha v1.2.0",
-				"raw": "Alpha vv1.2.0",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.2.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -6085,19 +7831,30 @@
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
 			"craft": [
-				"熔炉",
-				"营火"
+				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"烹饪",
+				"交易"
+			],
+			"usage": [
+				"食物",
+				"狼"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 91,
 				"id": "1.7.2",
-				"raw": "13w36a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.7.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -6112,19 +7869,29 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"钓鱼"
+			],
+			"usage": [
+				"合成材料",
+				"织机材料",
+				"染料",
+				"交易",
+				"告示牌"
+			],
+			"itemDrop": [
+				"生物掉落",
+				"钓鱼"
+			],
 			"firstVersion": {
 				"k": 56,
 				"id": "Beta 1.2",
 				"raw": "Beta 1.2",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -6161,22 +7928,28 @@
 			"enName": "Cocoa Beans",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"自然方块"
+			],
 			"wikiSubGroup": "自然方块",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏"
+			],
+			"usage": [
+				"耕作",
+				"堆肥",
+				"合成材料"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 56,
 				"id": "Beta 1.2",
 				"raw": "Beta 1.2",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -6907,7 +8680,8 @@
 			"stackSize": 64,
 			"maxDurability": null,
 			"inventoryCategory": [
-				"工具与实用物品"
+				"工具与实用物品",
+				"材料"
 			],
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
@@ -6915,15 +8689,30 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"合成",
+				"堆肥箱",
+				"容器战利品"
+			],
+			"usage": [
+				"合成材料",
+				"织机材料",
+				"染料",
+				"肥料",
+				"创造新植物",
+				"农夫村民"
+			],
+			"itemDrop": [
+				"生物掉落",
+				"容器"
+			],
 			"firstVersion": {
 				"k": 56,
 				"id": "Beta 1.2",
 				"raw": "Beta 1.2",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7048,18 +8837,37 @@
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 66,
 				"id": "Beta 1.6",
 				"raw": "Beta 1.6",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7108,22 +8916,28 @@
 			"enName": "Melon Slice",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"食物与饮品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"方块掉落"
+			],
+			"usage": [
+				"食物",
+				"合成材料",
+				"堆肥"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 69,
 				"id": "Beta 1.8",
 				"raw": "Beta 1.8",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7168,22 +8982,39 @@
 			"enName": "Pumpkin Seeds",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"自然方块"
+			],
 			"wikiSubGroup": "自然方块",
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"自然生成",
+				"容器战利品",
+				"合成",
+				"交易",
+				"后期生成"
+			],
+			"usage": [
+				"耕作",
+				"繁殖",
+				"驯服",
+				"堆肥"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 69,
 				"id": "Beta 1.8",
 				"raw": "Beta 1.8",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7193,22 +9024,38 @@
 			"enName": "Melon Seeds",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"自然方块"
+			],
 			"wikiSubGroup": "自然方块",
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"自然生成",
+				"容器战利品",
+				"合成",
+				"交易"
+			],
+			"usage": [
+				"耕作",
+				"繁殖",
+				"驯服",
+				"堆肥"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 69,
 				"id": "Beta 1.8",
 				"raw": "Beta 1.8",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7298,19 +9145,27 @@
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"猫的礼物"
+			],
+			"usage": [
+				"食物",
+				"熔炼材料",
+				"狼",
+				"交易"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 69,
 				"id": "Beta 1.8",
 				"raw": "Beta 1.8",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7326,19 +9181,30 @@
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
 			"craft": [
-				"熔炉",
-				"营火"
+				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"烹饪",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"食物",
+				"狼"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 69,
 				"id": "Beta 1.8",
 				"raw": "Beta 1.8",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7387,23 +9253,36 @@
 			"stackSize": 16,
 			"maxDurability": null,
 			"inventoryCategory": [
-				"工具与实用物品"
+				"工具与实用物品",
+				"材料"
 			],
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"交易",
+				"以物易物"
+			],
+			"usage": [
+				"传送",
+				"静止室",
+				"生成末影螨",
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 69,
 				"id": "Beta 1.8",
 				"raw": "Beta 1.8",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7418,19 +9297,24 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落"
+			],
+			"usage": [
+				"合成材料",
+				"燃料"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9 Prerelease",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7445,19 +9329,24 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落"
+			],
+			"usage": [
+				"酿造材料",
+				"合成材料"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9 Prerelease",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7507,22 +9396,38 @@
 			"enName": "Glass Bottle",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"材料"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"合成",
+				"饮用",
+				"泥巴",
+				"炼药锅",
+				"容器战利品"
+			],
+			"usage": [
+				"收集液体",
+				"交易",
+				"合成材料"
+			],
+			"itemDrop": [
+				"生物掉落",
+				"容器"
+			],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9 Prerelease 2",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7558,23 +9463,32 @@
 			"stackSize": 64,
 			"maxDurability": null,
 			"inventoryCategory": [
-				"食物与饮品"
+				"食物与饮品",
+				"材料"
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品"
+			],
+			"usage": [
+				"食物",
+				"合成材料",
+				"酿造材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9 Prerelease 2",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7593,9 +9507,14 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"酿造材料",
+				"交易"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
@@ -7620,15 +9539,21 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"酿造台燃料",
+				"酿造材料"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9 Prerelease 2",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7647,15 +9572,25 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成"
+			],
+			"usage": [
+				"酿造材料",
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9 Prerelease 2",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7676,9 +9611,15 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"定位要塞",
+				"激活末地传送门",
+				"合成材料"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
@@ -7694,22 +9635,34 @@
 			"enName": "Glistering Melon Slice",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"材料"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易"
+			],
+			"usage": [
+				"酿造材料",
+				"猪灵"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9 Prerelease 4",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -10510,9 +12463,17 @@
 			"rarity": "不常见",
 			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"交易"
+			],
+			"usage": [
+				"经验"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 73,
 				"id": "1.2.1",
@@ -10529,7 +12490,8 @@
 			"stackSize": 64,
 			"maxDurability": null,
 			"inventoryCategory": [
-				"工具与实用物品"
+				"工具与实用物品",
+				"材料"
 			],
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "普通",
@@ -10537,15 +12499,24 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"以物易物"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
-				"k": 70,
-				"id": "1.0.0",
-				"raw": "Beta 1.9 Prerelease",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"k": 73,
+				"id": "1.2.1",
+				"raw": "1.2.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -10591,7 +12562,7 @@
 			"stackSize": 1,
 			"maxDurability": null,
 			"inventoryCategory": [
-				"材料"
+				"工具与实用物品"
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
@@ -10599,15 +12570,26 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"自然生成",
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"写作",
+				"讲台",
+				"格式代码",
+				"签名",
+				"雕纹书架",
+				"交易"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 78,
 				"id": "1.3.1",
-				"raw": "12w17a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.3.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -10691,16 +12673,24 @@
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"普通攻击",
+				"猛击",
+				"采矿",
+				"可附魔",
+				"修理"
+			],
+			"itemDrop": [],
 			"firstVersion": {
-				"k": 155,
-				"id": "1.20.5",
-				"raw": "24w11a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"k": 157,
+				"id": "1.21",
+				"raw": "1.21",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -10831,19 +12821,31 @@
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"自然生成",
+				"生物掉落",
+				"容器战利品"
+			],
+			"usage": [
+				"耕作",
+				"食物",
+				"繁殖",
+				"熔炼材料",
+				"交易",
+				"堆肥"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w34a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -10859,19 +12861,30 @@
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
 			"craft": [
-				"熔炉",
-				"营火"
+				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"生成物品",
+				"烹饪"
+			],
+			"usage": [
+				"合成材料",
+				"堆肥",
+				"食物",
+				"交易"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w34a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -10886,19 +12899,24 @@
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"耕作"
+			],
+			"usage": [
+				"食物"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w34a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -10936,7 +12954,8 @@
 			"stackSize": 64,
 			"maxDurability": null,
 			"inventoryCategory": [
-				"食物与饮品"
+				"食物与饮品",
+				"材料"
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
@@ -10944,15 +12963,26 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易"
+			],
+			"usage": [
+				"食物",
+				"动物食物",
+				"酿造材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w34a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -10967,19 +12997,23 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "稀有",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w34a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -10998,15 +13032,26 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"食物",
+				"堆肥"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w37a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11056,18 +13101,22 @@
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 83,
 				"id": "1.4.6",
-				"raw": "12w49a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.4.6",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11082,19 +13131,32 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "稀有",
-			"craft": [
-				"无"
+			"craft": [],
+			"renewable": "partial",
+			"obtain": [
+				"容器战利品",
+				"钓鱼",
+				"交易",
+				"掉落物",
+				"附魔",
+				"以物易物"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"usage": [
+				"用于附魔",
+				"解附魔",
+				"雕纹书架"
+			],
+			"itemDrop": [
+				"容器",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 83,
 				"id": "1.4.6",
-				"raw": "12w49a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.4.6",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11147,15 +13209,20 @@
 				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"熔炼"
+			],
+			"usage": [
+				"合成材料",
+				"锻造台材料"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 160,
 				"id": "1.21.4",
 				"raw": "1.21.4",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11170,19 +13237,23 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 99,
 				"id": "1.8",
-				"raw": "14w25a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11231,19 +13302,26 @@
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落"
+			],
+			"usage": [
+				"熔炼材料",
+				"狼",
+				"交易",
+				"食物"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 99,
 				"id": "1.8",
-				"raw": "14w27a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11259,19 +13337,29 @@
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
 			"craft": [
-				"熔炉",
-				"营火"
+				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"烹饪",
+				"村民礼物"
+			],
+			"usage": [
+				"食物",
+				"合成材料",
+				"狼"
+			],
+			"itemDrop": [
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 99,
 				"id": "1.8",
-				"raw": "14w27a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11290,15 +13378,23 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"交易"
+			],
+			"usage": [
+				"食物",
+				"狼"
+			],
+			"itemDrop": [
+				"交易"
+			],
 			"firstVersion": {
 				"k": 99,
 				"id": "1.8",
-				"raw": "14w27a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11308,22 +13404,30 @@
 			"enName": "Rabbit's Foot",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"材料"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"猫的礼物"
+			],
+			"usage": [
+				"酿造材料",
+				"交易"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 99,
 				"id": "1.8",
-				"raw": "14w27a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11408,12 +13512,27 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"染色",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
@@ -11435,18 +13554,33 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"染色",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 88,
 				"id": "1.6.1",
-				"raw": "13w16a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.6.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11462,12 +13596,27 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"染色",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 88,
 				"id": "1.6.1",
@@ -11489,12 +13638,27 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"染色",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 88,
 				"id": "1.6.1",
@@ -11516,12 +13680,27 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
+				"工作台",
 				"锻造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"染色",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 167,
 				"id": "1.21.11",
@@ -11543,12 +13722,27 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"工作台"
+				"工作台",
+				"锻造台"
 			],
-			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"容器战利品",
+				"合成",
+				"交易",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"染色",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
@@ -11573,15 +13767,25 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"拴住生物"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 88,
 				"id": "1.6.1",
-				"raw": "13w16a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.6.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11600,15 +13804,28 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"钓鱼",
+				"交易"
+			],
+			"usage": [
+				"限制",
+				"行为",
+				"隐藏彩蛋"
+			],
+			"itemDrop": [
+				"容器",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 88,
 				"id": "1.6.1",
-				"raw": "13w16b",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.6.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11619,23 +13836,25 @@
 			"stackSize": 1,
 			"maxDurability": null,
 			"inventoryCategory": [
-				"工具与实用物品"
+				"管理员工具"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"rarity": "史诗",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"指令"
+			],
+			"usage": [
+				"命令执行"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 91,
 				"id": "1.7.2",
-				"raw": "13w39a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.7.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11650,19 +13869,28 @@
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品"
+			],
+			"usage": [
+				"食物",
+				"熔炼材料",
+				"狼",
+				"交易"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 99,
 				"id": "1.8",
-				"raw": "14w27a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11678,19 +13906,28 @@
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
 			"craft": [
-				"熔炉",
-				"营火"
+				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"烹饪",
+				"村民礼物"
+			],
+			"usage": [
+				"食物",
+				"狼"
+			],
+			"itemDrop": [
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 99,
 				"id": "1.8",
-				"raw": "14w27a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11797,22 +14034,31 @@
 			"enName": "Torchflower Seeds",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"自然方块"
+			],
 			"wikiSubGroup": "自然方块",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"嗅探兽"
+			],
+			"usage": [
+				"农作物",
+				"喂养",
+				"驯服",
+				"堆肥"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
-				"k": 149,
-				"id": "1.19.4",
-				"raw": "1.19.4",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11822,22 +14068,31 @@
 			"enName": "Pitcher Pod",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"自然方块"
+			],
 			"wikiSubGroup": "自然方块",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"嗅探兽"
+			],
+			"usage": [
+				"瓶子草植株",
+				"喂养",
+				"驯服",
+				"堆肥"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
 				"raw": "1.20",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -11976,22 +14231,38 @@
 			"enName": "Splash Potion",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"食物与饮品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"酿造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"自然生成",
+				"酿造",
+				"以物易物",
+				"装瓶"
+			],
+			"usage": [
+				"酿造",
+				"使用",
+				"喷溅型水瓶",
+				"填充炼药锅",
+				"不可合成的喷溅型药水"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
-				"k": 109,
-				"id": "1.9",
-				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 70,
+				"id": "1.0.0",
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -12044,18 +14315,32 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"拾取箭矢",
+				"生物掉落",
+				"合成",
+				"交易",
+				"村民礼物",
+				"容器战利品"
+			],
+			"usage": [
+				"特殊属性",
+				"无效果药箭"
+			],
+			"itemDrop": [
+				"生物掉落",
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
 				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -12065,22 +14350,34 @@
 			"enName": "Lingering Potion",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"食物与饮品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"酿造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"酿造"
+			],
+			"usage": [
+				"创建区域效果云",
+				"滞留型水瓶",
+				"合成材料",
+				"填充炼药锅",
+				"不可合成的滞留型药水"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
 				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -12563,22 +14860,26 @@
 			"enName": "Knowledge Book",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": "仅Java版",
-			"rarity": "史诗",
-			"craft": [
+			"inventoryCategory": [
 				"无"
 			],
+			"wikiSubGroup": "仅Java版",
+			"rarity": "史诗",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"指令"
+			],
+			"usage": [
+				"学习配方"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 120,
 				"id": "1.12",
 				"raw": "1.12",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -12588,22 +14889,26 @@
 			"enName": "Debug Stick",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"管理员工具"
+			],
 			"wikiSubGroup": "管理员用品",
 			"rarity": "史诗",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"指令"
+			],
+			"usage": [
+				"状态修改"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 123,
 				"id": "1.13",
 				"raw": "1.13",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -12617,20 +14922,30 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
-				"raw": "Alpha vv1.0.14",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.0.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -12644,14 +14959,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12671,14 +14996,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12698,14 +15033,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12725,14 +15070,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12752,14 +15107,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12779,14 +15144,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12806,14 +15181,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12833,14 +15218,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12860,14 +15255,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12887,14 +15292,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12914,14 +15329,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12941,14 +15366,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12968,14 +15403,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -12995,14 +15440,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -13022,14 +15477,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 142,
 				"id": "1.18",
@@ -13049,14 +15514,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -13076,20 +15551,30 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
 				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
-				"raw": "Alpha vv1.0.14",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.0.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13103,14 +15588,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -13130,14 +15625,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -13157,14 +15662,24 @@
 				"工具与实用物品"
 			],
 			"wikiSubGroup": "工具与实用物品",
-			"rarity": "普通",
+			"rarity": "混合",
 			"craft": [
-				"无"
+				"工作台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
@@ -13180,22 +15695,28 @@
 			"enName": "Disc Fragment",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "22w16a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13237,19 +15758,27 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "不常见",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 123,
 				"id": "1.13",
 				"raw": "1.13",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13265,18 +15794,28 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"锻造台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 167,
 				"id": "1.21.11",
 				"raw": "1.21.11",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13292,12 +15831,22 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"锻造台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 167,
 				"id": "1.21.11",
@@ -13319,12 +15868,22 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"锻造台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 167,
 				"id": "1.21.11",
@@ -13349,15 +15908,25 @@
 				"锻造台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 167,
 				"id": "1.21.11",
 				"raw": "1.21.11",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13373,12 +15942,22 @@
 			"wikiSubGroup": "战斗用品",
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"锻造台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"升级"
+			],
+			"usage": [
+				"保护",
+				"熔炼材料",
+				"猪灵",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 167,
 				"id": "1.21.11",
@@ -13399,19 +15978,23 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "不常见",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 123,
 				"id": "1.13",
 				"raw": "1.13",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13430,15 +16013,30 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"生成物品",
+				"生物掉落",
+				"交易"
+			],
+			"usage": [
+				"武器",
+				"烟花",
+				"修理",
+				"可附魔",
+				"燃料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
 				"raw": "1.14",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13457,15 +16055,28 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"收获",
+				"交易",
+				"考古"
+			],
+			"usage": [
+				"食物"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
 				"raw": "1.14",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13840,19 +16451,25 @@
 			],
 			"wikiSubGroup": "工具与实用物品",
 			"rarity": "不常见",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品"
+			],
+			"usage": [
+				"触发警报！"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "22w17a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13863,23 +16480,35 @@
 			"stackSize": 64,
 			"maxDurability": null,
 			"inventoryCategory": [
+				"自然方块",
 				"食物与饮品"
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"自然生成",
+				"容器战利品",
+				"后期生成"
+			],
+			"usage": [
+				"食物",
+				"堆肥",
+				"繁殖",
+				"交易",
+				"实体移动"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
 				"raw": "1.14",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13890,23 +16519,35 @@
 			"stackSize": 64,
 			"maxDurability": null,
 			"inventoryCategory": [
+				"自然方块",
 				"食物与饮品"
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"自然生成",
+				"容器战利品",
+				"后期生成"
+			],
+			"usage": [
+				"放置",
+				"生长",
+				"食物",
+				"光源",
+				"堆肥",
+				"繁殖"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -13991,19 +16632,23 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "不常见",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "22w14a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -14046,22 +16691,32 @@
 			"enName": "Netherite Upgrade",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"材料"
+			],
 			"wikiSubGroup": null,
-			"rarity": "普通",
+			"rarity": "不常见",
 			"craft": [
 				"工作台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品"
+			],
+			"usage": [
+				"合成材料",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
-				"k": 149,
-				"id": "1.19.4",
-				"raw": "1.19.4",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -14521,22 +17176,30 @@
 			"enName": "Angler Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
 				"raw": "1.20",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -14546,16 +17209,24 @@
 			"enName": "Archer Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14571,16 +17242,24 @@
 			"enName": "Arms Up Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14596,16 +17275,24 @@
 			"enName": "Blade Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14621,16 +17308,24 @@
 			"enName": "Brewer Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14646,16 +17341,24 @@
 			"enName": "Burn Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14671,16 +17374,24 @@
 			"enName": "Danger Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14696,16 +17407,24 @@
 			"enName": "Explorer Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14721,16 +17440,24 @@
 			"enName": "Flow Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 155,
 				"id": "1.20.5",
@@ -14746,16 +17473,24 @@
 			"enName": "Friend Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14771,16 +17506,24 @@
 			"enName": "Guster Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 155,
 				"id": "1.20.5",
@@ -14796,16 +17539,24 @@
 			"enName": "Heart Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14821,16 +17572,24 @@
 			"enName": "Heartbreak Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14846,16 +17605,24 @@
 			"enName": "Howl Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14871,16 +17638,24 @@
 			"enName": "Miner Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14896,16 +17671,24 @@
 			"enName": "Mourner Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14921,16 +17704,24 @@
 			"enName": "Plenty Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14946,16 +17737,24 @@
 			"enName": "Prize Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -14971,16 +17770,24 @@
 			"enName": "Scrape Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 155,
 				"id": "1.20.5",
@@ -14996,16 +17803,24 @@
 			"enName": "Sheaf Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -15021,16 +17836,24 @@
 			"enName": "Shelter Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -15046,16 +17869,24 @@
 			"enName": "Skull Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -15071,16 +17902,24 @@
 			"enName": "Snort Pottery Sherd",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
-			"wikiSubGroup": null,
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"inventoryCategory": [
+				"材料"
 			],
+			"wikiSubGroup": null,
+			"rarity": "不常见",
+			"craft": [],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"可疑方块掉落",
+				"鉴定"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
@@ -15163,19 +18002,25 @@
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "不常见",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品"
+			],
+			"usage": [
+				"厄运"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
-				"k": 155,
-				"id": "1.20.5",
-				"raw": "24w13a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"k": 157,
+				"id": "1.21",
+				"raw": "1.21",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -15185,14 +18030,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -15209,14 +18077,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -15233,7 +18124,9 @@
 			"enName": "Black Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15248,6 +18141,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15257,8 +18152,8 @@
 				"k": 172,
 				"id": "26.3",
 				"raw": "26.3",
-				"src": "wiki History（26.3 snapshot-3）",
-				"confidence": "wiki"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -15268,7 +18163,9 @@
 			"enName": "Blue Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15283,6 +18180,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15321,7 +18220,9 @@
 			"enName": "Brown Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15336,6 +18237,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15356,14 +18259,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -15380,14 +18306,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -15428,14 +18377,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -15476,7 +18448,9 @@
 			"enName": "Cyan Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15491,6 +18465,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15511,14 +18487,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -15535,14 +18534,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -15616,7 +18638,9 @@
 			"enName": "Gray Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15631,6 +18655,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15651,7 +18677,9 @@
 			"enName": "Green Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15666,6 +18694,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15686,20 +18716,29 @@
 			"enName": null,
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"骑乘生物",
+				"染色"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
 				"raw": "1.21.6",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"src": "reference 答案",
+				"confidence": "answer"
 			},
 			"valueSrc": "wiki: Harness"
 		},
@@ -15734,14 +18773,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -15758,14 +18820,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -15782,7 +18867,9 @@
 			"enName": "Light Blue Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15797,6 +18884,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15817,7 +18906,9 @@
 			"enName": "Light Gray Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15832,6 +18923,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15852,7 +18945,9 @@
 			"enName": "Lime Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15867,6 +18962,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15911,7 +19008,9 @@
 			"enName": "Magenta Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -15926,6 +19025,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -15946,14 +19047,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": null,
 			"valueSrc": "wiki: Mineshaft_Map"
 		},
@@ -15964,14 +19088,28 @@
 			"enName": null,
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
-			"rarity": "不常见",
-			"craft": null,
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"rarity": "混合",
+			"craft": [
+				"工作台"
+			],
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 171,
 				"id": "26.2",
@@ -15988,14 +19126,28 @@
 			"enName": null,
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
-			"rarity": "不常见",
-			"craft": null,
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"rarity": "混合",
+			"craft": [
+				"工作台"
+			],
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"考古"
+			],
+			"usage": [
+				"播放音乐"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": null,
 				"id": "26.4",
@@ -16012,20 +19164,35 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"自然方块",
+				"材料"
+			],
 			"wikiSubGroup": null,
-			"rarity": null,
-			"craft": null,
+			"rarity": "普通",
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"破坏",
+				"自然生成",
+				"容器战利品"
+			],
+			"usage": [
+				"酿造材料",
+				"合成材料",
+				"交易",
+				"耕作",
+				"堆肥"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
 				"raw": "1.0.0",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"src": "reference 答案",
+				"confidence": "answer"
 			},
 			"valueSrc": "wiki: Nether_Wart"
 		},
@@ -16036,14 +19203,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16060,14 +19250,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": null,
 			"valueSrc": "wiki: Ocean_Monument_Map"
 		},
@@ -16078,7 +19291,9 @@
 			"enName": "Orange Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -16093,6 +19308,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -16113,7 +19330,9 @@
 			"enName": "Pink Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -16128,6 +19347,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -16172,14 +19393,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16196,14 +19440,25 @@
 			"enName": null,
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"燃料",
+				"运输"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": null,
 				"id": "v1.0.6",
@@ -16254,7 +19509,9 @@
 			"enName": "Purple Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -16269,6 +19526,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -16289,7 +19548,9 @@
 			"enName": "Red Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -16304,6 +19565,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -16348,14 +19611,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16420,20 +19706,36 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"材料"
+			],
 			"wikiSubGroup": null,
-			"rarity": null,
-			"craft": null,
-			"renewable": null,
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"rarity": "混合",
+			"craft": [
+				"工作台"
+			],
+			"renewable": "partial",
+			"obtain": [
+				"合成",
+				"生成物品",
+				"生物掉落",
+				"容器战利品",
+				"考古"
+			],
+			"usage": [
+				"合成材料",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
-				"k": 149,
-				"id": "1.19.4",
-				"raw": "1.19.4",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案",
+				"confidence": "answer"
 			},
 			"valueSrc": "wiki: Smithing_Template"
 		},
@@ -16444,14 +19746,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16560,14 +19885,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16584,14 +19932,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16608,14 +19979,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16632,14 +20026,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16656,14 +20073,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16680,20 +20120,38 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"材料"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"合成",
+				"耕作",
+				"考古"
+			],
+			"usage": [
+				"食物",
+				"合成材料",
+				"交易",
+				"堆肥"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
-				"k": null,
-				"id": "20100206-2034",
-				"raw": "20100206-2034",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			},
 			"valueSrc": "wiki: Wheat"
 		},
@@ -16704,7 +20162,9 @@
 			"enName": "White Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -16719,6 +20179,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [
@@ -16739,14 +20201,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
@@ -16763,14 +20248,37 @@
 			"enName": null,
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"工具与实用物品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
-			"craft": null,
+			"craft": [
+				"工作台"
+			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品",
+				"制图桌",
+				"起始地图",
+				"交易",
+				"村民礼物"
+			],
+			"usage": [
+				"地图制作",
+				"地图内容",
+				"玩家标记与指针",
+				"缩小",
+				"克隆",
+				"合成材料",
+				"标记点",
+				"锁定"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": null,
 			"valueSrc": "wiki: Woodland_Mansion_Map"
 		},
@@ -16781,7 +20289,9 @@
 			"enName": "Yellow Cushion",
 			"stackSize": 16,
 			"maxDurability": null,
-			"inventoryCategory": null,
+			"inventoryCategory": [
+				"染色方块"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
@@ -16796,6 +20306,8 @@
 			],
 			"usage": [
 				"放置",
+				"坐下",
+				"染色",
 				"燃料"
 			],
 			"itemDrop": [

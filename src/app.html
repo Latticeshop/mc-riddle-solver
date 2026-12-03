@@ -70,7 +70,11 @@
   .kv .k{color:var(--dim);min-width:92px;flex:none}
   .kv .v{flex:1;word-break:break-all}
   .kv.hit .v{color:var(--accent);font-weight:600}
+  /* 数据缺失：已填条件却没有值 → need（要点开补数据的地方）；没填条件却缺值 → unk */
+  .kv.need .v{color:var(--warn);font-weight:600}
+  .kv.unk .v{color:var(--warn)}
   .miss{color:var(--warn)}
+  .card.gap{border-color:rgba(224,179,65,.45)}
   .empty{padding:22px 12px;text-align:center;color:var(--dim);font-size:14px;line-height:1.9}
   .tag{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--panel2);
     border:1px solid var(--line);font-size:11px;flex:none}
@@ -148,9 +152,10 @@
       { key: "health", label: "生命值", type: "num", rangeKey: "healthRange" },
       { key: "behavior", label: "行为", type: "multi", opts: ["敌对", "中立", "被动", "防御"] },
       { key: "spawn", label: "生成方式", type: "multi",
-        opts: ["生物群系", "繁殖", "方块", "转换", "生成结构", "闪电", "骑乘", "增援", "主世界"] },
-      { key: "category", label: "分类", type: "multi", opts: ["无", "动物", "亡灵", "节肢动物", "水生", "傀儡", "灾厄村民"], emptyAs: "无" },
-      { key: "height", label: "高度（格）", type: "num" },
+        opts: ["生物群系", "繁殖", "方块", "转换", "生成结构", "闪电", "骑乘", "增援", "主世界", "光照等级",
+          "召唤", "刷怪笼", "魔法", "孵化", "指令", "袭击", "草地", "投射物", "围攻", "复制"] },
+      { key: "category", label: "分类", type: "multi", opts: ["无", "动物", "亡灵", "节肢动物", "水生", "傀儡", "灾厄村民", "首领"], emptyAs: "无" },
+      { key: "height", label: "高度（格）", type: "num", rangeKey: "heightRange" },
       { key: "firstVersion", label: "初始版本", type: "ver" },
     ],
     items: [
@@ -160,7 +165,9 @@
       { key: "obtain", label: "获得方式", type: "multi",
         opts: ["合成", "容器战利品", "生物掉落", "村民礼物", "交易", "熔炼", "采矿", "收获", "升级", "生成物品",
           "破坏", "自然生成", "钓鱼", "以物易物", "考古", "创造模式", "签书和羽毛笔", "复制",
-          "食用", "烹饪", "拾取箭矢", "方块掉落", "猫的礼物", "战术钓鱼", "实体掉落", "交互", "耕作"] },
+          "食用", "烹饪", "拾取箭矢", "方块掉落", "猫的礼物", "战术钓鱼", "实体掉落", "交互", "耕作",
+          "回收", "制图桌", "起始地图", "嗅探兽", "指令", "可疑方块掉落", "鉴定",
+          "砂轮", "胡萝卜/扭曲菌棒", "后期生成", "饮用", "泥巴", "炼药锅", "容器掉落", "掉落物", "附魔", "酿造", "装瓶", "堆肥箱"] },
       { key: "usage", label: "用途", type: "multi",
         opts: ["合成材料", "近战攻击", "伤害", "破坏方块耗时", "可附魔", "用于附魔", "燃料", "熔炼材料",
           "修理", "猪灵", "锻造台材料", "酿造材料", "交易", "告示牌", "打蜡", "治疗铁傀儡", "信标",
@@ -171,25 +178,35 @@
           "鹦鹉", "蘑菇牛", "猫", "海豚", "狼", "防御", "应用图案", "物品展示", "旋转", "荧光物品展示框",
           "染色护甲", "染色项圈", "给绵羊染色", "染色告示牌", "悦灵复制", "发射烟花", "鞘翅", "弩", "以物易物",
           "砍伐", "剥树皮", "剪毛", "破坏方块", "狼铠", "点燃", "炼药锅", "用桶捕捉生物", "下坐骑",
-          "拾取物品", "热带鱼桶", "美西螈桶", "蝌蚪桶", "治疗末影龙", "重生末影龙", "光束", "属性"] },
-      { key: "inventoryCategory", label: "库存类别", type: "multi", opts: ["材料", "工具与实用物品", "战斗物品", "食物与饮品", "功能性方块", "红石方块", "生成蛋", "自然方块", "无"] },
-      { key: "craft", label: "合成方式", type: "multi", emptyAs: "无", opts: ["无", "工作台", "熔炉", "营火", "锻造台"] },
+          "拾取物品", "热带鱼桶", "美西螈桶", "蝌蚪桶", "治疗末影龙", "重生末影龙", "光束", "属性",
+          "播放音乐", "限制", "隐藏彩蛋", "骑猪", "骑乘生物", "飞行", "红石电路", "治愈僵尸村民",
+          "地图制作", "地图内容", "玩家标记与指针", "缩小", "克隆", "标记点", "锁定",
+          "定位要塞", "激活末地传送门", "瓶子草植株", "学习配方", "状态修改", "农作物",
+          "防御点数", "击退抗性", "耐久度", "细雪", "可装填", "熔炼", "钓鱼", "钓住生物和其他实体",
+          "其他用途", "传送", "静止室", "生成末影螨", "收集液体", "酿造台燃料", "经验", "写作", "格式代码",
+          "签名", "普通攻击", "猛击", "采矿", "解附魔", "拴住生物", "命令执行", "酿造", "使用",
+          "喷溅型水瓶", "填充炼药锅", "不可合成的喷溅型药水", "无效果药箭", "创建区域效果云",
+          "滞留型水瓶", "不可合成的滞留型药水", "烟花", "触发警报！", "实体移动", "生长", "光源", "厄运", "坐下",
+          "火车机制", "物品运输", "挖掘", "土垠", "篝火",
+          "放大", "肥料", "创造新植物", "农夫村民", "动物食物"] },
+      { key: "inventoryCategory", label: "库存类别", type: "multi", opts: ["材料", "工具与实用物品", "战斗物品", "食物与饮品", "功能性方块", "红石方块", "生成蛋", "自然方块", "无", "功能方块", "管理员工具", "染色方块"] },
+      { key: "craft", label: "合成方式", type: "multi", emptyAs: "无", opts: ["无", "工作台", "熔炉", "营火", "锻造台", "酿造台"] },
       { key: "itemDrop", label: "掉落方式", type: "multi", emptyAs: "无", opts: ["容器", "生物掉落", "交易", "无", "钓鱼"] },
       { key: "firstVersion", label: "初始版本", type: "ver" },
     ],
     blocks: [
       { key: "renewable", label: "可再生性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
-      { key: "tool", label: "工具", type: "multi", opts: ["任意工具", "镐", "斧头", "铲子", "锄头", "剪刀", "剑", "桶", "无"] },
+      { key: "tool", label: "工具", type: "multi", opts: ["任意工具", "镐", "斧头", "铲子", "锄头", "剪刀", "剑", "桶", "刷子", "无"] },
       { key: "luminance", label: "发光性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
       { key: "fullBlock", label: "完整方块", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
       { key: "blockDrop", label: "掉落物", type: "multi", opts: ["自身", "非自身"] },
-      { key: "hardness", label: "硬度", type: "num" },
+      { key: "hardness", label: "硬度", type: "num", rangeKey: "hardnessRange" },
       { key: "transparency", label: "透明性", type: "multi", opts: ["是", "否", "部分"], map: { yes: "是", no: "否", partial: "部分" } },
       { key: "creativeCategory", label: "创造模式分类", type: "multi",
-        opts: ["原材料", "染色方块", "建筑方块", "功能方块", "红石方块", "自然方块", "工具与实用物品", "食物与饮品", "刷怪蛋", "战斗用品", "不在创造物品栏"] },
+        opts: ["原材料", "染色方块", "建筑方块", "功能方块", "红石方块", "自然方块", "工具与实用物品", "食物与饮品", "刷怪蛋", "战斗用品", "不在创造物品栏", "管理员用品"] },
       { key: "obtain", label: "获取方式", type: "multi", emptyAs: "无",
         opts: ["自然生成", "合成", "种植生长", "容器战利品", "生物产出", "交易", "方块掉落", "方块转化", "切石",
-          "机制生成", "考古", "熔炼", "以物易物", "钓鱼", "繁殖", "无"] },
+          "机制生成", "考古", "熔炼", "以物易物", "钓鱼", "繁殖", "无", "仅创造/指令"] },
       { key: "firstVersion", label: "初始版本", type: "ver" },
     ],
   };
@@ -245,26 +262,33 @@
   };
 
   // ---------- 匹配 ----------
-  // 数字：区间=开区间（不含端点），精确值=相等。区间型数据（如羊驼 15~30）按重叠判定。
+  // 数字：区间=「开区间」——端点本身不算在内（设 1~2 时，正好 1 或 2 的不算命中）；
+  // 只有「数据本身就是区间」的格子（台阶 0.8~3.5、羊毛 0.8~2）例外：区间维度玩家只能给上下限，
+  // 所以按「上下限包含整段」判定（端点算在内，正好给 0.8~3.5 也算对）。
+  // 精确值=相等（数据是区间时，落在区间内即算对）。
   function matchNum(c, row, d) {
+    const raw = row[d.key];
+    const rng = d.rangeKey ? row[d.rangeKey] : null;
+    const hasRng = Array.isArray(rng) && rng.length === 2;
+    if (raw == null && !hasRng) return { ok: false, missing: true };
+    const rlo = hasRng ? rng[0] : raw, rhi = hasRng ? rng[1] : raw;
     if (c.mode === "exact") {
       const V = c.v;
       if (V == null) return { ok: true, skip: true };
-      const raw = row[d.key];
-      if (raw == null) return { ok: false, missing: true };
-      const rng = d.rangeKey ? row[d.rangeKey] : null;
-      if (Array.isArray(rng) && rng.length === 2) return { ok: V >= rng[0] && V <= rng[1] };
-      return { ok: raw === V };
+      if (rlo === rhi) return { ok: Math.abs(rlo - V) < 1e-9 };
+      return { ok: V >= rlo - 1e-9 && V <= rhi + 1e-9 };
     }
     const lo = c.lo, hi = c.hi;
     if (lo == null && hi == null) return { ok: true, skip: true };
-    const raw = row[d.key];
-    if (raw == null) return { ok: false, missing: true };
-    let rlo = raw, rhi = raw;
-    const rng = d.rangeKey ? row[d.rangeKey] : null;
-    if (Array.isArray(rng) && rng.length === 2) { rlo = rng[0]; rhi = rng[1]; }
-    if (lo != null && !(rhi > lo)) return { ok: false };
-    if (hi != null && !(rlo < hi)) return { ok: false };
+    if (rlo === rhi) {
+      // 单值数据：严格落在开区间内
+      if (lo != null && !(rlo > lo)) return { ok: false };
+      if (hi != null && !(rlo < hi)) return { ok: false };
+      return { ok: true };
+    }
+    // 区间数据：上下限包含整段（端点算在内）
+    if (lo != null && rlo < lo) return { ok: false };
+    if (hi != null && rhi > hi) return { ok: false };
     return { ok: true };
   }
   // 多选：必须**同时包含**所有选中的标签（选几项就得占几项）；
@@ -288,7 +312,7 @@
     const vals = (Array.isArray(v) ? v : [v]).map(String);
     return { ok: vals.some(x => x.includes(q)) };
   }
-  // 版本：区间=开区间，精确版本=相等
+  // 版本：区间=「开区间」（端点本身不算在内：设 Beta 1.8 ~ 1.20 时，首现正好是 Beta 1.8 的不算命中），精确版本=相等
   function matchVer(c, row) {
     const k = row.firstVersion?.k;
     if (k == null) return { ok: false, missing: true };
@@ -308,13 +332,21 @@
     if (c.mode === "exact") return c.v == null;
     return c.lo == null && c.hi == null;
   };
+  // 该行在这个维度上是否有数据（null / 版本无 k = 未知）
+  function dimMissing(row, d) {
+    if (d.type === "ver") return row.firstVersion?.k == null;
+    if (d.type === "num" || d.type === "text") return row[d.key] == null;
+    return rowArray(row, d) == null;
+  }
 
+  // 数据缺失不再排除：命中记「已填维度里缺了几格」，缺得越多排得越后
   function runAnalysis(tab) {
     const dims = DIMS[tab], rows = DATA[tab] || [], conds = condOf(tab);
     const hits = [];
-    let missCount = 0;
+    let gapRows = 0, gapCells = 0;
     for (const row of rows) {
-      let ok = true, miss = false, score = 0;
+      let ok = true, score = 0;
+      const gap = [];
       for (const d of dims) {
         const c = conds[d.key];
         if (isUnknown(c, d)) continue;
@@ -322,16 +354,18 @@
           : d.type === "multi" ? matchMulti(c, row, d)
           : d.type === "text" ? matchText(c, row, d)
           : matchVer(c, row);
-        if (r.missing) miss = true;
+        // 该维度没数据 → 不算「不符」，保留下来、标缺少，靠排序压到后面
+        if (r.missing) { gap.push(d.key); continue; }
         if (!r.ok) { ok = false; break; }
         if (d.type === "multi") score += r.matched * 10 - r.extra;
       }
-      if (ok) hits.push({ row, score, i: hits.length });
-      else if (miss) missCount++;
+      if (!ok) continue;
+      if (gap.length) { gapRows++; gapCells += gap.length; }
+      hits.push({ row, score, gap, i: hits.length });
     }
-    // 「准确包含的优先」：命中标签多、多余标签少的排前面，同分保持原顺序
-    hits.sort((a, b) => (b.score - a.score) || (a.i - b.i));
-    state.results = { tab, hits: hits.map(x => x.row), total: rows.length, missCount };
+    // 空闲维度数少的优先 → 「准确包含」优先 → 原顺序
+    hits.sort((a, b) => (a.gap.length - b.gap.length) || (b.score - a.score) || (a.i - b.i));
+    state.results = { tab, hits, total: rows.length, gapRows, gapCells };
     renderResults();
   }
 
@@ -397,9 +431,11 @@
         fields.append(i);
       } else {
         const lo = el("input"); lo.type = "number"; lo.inputMode = "decimal"; lo.placeholder = "下限";
+        lo.title = "开区间下限：取值正好等于下限的不算命中（数据本身是区间的格子例外，按「上下限包含」判定）";
         if (c.lo != null) lo.value = String(c.lo);
         lo.oninput = () => { c.lo = num(lo.value); onEditState(); };
         const hi = el("input"); hi.type = "number"; hi.inputMode = "decimal"; hi.placeholder = "上限";
+        hi.title = "开区间上限：取值正好等于上限的不算命中（数据本身是区间的格子例外，按「上下限包含」判定）";
         if (c.hi != null) hi.value = String(c.hi);
         hi.oninput = () => { c.hi = num(hi.value); onEditState(); };
         fields.append(lo, el("span", "dash", "—"), hi);
@@ -490,6 +526,8 @@
       } else {
         const s1 = mkVerSelect("下限版本", tab);
         const s2 = mkVerSelect("上限版本", tab);
+        s1.title = "开区间下限：首现正好是这个版本的不算命中";
+        s2.title = "开区间上限：首现正好是这个版本的不算命中";
         if (c.lo != null) s1.value = String(c.lo);
         if (c.hi != null) s2.value = String(c.hi);
         s1.onchange = () => { c.lo = num(s1.value); onEditState(); };
@@ -529,7 +567,7 @@
       return p.join(" · ");
     }
     const p = [];
-    if (row.hardness != null) p.push(`硬度 ${row.hardness}`);
+    if (row.hardness != null) p.push(`硬度 ${Array.isArray(row.hardnessRange) ? `${row.hardnessRange[0]}~${row.hardnessRange[1]}` : row.hardness}`);
     if (row.tool?.length) p.push(row.tool.join("+"));
     if (row.luminance === "yes") p.push("发光");
     if (row.creativeCategory?.length) p.push(row.creativeCategory.join("+"));
@@ -537,8 +575,8 @@
   }
   const NAMESRC = { wiki: "中文维基条目", "wiki-langlink": "中文维基跨语言链接", composed: "按材质+类型拼接（待核实）", en: "仅英文名，中文名待补", official: "Mojang 官方语言文件" };
 
-  function detailRow(label, text, hit) {
-    const kv = el("div", "kv" + (hit ? " hit" : ""));
+  function detailRow(label, text, hit, miss) {
+    const kv = el("div", "kv" + (miss ? " need" : hit ? " hit" : ""));
     kv.append(el("div", "k", label), el("div", "v", text));
     return kv;
   }
@@ -572,8 +610,10 @@
     const wrap = el("div");
     wrap.id = "results";
     const head = el("div", "note");
-    head.innerHTML = `命中 <b style="color:var(--accent)">${r.hits.length}</b> / 共 ${r.total} 条`
-      + (r.missCount ? `　<span class="miss">（另有 ${r.missCount} 条因该维度数据缺失被排除）</span>` : "");    wrap.append(head);
+    head.innerHTML = `列出 <b style="color:var(--accent)">${r.hits.length}</b> / 共 ${r.total} 条`
+      + (r.gapRows
+        ? `　<span class="miss">（其中 ${r.gapRows} 条在你已填的维度上数据缺失，共 ${r.gapCells} 格：已保留、黄字标出、排在后面）</span>`
+        : "");    wrap.append(head);
     if (!r.hits.length) {
       const multiMany = DIMS[state.tab].some(d => d.type === "multi" && (condOf(state.tab)[d.key]?.values?.length ?? 0) > 1);
       const e = el("div", "empty");
@@ -583,19 +623,29 @@
       wrap.append(e);
     }
     const dims = DIMS[state.tab];
-    for (const row of r.hits.slice(0, 300)) {
-      const card = el("div", "card");
+    for (const h of r.hits.slice(0, 300)) {
+      const row = h.row;
+      // 已填维度里缺数据的 → 卡片黄边 + 「缺 N 维」，详情里黄字
+      const gapSet = new Set(h.gap);
+      const card = el("div", "card" + (h.gap.length ? " gap" : ""));
       const ch = el("div", "ch");
       ch.append(el("div", "nm", row.name || row.id), el("div", "sub", brief(row, state.tab)));
       if (row.nameSrc === "en") ch.append(el("span", "tag warn", "英文名"));
       else if (row.nameSrc === "composed") ch.append(el("span", "tag", "拼名"));
       if (row.firstVersion?.k == null) ch.append(el("span", "tag warn", "版本缺"));
+      if (h.gap.length) ch.append(el("span", "tag warn", `缺 ${h.gap.length} 维`));
       const cb = el("div", "cb");
       cb.append(detailRow("ID", row.id ?? "—"));
       cb.append(detailRow("英文名", row.enName ?? "—"));
       for (const d of dims) {
         const c = condOf(state.tab)[d.key];
-        cb.append(detailRow(d.label, dimText(row, d), !isUnknown(c, d)));
+        const miss = dimMissing(row, d);
+        const hit = !isUnknown(c, d) && !miss;
+        const kv = detailRow(d.label, dimText(row, d), hit, miss && !isUnknown(c, d));
+        // 没填条件、但该维度也缺数据 → 只淡黄提示（不在排序里算）
+        if (miss && isUnknown(c, d)) kv.classList.add("unk");
+        if (gapSet.has(d.key)) kv.title = "你填了这个维度，但这条数据里没有值——这就是要补的数据";
+        cb.append(kv);
       }
       cb.append(detailRow("名字来源", NAMESRC[row.nameSrc] ?? row.nameSrc ?? "—"));
       ch.onclick = () => card.classList.toggle("open");

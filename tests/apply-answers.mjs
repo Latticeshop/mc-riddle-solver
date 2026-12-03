@@ -2,19 +2,21 @@
 // 用法：node tests/apply-answers.mjs [--dry]
 //  - 同名答案后批次覆盖前批次
 //  - 合并条目（台阶/剑/鱼/木头…）写到所有候选行，保证按家族检索也能命中
-//  - 区间型数值（硬度 0.8～3.5）无法存单个值 → 跳过并提示
+//  - 区间型数值（硬度 0.8～3.5）连上下限一起存进 xxxRange，前端按「上下限包含」判定
 import { readFileSync, writeFileSync } from "node:fs";
 import { BATCHES, parseRows } from "./reference.mjs";
-import { DATA, SPECS, splitList, normVal, normCol, parseRange, YESNO, versionOf, primary, resolve } from "./shared.mjs";
+import { DATA, SPECS, splitList, normVal, normCol, parseRange, YESNO, versionOf, primary, resolve, NAME_ALIAS } from "./shared.mjs";
 
 const dry = process.argv.includes("--dry");
 
 // ---------- 汇总答案 ----------
+// 同一件物品的不同叫法（岩浆桶 / 熔岩桶）先归一，后批才能真正覆盖前批
+const keyOf = (name) => NAME_ALIAS[name] ?? name;
 const answerRows = { blocks: [], mobs: [], items: [] };
 for (const b of BATCHES) {
   for (const row of parseRows(b.raw, b.cols, { batch: b.id })) {
     const list = answerRows[b.table];
-    const i = list.findIndex((o) => o.name === row.name);
+    const i = list.findIndex((o) => keyOf(o.name) === keyOf(row.name));
     if (i < 0) list.push(row); else list[i] = row;
   }
 }
@@ -37,8 +39,15 @@ function plan(spec, answer) {
     case "num": {
       const r = parseRange(ans);
       if (!r) return [];
-      if (r.hi !== r.lo && Number.isFinite(r.hi)) return []; // 区间答案存不了单值
-      return [{ field: spec.key, value: r.lo }];
+      const hi = Number.isFinite(r.hi) ? r.hi : r.lo;
+      const out = [{ field: spec.key, value: r.lo }];
+      if (spec.rangeField) {
+        // 区间答案连同上下限一起存：玩家只能用「包含该区间」的上下限来猜，前端按包含判定
+        out.push({ field: spec.rangeField, value: hi === r.lo ? null : [r.lo, hi] });
+      } else if (hi !== r.lo) {
+        return []; // 该维度没有区间字段可存 → 交给「跳过」提示
+      }
+      return out;
     }
     case "health": {
       const r = parseRange(ans);
@@ -95,6 +104,9 @@ const DATA_NAME_FIX = [
   ["items", "turtle_spawn_egg", "海龟鸡蛋", "海龟刷怪蛋"],
   ["items", "copper_golem_spawn_egg", "铜鸡蛋", "铜傀儡刷怪蛋"],
   ["items", "iron_golem_spawn_egg", "铁鸡蛋", "铁傀儡刷怪蛋"],
+  // 方块表里的小麦作物行（id=wheat）曾被命名成「小麦种子」，与物品同名：
+  // 它的正确答案是「小麦植株」（掉落 小麦、小麦种子）
+  ["blocks", "wheat", "小麦种子", "小麦植株"],
 ];
 // ---------- 写回 ----------
 // 集合型维度（分类/获取方式/合成方式/掉落…）对家族是通用的，可以写到代表行；
@@ -165,8 +177,13 @@ for (const table of ["blocks", "mobs", "items"]) {
         continue;
       }
       const scope = row.variants && kind === "ver" ? [target] : targets;
+      // 多变种家族的「区间型数值」（台阶 0.8~3.5、砂岩 0.8~2）只是家族粗粒度范围，
+      // 不能盖掉逐变体已有的精确值 → 只补空（空白的照样补上，前端按包含判定也能命中）
+      const rangeFill = kind === "num" && spec[col].rangeField
+        && edits.some((e) => e.field === spec[col].rangeField && Array.isArray(e.value));
       for (const { field, value } of edits) {
         for (const t2 of scope) {
+          if (rangeFill && row.variants && t2[field] != null) continue;
           const before = JSON.stringify(t2[field] ?? null);
           const after = JSON.stringify(value ?? null);
           if (before === after) continue;
@@ -195,6 +212,25 @@ for (const r of DATA.blocks) {
   if (JSON.stringify([r.blockDrop ?? null, r.blockDropList ?? null]) !== before) dropsFixed++;
 }
 if (dropsFixed) changed.blocks["掉落物二元修正"] = dropsFixed;
+
+// ---------- 区间字段与单值自洽 ----------
+// 家族聚合算出的区间会被写到「该维度本来不一样」的变体上（磨制黑石压力板 0.5 套上家族 1.5~2）。
+// 单值是该变体的真实取值，区间只作家族粗粒度提示；两者冲突时丢掉区间，免得判定自相矛盾。
+const RANGE_PAIRS = [
+  ["blocks", "hardness", "hardnessRange"],
+  ["mobs", "height", "heightRange"],
+];
+for (const [table, key, rkey] of RANGE_PAIRS) {
+  let n = 0;
+  for (const r of DATA[table]) {
+    const rg = r[rkey];
+    if (!Array.isArray(rg) || rg.length !== 2) continue;
+    const v = r[key];
+    if (v == null) continue;
+    if (v < rg[0] || v > rg[1]) { r[rkey] = null; n++; }
+  }
+  if (n) changed[table][`${rkey}自洽修正`] = n;
+}
 
 // 写盘：保留原文件顶层结构，只替换 rows（与原文件一致：tab 缩进、无尾换行）
 for (const table of ["blocks", "mobs", "items"]) {

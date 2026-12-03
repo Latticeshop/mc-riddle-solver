@@ -52,6 +52,136 @@ export const NAME_GROUP = {
   刷怪蛋: (r) => /刷怪蛋$/.test(r.name),
   // 鸡蛋三变种（1.21.9 起的冷/暖鸡：鸡蛋、蓝色鸡蛋、棕色鸡蛋）答案按家族给
   鸡蛋: (r) => /^(蓝色|棕色)?鸡蛋?$/.test(r.name),
+  // 鱼（多变种）= 可钓到的四种鱼；鱿鱼/发光鱿鱼不是鱼，别混进来
+  鱼: (r) => ["鲑鱼", "河豚", "热带鱼", "鳕鱼"].includes(r.name),
+  // 音乐唱片（多变种）：中文名就是曲名（13/cat/blocks…），只能按 ID 认族
+  音乐唱片: (r) => /^music_disc_/.test(r.id || ""),
+  // 地图（多变种）：藏宝图/探险家地图/村庄地图…都是 filled_map 的变体；
+  // 「空地图」是另一件物品（未绘制），不属于这一族
+  地图: (r) => /地图$/.test(r.name) && r.name !== "空地图",
+  // 栅栏（多变种）：各木种栅栏 + 下界砖栅栏；「XX栅栏门」是另一族，别混进来
+  栅栏: (r) => /栅栏$/.test(r.name),
+  // 铜块（多变种）：氧化/涂蜡的整块铜；切制/雕纹/粗铜块是不同方块
+  铜块: (r) => /^(涂蜡的)?(斑驳的|风化的|氧化的)?铜块$/.test(r.name),
+  // 蕨（多变种）：蕨 + 大型蕨（盆栽另行命名，不算）
+  蕨: (r) => /^(大型)?蕨$/.test(r.name),
+  // 珊瑚（多变种）：五色珊瑚本体；珊瑚块/珊瑚扇是另外的方块
+  珊瑚: (r) => /^(管|脑纹|气泡|火|鹿角)珊瑚$/.test(r.name),
+  // 南瓜（多变种）：南瓜 + 雕刻南瓜（南瓜灯是光源，单独算）
+  南瓜: (r) => /^(雕刻)?南瓜$/.test(r.name),
+  // 硫黄（多变种）：1.16 后的整块硫黄变体；台阶/楼梯/墙/尖锥/砖另算
+  硫黄: (r) => /^(雕纹|磨制|烈性)?硫黄$/.test(r.name),
+  // 树苗（多变种）：各木种树苗；「XX树苗盆栽」是花盆里的，不算
+  树苗: (r) => /树苗$/.test(r.name),
+  // 挽具（多变种）：16 色挽具 + 未染色挽具
+  挽具: (r) => /挽具$/.test(r.name),
+  // 陶片（多变种）：23 种纹样陶片
+  陶片: (r) => /陶片$/.test(r.name),
+  // 告示牌（多变种）：各木种告示牌（含悬挂式）
+  告示牌: (r) => /告示牌$/.test(r.name),
+  // 炼药锅（多变种）：空锅 + 装水/熔岩/细雪的锅
+  炼药锅: (r) => /炼药锅$/.test(r.name),
+  // 铜箱子 / 铜傀儡像（多变种）：氧化与涂蜡的整套变体
+  铜箱子: (r) => /铜箱子$/.test(r.name),
+  铜傀儡像: (r) => /铜傀儡像$/.test(r.name),
+  // 生物头颅（多变种）：XX头颅 / XX的头 + 龙首（含墙上的）
+  生物头颅: (r) => /(头颅|的头)$/.test(r.name) || r.name === "龙首" || r.name === "墙上的龙首",
+  // 树叶（多变种）：各木种树叶
+  树叶: (r) => /树叶$/.test(r.name),
+  // 花盆（多变种）：空花盆 + 各种盆栽
+  花盆: (r) => /^花盆$/.test(r.name) || /盆栽$/.test(r.name),
+  // 枯草丛（多变种）：矮/高枯草丛
+  枯草丛: (r) => /枯草丛$/.test(r.name),
+  // 木板（多变种）：各木种木板
+  木板: (r) => /木板$/.test(r.name),
+  // 花岗岩 / 安山岩（多变种）：本体 + 磨制（台阶/楼梯/墙另算）
+  花岗岩: (r) => /^(磨制)?花岗岩$/.test(r.name),
+  安山岩: (r) => /^(磨制)?安山岩$/.test(r.name),
+  // 虫蚀方块（多变种）：虫蚀的XX
+  虫蚀方块: (r) => /^虫蚀的/.test(r.name),
+  // 蘑菇方块（多变种）：红/棕色蘑菇方块
+  蘑菇方块: (r) => /蘑菇方块$/.test(r.name),
+  // 命令方块（多变种）：普通/循环/连锁
+  命令方块: (r) => /命令方块$/.test(r.name),
+  // 按钮 / 压力板（多变种）：各材质
+  按钮: (r) => /按钮$/.test(r.name),
+  压力板: (r) => /压力板$/.test(r.name),
+  // 红石矿石 / 金矿石（多变种）：含深层（金矿石还含下界金矿石）
+  红石矿石: (r) => /红石矿石$/.test(r.name),
+  金矿石: (r) => /金矿石$/.test(r.name),
+  // 剑（多变种）：各材质剑
+  剑: (r) => /剑$/.test(r.name),
+  // 盔甲四件套 + 马铠 + 鹦鹉螺铠（多变种）：各材质（含下界合金）
+  头盔: (r) => /头盔$/.test(r.name),
+  胸甲: (r) => /胸甲$/.test(r.name),
+  护腿: (r) => /护腿$/.test(r.name),
+  靴子: (r) => /靴子$/.test(r.name),
+  马铠: (r) => /马铠$/.test(r.name),
+  鹦鹉螺铠: (r) => /鹦鹉螺铠$/.test(r.name),
+  山羊角: (r) => /山羊角$/.test(r.name),
+  // 船（多变种）：各木种船；「XX运输船」是另一族（运输船）
+  船: (r) => /船$/.test(r.name) && !/运输船$/.test(r.name),
+  // 玻璃（多变种）：玻璃 + 16 色染色玻璃；玻璃板、遮光玻璃各自成族
+  玻璃: (r) => /玻璃$/.test(r.name) && !/玻璃板$/.test(r.name) && r.name !== "遮光玻璃",
+  // 玻璃板（多变种）：玻璃板 + 16 色玻璃板
+  玻璃板: (r) => /玻璃板$/.test(r.name),
+  // 砂岩（多变种）：各切制/雕纹/平滑砂岩（含红砂岩系）
+  砂岩: (r) => /砂岩$/.test(r.name),
+  // 陶瓦（多变种）：16 色陶瓦；「带釉陶瓦」是另一族
+  陶瓦: (r) => /陶瓦$/.test(r.name) && !/带釉陶瓦$/.test(r.name),
+  // 带釉陶瓦（多变种）：16 色带釉陶瓦
+  带釉陶瓦: (r) => /带釉陶瓦$/.test(r.name),
+  // 海绵（多变种）：干/湿海绵
+  海绵: (r) => /海绵$/.test(r.name),
+  // 海草（多变种）：海草 + 高海草（海带另算）
+  海草: (r) => /海草$/.test(r.name),
+  // 铜栏杆 / 铜链（多变种）：氧化与涂蜡的整套变体
+  铜栏杆: (r) => /铜栏杆$/.test(r.name),
+  铜链: (r) => /铜链$/.test(r.name),
+  // 闪长岩（多变种）：本体 + 磨制
+  闪长岩: (r) => /^(磨制)?闪长岩$/.test(r.name),
+  // 火把（多变种）：火把/墙上/灵魂/铜火把；红石火把另有答案
+  火把: (r) => /火把$/.test(r.name) && !/红石火把$/.test(r.name),
+  // 火（多变种）：火 + 灵魂火（营火是方块，另算）
+  火: (r) => /^(灵魂)?火$/.test(r.name),
+  // 竹块（多变种）：竹块 + 去皮竹块
+  竹块: (r) => /竹块$/.test(r.name),
+  // 煤矿石 / 绿宝石矿石（多变种）：含深层
+  煤矿石: (r) => /煤矿石$/.test(r.name),
+  绿宝石矿石: (r) => /绿宝石矿石$/.test(r.name),
+  // 潜影盒（多变种）：未染色 + 16 色
+  潜影盒: (r) => /潜影盒$/.test(r.name),
+  // 混凝土 / 混凝土粉末（多变种）：16 色
+  混凝土: (r) => /混凝土$/.test(r.name),
+  混凝土粉末: (r) => /混凝土粉末$/.test(r.name),
+  // 羊毛（多变种）：16 色
+  羊毛: (r) => /羊毛$/.test(r.name),
+  // 原木（多变种）：各木种原木（木头是六面树皮，另算）
+  原木: (r) => /原木$/.test(r.name),
+  // 蘑菇（多变种）：红/棕色蘑菇
+  蘑菇: (r) => /^(红色|棕色)蘑菇$/.test(r.name),
+  // 展示架（多变种）：氧化与涂蜡的整套变体
+  展示架: (r) => /展示架$/.test(r.name),
+  // 工具材质族：镐/锄/锹（斧、剑、矛另有规则）
+  镐: (r) => /镐$/.test(r.name),
+  锄: (r) => /锄$/.test(r.name),
+  锹: (r) => /锹$/.test(r.name),
+  // 楼梯（多变种）：各材质楼梯
+  楼梯: (r) => /楼梯$/.test(r.name),
+  // 矮草丛（多变种）：矮/高草丛（枯草丛另有规则）
+  矮草丛: (r) => /^(矮|高)草丛$/.test(r.name),
+  // 菌索（多变种）：绯红/诡异菌索
+  菌索: (r) => /菌索$/.test(r.name),
+  // 菌（多变种）：绯红/诡异菌（菌索、菌光体另算）
+  菌: (r) => /^(绯红|诡异)菌$/.test(r.name),
+  // 菌岩（多变种）：绯红/诡异菌岩
+  菌岩: (r) => /菌岩$/.test(r.name),
+  // 紫珀块（多变种）：紫珀块 + 紫珀柱（台阶/楼梯另算）
+  紫珀块: (r) => /^紫珀(块|柱)$/.test(r.name),
+  // 海晶石（多变种）：海晶石/海晶石砖/暗海晶石（楼梯/台阶/墙另算）
+  海晶石: (r) => /^(暗)?海晶石(砖)?$/.test(r.name),
+  // 石英块（多变种）：石英块/雕纹石英块/平滑石英块/石英砖/石英柱（楼梯/台阶/矿石另算）
+  石英块: (r) => /^(雕纹|平滑)?石英(块|砖|柱)$/.test(r.name),
   // 「木头」= 六面树皮方块（橡木/云杉木/…/绯红菌核），和「原木」是两组不同的方块
   木头: (r) => /_wood$|_hyphae$/.test(r.id || ""),
   // 坐垫 16 色（26.3 新增）
@@ -113,6 +243,8 @@ export const normVer = (s) =>
   String(s ?? "")
     .replace(/^Alpha v/, "Alpha ")
     .replace(/^Beta v/, "Beta ")
+    // 答案里的升降箭头（40 ↓ / Beta 1.8 ↑）只是猜谜时的方向标注，不代表取值
+    .replace(/[↑↓]/g, "")
     .trim();
 export const patchOf = (a, b) => {
   const ma = /^(\d+\.\d+)\.\d+$/.exec(a),
@@ -147,7 +279,7 @@ export const SPECS = {
     luminance: { label: "发光性", key: "luminance", kind: "tri" },
     fullBlock: { label: "完整方块", key: "fullBlock", kind: "tri" },
     drops: { label: "掉落物", kind: "drops" },
-    hardness: { label: "硬度", key: "hardness", kind: "num" },
+    hardness: { label: "硬度", key: "hardness", kind: "num", rangeField: "hardnessRange" },
     transparency: { label: "透明性", key: "transparency", kind: "tri" },
     category: { label: "创造模式分类", key: "creativeCategory", kind: "set" },
     how: { label: "获取方式", key: "obtain", kind: "set", emptyTok: "无" },
@@ -158,7 +290,7 @@ export const SPECS = {
     behavior: { label: "行为", key: "behavior", kind: "set" },
     spawn: { label: "生成方式", key: "spawn", kind: "set" },
     category: { label: "分类", key: "category", kind: "set", emptyTok: "无" },
-    height: { label: "高度", key: "height", kind: "num" },
+    height: { label: "高度", key: "height", kind: "num", rangeField: "heightRange" },
     version: { label: "初始版本", kind: "ver" },
   },
   items: {
@@ -365,11 +497,14 @@ export function cmp1(c, spec, ans) {
       const r = parseRange(ans);
       if (!r) return J("todo", `答案无法解析：${ans}`);
       const v = numOf(c[key]);
-      return v == null
-        ? J("todo", "数据缺失")
-        : r.test(v)
-          ? J("ok")
-          : J("bad", v);
+      const rng = spec.rangeField && Array.isArray(c[spec.rangeField]) ? c[spec.rangeField] : null;
+      const dlo = rng ? numOf(rng[0]) : v;
+      const dhi = rng ? numOf(rng[1]) : v;
+      if (dlo == null || dhi == null) return J("todo", "数据缺失");
+      // 答案区间必须整段包含数据区间（区间型数据不能只碰到一端就算对）
+      const wantHi = Number.isFinite(r.hi) ? r.hi : r.lo;
+      const mine = dlo === dhi ? String(dlo) : `${dlo}~${dhi}`;
+      return r.lo <= dlo && dhi <= wantHi ? J("ok") : J("bad", mine);
     }
     case "health": {
       const r = parseRange(ans);

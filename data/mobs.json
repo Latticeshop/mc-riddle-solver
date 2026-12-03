@@ -17,11 +17,13 @@
 			"health": 10,
 			"healthRange": null,
 			"behavior": [
-				"中立",
 				"被动"
 			],
 			"behaviorSource": "攻击非玩家",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -30,9 +32,9 @@
 			"firstVersion": {
 				"k": 73,
 				"id": "1.2.1",
-				"raw": "12w04a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.2.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -47,7 +49,9 @@
 				"被动"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系"
+			],
 			"category": [
 				"动物"
 			],
@@ -56,9 +60,9 @@
 			"firstVersion": {
 				"k": 114,
 				"id": "1.10",
-				"raw": "16w20a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.10",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -72,7 +76,9 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"光照等级"
+			],
 			"category": [
 				"动物"
 			],
@@ -81,9 +87,9 @@
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w38a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -97,7 +103,11 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖",
+				"骑乘"
+			],
 			"category": [
 				"动物"
 			],
@@ -106,9 +116,9 @@
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w13a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -122,7 +132,11 @@
 				"被动"
 			],
 			"behaviorSource": "无攻击行为",
-			"spawn": null,
+			"spawn": [
+				"生成结构",
+				"繁殖",
+				"转换"
+			],
 			"category": [],
 			"height": 1.95,
 			"width": 0.6,
@@ -145,18 +159,21 @@
 				"敌对"
 			],
 			"behaviorSource": "Boss",
-			"spawn": null,
+			"spawn": [
+				"召唤"
+			],
 			"category": [
-				"亡灵"
+				"亡灵",
+				"首领"
 			],
 			"height": 3.5,
 			"width": 0.9,
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w34a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -170,7 +187,9 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生成结构"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -179,9 +198,9 @@
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w36a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -217,19 +236,22 @@
 			"health": 12,
 			"healthRange": null,
 			"behavior": [
-				"敌对"
+				"敌对",
+				"中立"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"刷怪笼"
+			],
 			"category": [
 				"节肢动物"
 			],
 			"height": 0.5,
 			"width": 0.7,
 			"firstVersion": {
-				"k": 70,
-				"id": "1.0.0",
-				"raw": "1.0.0",
+				"k": 69,
+				"id": "Beta 1.8",
+				"raw": "Beta 1.8",
 				"src": "reference 答案",
 				"confidence": "answer"
 			}
@@ -245,7 +267,11 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"方块",
+				"刷怪笼",
+				"魔法"
+			],
 			"category": [
 				"节肢动物"
 			],
@@ -270,7 +296,9 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系"
+			],
 			"category": [],
 			"height": 4,
 			"width": 4,
@@ -293,19 +321,21 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"光照等级"
+			],
 			"category": [
-				"水生",
-				"动物"
+				"动物",
+				"水生"
 			],
 			"height": 0.8,
 			"width": 0.8,
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
-				"raw": "21w03a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.17",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -316,23 +346,26 @@
 			"health": 1,
 			"healthRange": null,
 			"behavior": [
-				"中立"
+				"敌对"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"方块",
+				"召唤"
+			],
 			"category": [],
 			"height": 2.7,
 			"width": 0.9,
 			"firstVersion": {
-				"k": null,
-				"id": null,
-				"raw": "24w40a",
-				"src": "未解析",
-				"confidence": "none"
+				"k": 160,
+				"id": "1.21.4",
+				"raw": "1.21.4",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
-			"id": "leatherworker",
+			"id": "toolsmith",
 			"name": "工具匠",
 			"nameSrc": "wiki",
 			"enName": "Toolsmith",
@@ -378,9 +411,9 @@
 			"firstVersion": {
 				"k": 123,
 				"id": "1.13",
-				"raw": "18w08b",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.13",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -394,10 +427,14 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖",
+				"孵化"
+			],
 			"category": [
-				"水生",
-				"动物"
+				"动物",
+				"水生"
 			],
 			"height": 0.4,
 			"width": 1.2,
@@ -421,19 +458,21 @@
 				"被动"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系"
+			],
 			"category": [
-				"水生",
-				"动物"
+				"动物",
+				"水生"
 			],
 			"height": 0.6,
 			"width": 0.9,
 			"firstVersion": {
 				"k": 123,
 				"id": "1.13",
-				"raw": "18w15a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.13",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -473,11 +512,14 @@
 			"health": 10,
 			"healthRange": null,
 			"behavior": [
-				"中立",
-				"被动"
+				"被动",
+				"中立"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -486,9 +528,9 @@
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
-				"raw": "19w07a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -498,9 +540,13 @@
 			"enName": "Illusioner",
 			"health": 32,
 			"healthRange": null,
-			"behavior": null,
+			"behavior": [
+				"敌对"
+			],
 			"behaviorSource": "仅Java版",
-			"spawn": null,
+			"spawn": [
+				"指令"
+			],
 			"category": [
 				"灾厄村民"
 			],
@@ -509,9 +555,9 @@
 			"firstVersion": {
 				"k": 120,
 				"id": "1.12",
-				"raw": "17w16a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.12",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -525,7 +571,10 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"召唤",
+				"光照等级"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -534,9 +583,9 @@
 			"firstVersion": {
 				"k": 123,
 				"id": "1.13",
-				"raw": "18w07a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.13",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -550,7 +599,11 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生成结构",
+				"袭击",
+				"骑乘"
+			],
 			"category": [
 				"灾厄村民"
 			],
@@ -559,9 +612,9 @@
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
-				"raw": "16w39a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -575,7 +628,12 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"草地",
+				"骑乘",
+				"投射物",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -584,9 +642,9 @@
 			"firstVersion": {
 				"k": 23,
 				"id": "Alpha v1.0.14",
-				"raw": "Alpha vv1.0.14",
-				"src": "wiki History（zh）",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.0.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -600,16 +658,19 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"方块",
+				"召唤"
+			],
 			"category": [],
 			"height": 2.9,
 			"width": 0.9,
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "exp1",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -623,7 +684,14 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"光照等级",
+				"转换",
+				"刷怪笼",
+				"骑乘",
+				"增援",
+				"围攻"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -648,7 +716,13 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"光照等级",
+				"转换",
+				"生成结构",
+				"骑乘",
+				"增援"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -657,9 +731,9 @@
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w32a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -673,7 +747,11 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"光照等级",
+				"骑乘"
+			],
 			"category": [
 				"亡灵",
 				"动物"
@@ -700,20 +778,24 @@
 				"被动"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"生成结构",
+				"骑乘"
+			],
 			"category": [
 				"亡灵",
-				"水生",
-				"动物"
+				"动物",
+				"水生"
 			],
 			"height": 0.95,
 			"width": 0.875,
 			"firstVersion": {
 				"k": 167,
 				"id": "1.21.11",
-				"raw": "25w41a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.21.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -727,7 +809,9 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"转换"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -736,9 +820,9 @@
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w14a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -785,7 +869,11 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"光照等级",
+				"骑乘"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -794,9 +882,9 @@
 			"firstVersion": {
 				"k": 167,
 				"id": "1.21.11",
-				"raw": "25w44a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.21.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -810,16 +898,18 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"袭击"
+			],
 			"category": [],
 			"height": 2.2,
 			"width": 1.95,
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
-				"raw": "18w43a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -829,18 +919,23 @@
 			"enName": "Giant",
 			"health": 100,
 			"healthRange": null,
-			"behavior": null,
+			"behavior": [
+				"被动"
+			],
 			"behaviorSource": "仅Java版",
-			"spawn": null,
+			"spawn": [
+				"光照等级",
+				"指令"
+			],
 			"category": [],
 			"height": 12,
 			"width": 3.6,
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20100205-1558",
-				"src": "wiki History（zh）",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -854,9 +949,10 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"孵化"
+			],
 			"category": [
-				"水生",
 				"动物"
 			],
 			"height": 0.3,
@@ -864,9 +960,9 @@
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "22w11a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -880,7 +976,14 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"光照等级",
+				"生物群系",
+				"刷怪笼",
+				"闪电",
+				"骑乘",
+				"生成结构"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -905,7 +1008,9 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"闪电"
+			],
 			"category": [
 				"亡灵",
 				"动物"
@@ -931,16 +1036,18 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"光照等级"
+			],
 			"category": [],
 			"height": 1.7,
 			"width": 0.6,
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Classic 0.24 SURVIVAL_TEST",
-				"src": "wiki History（zh）",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -954,7 +1061,9 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"方块"
+			],
 			"category": [
 				"动物"
 			],
@@ -963,9 +1072,9 @@
 			"firstVersion": {
 				"k": 162,
 				"id": "1.21.6",
-				"raw": "25w15a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.21.6",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1027,7 +1136,10 @@
 				"被动"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -1037,8 +1149,8 @@
 				"k": 61,
 				"id": "Beta 1.4",
 				"raw": "Beta 1.4",
-				"src": "wiki History（zh）",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1052,16 +1164,19 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生成结构",
+				"刷怪笼"
+			],
 			"category": [],
 			"height": 1.8,
 			"width": 0.6,
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9-pre1",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1075,16 +1190,18 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"主世界"
+			],
 			"category": [],
 			"height": 1.95,
 			"width": 0.6,
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
-				"raw": "19w05a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1098,7 +1215,12 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"光照等级",
+				"生物群系",
+				"转换",
+				"刷怪笼"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -1107,9 +1229,9 @@
 			"firstVersion": {
 				"k": 114,
 				"id": "1.10",
-				"raw": "16w20a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.10",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1123,18 +1245,20 @@
 				"被动"
 			],
 			"behaviorSource": "无攻击行为",
-			"spawn": null,
+			"spawn": [
+				"生物群系"
+			],
 			"category": [
 				"动物"
 			],
-			"height": null,
+			"height": 0.98,
 			"width": null,
 			"firstVersion": {
 				"k": 171,
 				"id": "26.2",
-				"raw": "snapshot-1",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "26.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1142,16 +1266,16 @@
 			"name": "驴",
 			"nameSrc": "wiki",
 			"enName": "Donkey",
-			"health": 15,
-			"healthRange": [
-				15,
-				30
-			],
+			"health": 22,
+			"healthRange": null,
 			"behavior": [
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -1160,9 +1284,9 @@
 			"firstVersion": {
 				"k": 88,
 				"id": "1.6.1",
-				"raw": "13w16a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.6.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1173,10 +1297,16 @@
 			"health": 24,
 			"healthRange": null,
 			"behavior": [
-				"敌对"
+				"敌对",
+				"被动"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"主世界",
+				"生成结构",
+				"袭击",
+				"骑乘"
+			],
 			"category": [
 				"灾厄村民"
 			],
@@ -1185,9 +1315,9 @@
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
-				"raw": "18w43a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1195,16 +1325,15 @@
 			"name": "骡",
 			"nameSrc": "wiki",
 			"enName": "Mule",
-			"health": 15,
-			"healthRange": [
-				15,
-				30
-			],
+			"health": 22,
+			"healthRange": null,
 			"behavior": [
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -1213,9 +1342,9 @@
 			"firstVersion": {
 				"k": 88,
 				"id": "1.6.1",
-				"raw": "13w16a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.6.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1229,7 +1358,11 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生成结构",
+				"繁殖",
+				"生物群系"
+			],
 			"category": [
 				"动物"
 			],
@@ -1254,7 +1387,11 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"光照等级",
+				"骑乘"
+			],
 			"category": [
 				"亡灵",
 				"动物"
@@ -1262,9 +1399,9 @@
 			"height": 2.375,
 			"width": 1.7,
 			"firstVersion": {
-				"k": 150,
-				"id": "1.20",
-				"raw": "1.20",
+				"k": 167,
+				"id": "1.21.11",
+				"raw": "1.21.11",
 				"src": "reference 答案",
 				"confidence": "answer"
 			}
@@ -1274,16 +1411,17 @@
 			"name": "马",
 			"nameSrc": "wiki",
 			"enName": "Horse",
-			"health": 15,
-			"healthRange": [
-				15,
-				30
-			],
+			"health": 22,
+			"healthRange": null,
 			"behavior": [
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"生成结构",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -1292,9 +1430,9 @@
 			"firstVersion": {
 				"k": 88,
 				"id": "1.6.1",
-				"raw": "13w16a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.6.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1305,22 +1443,24 @@
 			"health": 10,
 			"healthRange": null,
 			"behavior": [
-				"中立",
 				"被动"
 			],
 			"behaviorSource": "攻击非玩家",
-			"spawn": null,
+			"spawn": [
+				"生成结构",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
 			"height": 0.7,
 			"width": 0.6,
 			"firstVersion": {
-				"k": 73,
-				"id": "1.2.1",
-				"raw": "12w04a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"k": 126,
+				"id": "1.14",
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1331,23 +1471,25 @@
 			"health": 14,
 			"healthRange": null,
 			"behavior": [
-				"中立",
 				"被动"
 			],
 			"behaviorSource": "攻击非玩家",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
 			"category": [
-				"水生",
-				"动物"
+				"动物",
+				"水生"
 			],
 			"height": 0.42,
 			"width": 0.75,
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
-				"raw": "20w51a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.17",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1358,23 +1500,25 @@
 			"health": 10,
 			"healthRange": null,
 			"behavior": [
-				"中立",
-				"被动"
+				"中立"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
-			"category": [
-				"节肢动物",
-				"动物"
+			"spawn": [
+				"方块",
+				"繁殖"
 			],
-			"height": 0.6,
+			"category": [
+				"动物",
+				"节肢动物"
+			],
+			"height": 0.5,
 			"width": 0.7,
 			"firstVersion": {
 				"k": 131,
 				"id": "1.15",
-				"raw": "19w34a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.15",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1388,7 +1532,11 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"草地",
+				"繁殖",
+				"生成结构"
+			],
 			"category": [
 				"动物"
 			],
@@ -1413,16 +1561,21 @@
 				"敌对"
 			],
 			"behaviorSource": "Boss",
-			"spawn": null,
-			"category": [],
+			"spawn": [
+				"生成结构",
+				"召唤"
+			],
+			"category": [
+				"首领"
+			],
 			"height": 8,
 			"width": 16,
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9-pre4",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1436,7 +1589,9 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"投射物"
+			],
 			"category": [
 				"节肢动物"
 			],
@@ -1461,7 +1616,10 @@
 				"中立"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"光照等级",
+				"生物群系"
+			],
 			"category": [],
 			"height": 2.9,
 			"width": 0.6,
@@ -1469,8 +1627,8 @@
 				"k": 69,
 				"id": "Beta 1.8",
 				"raw": "Beta 1.8",
-				"src": "wiki History（zh）",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1484,7 +1642,10 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -1493,9 +1654,9 @@
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9-pre1",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1557,16 +1718,18 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"召唤"
+			],
 			"category": [],
 			"height": 0.8,
 			"width": 0.4,
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
-				"raw": "16w39a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1581,7 +1744,13 @@
 				"被动"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"转换",
+				"生物群系",
+				"骑乘",
+				"生成结构",
+				"增援"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -1606,7 +1775,12 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"草地",
+				"转换",
+				"繁殖",
+				"生成结构"
+			],
 			"category": [
 				"动物"
 			],
@@ -1655,16 +1829,22 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"光照等级",
+				"生成结构",
+				"袭击",
+				"转换",
+				"闪电"
+			],
 			"category": [],
 			"height": 1.95,
 			"width": 0.6,
 			"firstVersion": {
 				"k": 80,
 				"id": "1.4.2",
-				"raw": "12w38a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.4.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1702,16 +1882,19 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生成结构",
+				"复制"
+			],
 			"category": [],
 			"height": 1,
 			"width": 1,
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
-				"raw": "15w31a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.9",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1722,11 +1905,13 @@
 			"health": 10,
 			"healthRange": null,
 			"behavior": [
-				"中立",
 				"被动"
 			],
 			"behaviorSource": "攻击非玩家",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"转换"
+			],
 			"category": [
 				"动物"
 			],
@@ -1735,9 +1920,9 @@
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "22w11a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1751,7 +1936,10 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -1760,9 +1948,9 @@
 			"firstVersion": {
 				"k": 155,
 				"id": "1.20.5",
-				"raw": "23w51a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.20.5",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1776,10 +1964,12 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系"
+			],
 			"category": [
-				"水生",
-				"动物"
+				"动物",
+				"水生"
 			],
 			"height": 0.4,
 			"width": 0.5,
@@ -1799,10 +1989,13 @@
 			"health": 10,
 			"healthRange": null,
 			"behavior": [
-				"被动"
+				"中立"
 			],
 			"behaviorSource": "无攻击行为",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -1811,9 +2004,9 @@
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
-				"raw": "21w13a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.17",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1827,7 +2020,13 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"骑乘",
+				"刷怪笼",
+				"光照等级",
+				"增援"
+			],
 			"category": [
 				"亡灵"
 			],
@@ -1836,13 +2035,13 @@
 			"firstVersion": {
 				"k": 114,
 				"id": "1.10",
-				"raw": "16w20a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.10",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
-			"id": "leatherworker",
+			"id": "mason",
 			"name": "石匠",
 			"nameSrc": "wiki",
 			"enName": "Mason",
@@ -1876,16 +2075,20 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"魔法",
+				"刷怪笼"
+			],
 			"category": [],
-			"height": 0.52,
+			"height": 2.08,
 			"width": 0.52,
 			"firstVersion": {
 				"k": 19,
 				"id": "Alpha v1.0.11",
-				"raw": "Alpha vv1.0.11",
-				"src": "wiki History（zh）",
-				"confidence": "edition-line"
+				"raw": "Alpha 1.0.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1899,7 +2102,9 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生成结构"
+			],
 			"category": [
 				"水生"
 			],
@@ -1908,9 +2113,9 @@
 			"firstVersion": {
 				"k": 99,
 				"id": "1.8",
-				"raw": "14w25a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -1925,7 +2130,10 @@
 				"被动"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"生成结构",
+				"召唤"
+			],
 			"category": [
 				"傀儡"
 			],
@@ -1950,7 +2158,9 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"召唤"
+			],
 			"category": [
 				"傀儡"
 			],
@@ -1959,9 +2169,9 @@
 			"firstVersion": {
 				"k": 165,
 				"id": "1.21.9",
-				"raw": "25w31a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.21.9",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2073,7 +2283,11 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生成结构",
+				"袭击",
+				"骑乘"
+			],
 			"category": [
 				"灾厄村民"
 			],
@@ -2082,9 +2296,9 @@
 			"firstVersion": {
 				"k": 117,
 				"id": "1.11",
-				"raw": "16w39a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2112,7 +2326,7 @@
 			}
 		},
 		{
-			"id": "happy_ghast",
+			"id": "happy_ghast_baby",
 			"name": "小恶魂",
 			"nameSrc": "wiki",
 			"enName": "Happy Ghast",
@@ -2204,18 +2418,21 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"繁殖",
+				"孵化"
+			],
 			"category": [
 				"动物"
 			],
 			"height": 1.75,
 			"width": 1.9,
 			"firstVersion": {
-				"k": 149,
-				"id": "1.19.4",
-				"raw": "23w07a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2229,16 +2446,18 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"刷怪笼"
+			],
 			"category": [],
 			"height": 1.77,
 			"width": 0.6,
 			"firstVersion": {
-				"k": 153,
-				"id": "1.20.3",
-				"raw": "23w45a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"k": 157,
+				"id": "1.21",
+				"raw": "1.21",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2249,11 +2468,12 @@
 			"health": 4,
 			"healthRange": null,
 			"behavior": [
-				"中立",
 				"被动"
 			],
 			"behaviorSource": "攻击非玩家",
-			"spawn": null,
+			"spawn": [
+				"召唤"
+			],
 			"category": [
 				"傀儡"
 			],
@@ -2262,9 +2482,9 @@
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9-pre1",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2278,12 +2498,14 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
-			"category": [
-				"水生",
-				"动物"
+			"spawn": [
+				"生物群系"
 			],
-			"height": 0.3,
+			"category": [
+				"动物",
+				"水生"
+			],
+			"height": 0.4,
 			"width": 0.5,
 			"firstVersion": {
 				"k": 123,
@@ -2304,16 +2526,20 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"刷怪笼",
+				"生成结构"
+			],
 			"category": [],
-			"height": 0.52,
+			"height": 2.08,
 			"width": 0.52,
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9-pre1",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2356,7 +2582,9 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系"
+			],
 			"category": [
 				"动物"
 			],
@@ -2365,9 +2593,9 @@
 			"firstVersion": {
 				"k": 120,
 				"id": "1.12",
-				"raw": "17w13a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.12",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2382,19 +2610,22 @@
 				"被动"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"繁殖"
+			],
 			"category": [
-				"水生",
-				"动物"
+				"动物",
+				"水生"
 			],
 			"height": 0.95,
 			"width": 0.875,
 			"firstVersion": {
 				"k": 167,
 				"id": "1.21.11",
-				"raw": "25w41a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.21.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2408,7 +2639,11 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"生成结构",
+				"繁殖"
+			],
 			"category": [
 				"动物"
 			],
@@ -2417,9 +2652,9 @@
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w06a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2433,10 +2668,12 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生物群系"
+			],
 			"category": [
-				"水生",
-				"动物"
+				"动物",
+				"水生"
 			],
 			"height": 0.8,
 			"width": 0.8,
@@ -2444,8 +2681,8 @@
 				"k": 56,
 				"id": "Beta 1.2",
 				"raw": "Beta 1.2",
-				"src": "wiki History（zh）",
-				"confidence": "edition-line"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2483,7 +2720,9 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生成结构"
+			],
 			"category": [
 				"水生"
 			],
@@ -2492,9 +2731,9 @@
 			"firstVersion": {
 				"k": 99,
 				"id": "1.8",
-				"raw": "14w25a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.8",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2508,7 +2747,10 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"生成结构",
+				"复制"
+			],
 			"category": [],
 			"height": 0.6,
 			"width": 0.35,
@@ -2531,18 +2773,21 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"刷怪笼"
+			],
 			"category": [
 				"亡灵"
 			],
 			"height": 1.99,
 			"width": 0.6,
 			"firstVersion": {
-				"k": 153,
-				"id": "1.20.3",
-				"raw": "23w45a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"k": 157,
+				"id": "1.21",
+				"raw": "1.21",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2553,10 +2798,15 @@
 			"health": 16,
 			"healthRange": null,
 			"behavior": [
+				"中立",
 				"敌对"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"光照等级",
+				"刷怪笼",
+				"骑乘"
+			],
 			"category": [
 				"节肢动物"
 			],
@@ -2629,7 +2879,11 @@
 				"被动"
 			],
 			"behaviorSource": "无伤害能力",
-			"spawn": null,
+			"spawn": [
+				"草地",
+				"繁殖",
+				"生成结构"
+			],
 			"category": [
 				"动物"
 			],
@@ -2651,19 +2905,23 @@
 			"health": 16,
 			"healthRange": null,
 			"behavior": [
-				"中立"
+				"中立",
+				"被动"
 			],
 			"behaviorSource": "条件敌对",
-			"spawn": null,
+			"spawn": [
+				"生物群系",
+				"生成结构"
+			],
 			"category": [],
 			"height": 1.95,
 			"width": 0.6,
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w07a",
-				"src": "wiki History（zh）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2677,7 +2935,9 @@
 				"敌对"
 			],
 			"behaviorSource": "始终敌对",
-			"spawn": null,
+			"spawn": [
+				"生成结构"
+			],
 			"category": [],
 			"height": 1.95,
 			"width": 0.6,

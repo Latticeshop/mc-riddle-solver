@@ -24,6 +24,27 @@ const ok = (cond, msg) => {
 console.log("\n=== 1. 版本表 ===");
 console.log(`  版本数 ${versions.count}，最新 ${versions.latest}`);
 const kOf = (id) => versions.versions.find((v) => v.id === id)?.k;
+// 主键唯一：三张表内部 id 不能重复（前端按 id 定位，外部引用会串行）
+for (const [rows, label] of [[mobs, "生物"], [items, "物品"], [blocks, "方块"]]) {
+  const ids = rows.map((r) => r.id);
+  const dup = [...new Set(ids.filter((v, i) => ids.indexOf(v) !== i))];
+  ok(dup.length === 0, `${label} id 唯一（重复 ${dup.length ? dup.join("、") : "无"}）`);
+}
+// 区间字段必须含住自己的单值：家族聚合的粗粒度区间会被套到取值不同的变体上
+const rangeBad = [];
+for (const [rows, key, rkey, label] of [
+  [blocks, "hardness", "hardnessRange", "方块硬度"],
+  [mobs, "height", "heightRange", "生物高度"],
+]) {
+  for (const r of rows) {
+    const rg = r[rkey];
+    if (!Array.isArray(rg) || rg.length !== 2) continue;
+    const v = r[key];
+    if (v == null) continue;
+    if (v < rg[0] || v > rg[1]) rangeBad.push(`${label} ${r.name}：${v} ∉ ${rg.join("~")}`);
+  }
+}
+ok(rangeBad.length === 0, `区间字段含住单值（异常 ${rangeBad.length} 条${rangeBad.length ? "：" + rangeBad.slice(0, 5).join("；") : ""}）`);
 ok(versions.count > 150, "版本数量 > 150");
 ok(kOf("1.21.9") < kOf("1.21.10"), "1.21.9 早于 1.21.10");
 ok(kOf("1.21.10") < kOf("26.1"), "1.21.10 早于 26.1");

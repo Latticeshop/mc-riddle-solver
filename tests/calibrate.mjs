@@ -7,9 +7,11 @@
 //  3) 数据为 null / 空数组 = 还没填 → 记「待补」，不算不符
 //  4) 合并条目（台阶/剑/鱼/木头…）任一候选行对得上即算对；比较实现见 shared.mjs
 import { BATCHES, parseRows } from "./reference.mjs";
-import { SPECS, compare, resolve } from "./shared.mjs";
+import { SPECS, compare, resolve, NAME_ALIAS } from "./shared.mjs";
 
 const verbose = process.argv.includes("--verbose");
+/** 答案名归一：同一件物品的不同叫法（岩浆桶 → 熔岩桶）要算同一条，后批才能覆盖前批 */
+const keyOf = (name) => NAME_ALIAS[name] ?? name;
 
 // ---------- 汇总答案（后批次覆盖前批次） ----------
 const answerRows = { blocks: [], mobs: [], items: [] };
@@ -17,7 +19,7 @@ const conflicts = [];
 for (const b of BATCHES) {
   for (const row of parseRows(b.raw, b.cols, { batch: b.id })) {
     const list = answerRows[b.table];
-    const i = list.findIndex((o) => o.name === row.name);
+    const i = list.findIndex((o) => keyOf(o.name) === keyOf(row.name));
     if (i < 0) { list.push(row); continue; }
     const old = list[i];
     const diff = Object.keys(row).filter((k) => k !== "batch" && row[k] !== old[k]);
