@@ -1993,19 +1993,32 @@
 			"rarity": "普通",
 			"craft": [
 				"工作台",
-				"熔炉",
-				"锻造台"
+				"熔炉"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "yes",
+			"obtain": [
+				"采矿",
+				"生成物品",
+				"合成",
+				"熔炼",
+				"考古"
+			],
+			"usage": [
+				"合成材料",
+				"交易",
+				"修理",
+				"信标",
+				"锻造台材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Indev 0.31 20100128-2200",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2186,15 +2199,21 @@
 				"工作台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"采矿",
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"熔炼材料"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2256,15 +2275,21 @@
 				"工作台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"采矿",
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"熔炼材料"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2323,15 +2348,22 @@
 				"工作台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"采矿",
+				"合成"
+			],
+			"usage": [
+				"合成材料",
+				"熔炼材料",
+				"猪灵"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2393,15 +2425,25 @@
 				"工作台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"容器战利品"
+			],
+			"usage": [
+				"合成材料",
+				"锻造台材料",
+				"修理",
+				"信标"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w06a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -2420,15 +2462,22 @@
 				"熔炉"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"熔炼",
+				"容器战利品"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w06a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -6071,20 +6120,27 @@
 				"食物与饮品"
 			],
 			"wikiSubGroup": "食物与饮品",
-			"rarity": "普通",
-			"craft": [
-				"无"
+			"rarity": "稀有",
+			"craft": [],
+			"renewable": "yes",
+			"obtain": [
+				"容器战利品"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"usage": [
+				"马",
+				"合成材料",
+				"猪灵",
+				"食物"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 78,
 				"id": "1.3.1",
-				"raw": "12w21a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.3.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -6888,15 +6944,19 @@
 				"工作台"
 			],
 			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成"
+			],
+			"usage": [
+				"可附魔"
+			],
+			"itemDrop": [],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "22w14a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7734,22 +7794,32 @@
 			"enName": "Tropical Fish",
 			"stackSize": 64,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"食物与饮品"
+			],
 			"wikiSubGroup": "已移除",
 			"rarity": "普通",
-			"craft": [
-				"无"
+			"craft": [],
+			"renewable": "yes",
+			"obtain": [
+				"钓鱼",
+				"生物掉落"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"usage": [
+				"食物",
+				"交易",
+				"狼"
+			],
+			"itemDrop": [
+				"生物掉落",
+				"钓鱼"
+			],
 			"firstVersion": {
-				"k": 123,
-				"id": "1.13",
-				"raw": "1.13",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 91,
+				"id": "1.7.2",
+				"raw": "1.7.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7760,23 +7830,33 @@
 			"stackSize": 64,
 			"maxDurability": null,
 			"inventoryCategory": [
-				"食物与饮品"
+				"食物与饮品",
+				"材料"
 			],
 			"wikiSubGroup": "食物与饮品",
 			"rarity": "普通",
-			"craft": [
-				"无"
+			"craft": [],
+			"renewable": "yes",
+			"obtain": [
+				"生物掉落",
+				"钓鱼"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"usage": [
+				"食物",
+				"酿造材料",
+				"交易",
+				"狼"
+			],
+			"itemDrop": [
+				"生物掉落",
+				"钓鱼"
+			],
 			"firstVersion": {
-				"k": 123,
-				"id": "1.13",
-				"raw": "1.13",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 91,
+				"id": "1.7.2",
+				"raw": "1.7.2",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7906,19 +7986,24 @@
 			],
 			"wikiSubGroup": "原材料",
 			"rarity": "普通",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落"
+			],
+			"usage": [
+				"合成材料",
+				"告示牌"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9437,22 +9522,46 @@
 			"enName": "Potion",
 			"stackSize": 1,
 			"maxDurability": null,
-			"inventoryCategory": [],
+			"inventoryCategory": [
+				"食物与饮品"
+			],
 			"wikiSubGroup": null,
 			"rarity": "普通",
 			"craft": [
-				"无"
+				"酿造台"
 			],
-			"renewable": "no",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"renewable": "partial",
+			"obtain": [
+				"生物掉落",
+				"容器战利品",
+				"酿造",
+				"以物易物",
+				"钓鱼",
+				"交易"
+			],
+			"usage": [
+				"修改器",
+				"基础药水",
+				"效果药水",
+				"不可合成的药水",
+				"恶搞药水",
+				"亡灵生物",
+				"泥巴转换",
+				"用药水填充炼药锅",
+				"交易"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落",
+				"钓鱼",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 70,
 				"id": "1.0.0",
-				"raw": "Beta 1.9 Prerelease 2",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.0.0",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -14184,15 +14293,22 @@
 				"工作台"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"容器战利品",
+				"合成"
+			],
+			"usage": [
+				"食物"
+			],
+			"itemDrop": [
+				"容器"
+			],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
 				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -14746,19 +14862,23 @@
 			],
 			"wikiSubGroup": "战斗用品",
 			"rarity": "不常见",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落"
+			],
+			"usage": [
+				"复活令牌"
+			],
+			"itemDrop": [
+				"生物掉落"
+			],
 			"firstVersion": {
-				"k": 120,
-				"id": "1.12",
-				"raw": "1.12",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 117,
+				"id": "1.11",
+				"raw": "1.11",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -14809,15 +14929,25 @@
 				"熔炉"
 			],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"合成",
+				"熔炼",
+				"以物易物",
+				"容器战利品"
+			],
+			"usage": [
+				"合成材料"
+			],
+			"itemDrop": [
+				"容器",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 118,
 				"id": "1.11.1",
-				"raw": "16w50a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.11.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -15731,19 +15861,30 @@
 			],
 			"wikiSubGroup": "战斗用品",
 			"rarity": "稀有",
-			"craft": [
-				"无"
-			],
+			"craft": [],
 			"renewable": "yes",
-			"obtain": null,
-			"usage": null,
-			"itemDrop": null,
+			"obtain": [
+				"生物掉落",
+				"宝库战利品"
+			],
+			"usage": [
+				"近战攻击",
+				"远程攻击",
+				"鞘翅",
+				"穿刺伤害",
+				"可附魔",
+				"修理"
+			],
+			"itemDrop": [
+				"容器",
+				"生物掉落"
+			],
 			"firstVersion": {
 				"k": 123,
 				"id": "1.13",
 				"raw": "1.13",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -19460,11 +19601,11 @@
 			],
 			"itemDrop": [],
 			"firstVersion": {
-				"k": null,
-				"id": "v1.0.6",
-				"raw": "v1.0.6",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Boat"
 		},
@@ -19494,11 +19635,11 @@
 			],
 			"itemDrop": [],
 			"firstVersion": {
-				"k": 145,
-				"id": "1.19",
-				"raw": "1.19",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Chest_Boat"
 		},

@@ -3,14 +3,20 @@
 import { readFileSync } from "node:fs";
 
 const html = readFileSync("./dist/mc-solver.html", "utf8");
-const grab = (name) => {
-  const i = html.indexOf("function " + name);
+const grab = (name, kind = "function") => {
+  const i = html.indexOf((kind === "function" ? "function " : "const " + name + " = ") + name.replace(/^const /, ""));
   if (i < 0) throw new Error("产物里没找到 " + name);
   const end = html.indexOf("\n  }", i) + 4;
   return html.slice(i, end);
 };
 const matchNum = new Function(grab("matchNum") + "; return matchNum;")();
 const matchVer = new Function(grab("matchVer") + "; return matchVer;")();
+// matchMulti 用到 rowArray，一起抠出来注入
+const raStart = html.indexOf("const rowArray = (row, d) =>");
+const raEndMark = "return v;\n  };";
+const raEnd = html.indexOf(raEndMark, raStart) + raEndMark.length;
+const rowArray = new Function(html.slice(raStart, raEnd) + "\n  return rowArray;")();
+const matchMulti = new Function("rowArray", grab("matchMulti") + "; return matchMulti;")(rowArray);
 
 const versions = JSON.parse(readFileSync("./data/versions.json", "utf8"));
 const kOf = (id) => versions.versions.find((v) => v.id === id)?.k;
@@ -66,6 +72,18 @@ check("版本缺失标记 missing", matchVer({ mode: "range", lo, hi }, { firstV
 const inside = blocks.filter((r) => matchNum({ mode: "range", lo: 1, hi: 3 }, r, spec).ok);
 const bad = inside.filter((r) => !(Array.isArray(r.hardnessRange) ? r.hardnessRange[0] >= 1 && r.hardnessRange[1] <= 3 : r.hardness > 1 && r.hardness < 3));
 check(`方块硬度 1~3 开区间结果全合规（${inside.length} 条）`, bad.length, 0);
+
+// 三态多选：排除（红标签）不许包含
+const mSpec = { key: "behavior" };
+const mobRow = (arr) => ({ behavior: arr });
+check("只排除敌对：敌对生物不命中", matchMulti({ values: [], ex: ["敌对"] }, mobRow(["敌对"]), mSpec).ok, false);
+check("只排除敌对：被动生物命中", matchMulti({ values: [], ex: ["敌对"] }, mobRow(["被动"]), mSpec).ok, true);
+check("只排除敌对：被动+敌对不命中", matchMulti({ values: [], ex: ["敌对"] }, mobRow(["被动", "敌对"]), mSpec).ok, false);
+check("选中被动且排除敌对：中立生物被排除项拦下", matchMulti({ values: ["被动"], ex: ["敌对"] }, mobRow(["中立"]), mSpec).ok, false);
+check("选中被动且排除敌对：纯被动命中", matchMulti({ values: ["被动"], ex: ["敌对"] }, mobRow(["被动"]), mSpec).ok, true);
+check("排除优先于包含（同一标签既选又排 → 排除）", matchMulti({ values: ["被动"], ex: ["被动"] }, mobRow(["被动"]), mSpec).ok, false);
+check("全空=未填（skip）", matchMulti({ values: [], ex: [] }, mobRow(["被动"]), mSpec).skip, true);
+check("数据缺失仍标 missing", matchMulti({ values: [], ex: ["敌对"] }, { behavior: null }, mSpec).missing, true);
 
 console.log(fail === 0 ? `\n✅ 区间判定 ${pass}/${pass + fail} 用例通过` : `\n❌ ${fail} 项不符`);
 process.exit(fail === 0 ? 0 : 1);

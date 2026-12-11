@@ -1512,9 +1512,12 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"燧石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -1523,13 +1526,18 @@
 			"renewable": "yes",
 			"material": "mineable/shovel",
 			"resistance": 0.6,
-			"obtain": null,
+			"obtain": [
+				"以物易物",
+				"生物产出",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Classic 0.0.14a",
-				"src": "wiki History",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -7882,9 +7890,12 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"钻石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -7921,9 +7932,12 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"钻石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -7932,14 +7946,20 @@
 			"renewable": "no",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 3,
-			"obtain": null,
+			"obtain": [
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
-			}
+			},
+			"hardnessRange": [
+				3,
+				4.5
+			]
 		},
 		{
 			"id": "diamond_block",
@@ -8512,28 +8532,30 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
 				"id": "pre-alpha",
-				"raw": "Infdev 20100607",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "edition-line"
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			},
 			"valueSrc": "inherit: oak_planks"
 		},
@@ -11356,22 +11378,30 @@
 			"name": "下界传送门",
 			"nameSrc": "wiki",
 			"enName": "Nether Portal",
-			"hardness": -1,
+			"hardness": 3,
 			"tool": [
-				"无"
+				"斧头"
 			],
-			"luminance": "yes",
+			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
-			"blockDrop": null,
-			"blockDropList": null,
+			"transparency": "partial",
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"建筑方块",
+				"红石方块"
+			],
 			"wikiSubGroup": "无方块物品",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 37,
 				"id": "Alpha v1.2.0",
@@ -15082,11 +15112,11 @@
 			"luminance": "yes",
 			"fullBlock": "no",
 			"transparency": "partial",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"功能方块"
 			],
 			"wikiSubGroup": "功能方块",
 			"renewable": "no",
@@ -15391,9 +15421,12 @@
 			"fullBlock": "no",
 			"transparency": "yes",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"黑曜石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"功能方块"
@@ -15402,13 +15435,16 @@
 			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 600,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 78,
 				"id": "1.3.1",
-				"raw": "12w21a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.3.1",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -18535,22 +18571,26 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
+				"工具与实用物品",
 				"红石方块"
 			],
 			"wikiSubGroup": "红石方块",
 			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 0.7,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"容器战利品"
+			],
 			"firstVersion": {
 				"k": 85,
 				"id": "1.5",
-				"raw": "13w02a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"raw": "1.5",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -20203,24 +20243,28 @@
 			"tool": [
 				"无"
 			],
-			"luminance": "yes",
+			"luminance": "partial",
 			"fullBlock": "no",
 			"transparency": "yes",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"管理员用品"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": "default",
 			"resistance": 3600000.8,
-			"obtain": null,
+			"obtain": [
+				"仅创造/指令"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -20253,11 +20297,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": 99,
-				"id": "1.8",
-				"raw": "14w07a",
-				"src": "wiki History",
-				"confidence": "dev-mapped"
+				"k": 0,
+				"id": "pre-alpha",
+				"raw": "pre-alpha",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -25032,21 +25076,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -25068,21 +25114,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -25104,21 +25152,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -25140,21 +25190,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -25176,21 +25228,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -25212,21 +25266,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -25248,21 +25304,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -25284,21 +25342,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -25320,21 +25380,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -25360,7 +25422,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"功能方块"
@@ -25369,13 +25431,16 @@
 			"renewable": "yes",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
 				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -25389,26 +25454,31 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "partial",
+			"transparency": "yes",
 			"blockDrop": [
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"紫颂果"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
 			],
 			"wikiSubGroup": "自然方块",
-			"renewable": "yes",
+			"renewable": "partial",
 			"material": "plant;mineable/axe",
 			"resistance": 0.4,
-			"obtain": null,
+			"obtain": [
+				"种植生长",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
 				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -25768,7 +25838,9 @@
 			"blockDrop": [
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"泥土"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -25777,13 +25849,16 @@
 			"renewable": "yes",
 			"material": "mineable/shovel",
 			"resistance": 0.65,
-			"obtain": null,
+			"obtain": [
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
 				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -25898,21 +25973,25 @@
 			"luminance": "no",
 			"fullBlock": "yes",
 			"transparency": "partial",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"不在创造物品栏"
+			],
 			"wikiSubGroup": "无方块物品",
 			"renewable": "yes",
 			"material": "default",
 			"resistance": 0.5,
-			"obtain": null,
+			"obtain": [
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
 				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -28603,8 +28682,10 @@
 			"luminance": "no",
 			"fullBlock": "no",
 			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -28614,8 +28695,7 @@
 			"material": "default",
 			"resistance": 0.5,
 			"obtain": [
-				"繁殖",
-				"自然生成"
+				"生物产出"
 			],
 			"firstVersion": {
 				"k": 123,
@@ -28636,11 +28716,11 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -28649,13 +28729,16 @@
 			"renewable": "yes",
 			"material": "default",
 			"resistance": 0.5,
-			"obtain": null,
+			"obtain": [
+				"考古",
+				"生物产出"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
 				"raw": "1.20",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -30070,11 +30153,11 @@
 			],
 			"luminance": "yes",
 			"fullBlock": "no",
-			"transparency": "partial",
+			"transparency": "yes",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"功能方块"
@@ -30083,13 +30166,15 @@
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 3,
-			"obtain": null,
+			"obtain": [
+				"合成"
+			],
 			"firstVersion": {
 				"k": 123,
 				"id": "1.13",
 				"raw": "1.13",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -32143,11 +32228,11 @@
 			],
 			"luminance": "partial",
 			"fullBlock": "yes",
-			"transparency": "no",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"功能方块"
@@ -32156,13 +32241,16 @@
 			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 3.5,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
-				"raw": "18w44a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -32434,7 +32522,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"功能方块"
@@ -32443,13 +32531,18 @@
 			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 3.5,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"交易",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
-				"raw": "18w46a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -32467,7 +32560,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"功能方块"
@@ -32476,7 +32569,12 @@
 			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 3.5,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"交易",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -32758,13 +32856,17 @@
 			"tool": [
 				"斧头"
 			],
-			"luminance": "yes",
+			"luminance": "partial",
 			"fullBlock": "no",
 			"transparency": "yes",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"灵魂土",
+				"木炭"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"功能方块"
@@ -32773,13 +32875,17 @@
 			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 2,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
-				"raw": "19w02a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -32791,13 +32897,17 @@
 			"tool": [
 				"斧头"
 			],
-			"luminance": "yes",
+			"luminance": "partial",
 			"fullBlock": "no",
 			"transparency": "yes",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"灵魂土",
+				"木炭"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"功能方块"
@@ -32806,7 +32916,11 @@
 			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 2,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
@@ -32827,23 +32941,32 @@
 			"luminance": "no",
 			"fullBlock": "no",
 			"transparency": "yes",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [
+				"非自身"
+			],
+			"blockDropList": [
+				"甜浆果"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"自然方块"
+				"自然方块",
+				"食物与饮品"
 			],
 			"wikiSubGroup": "自然方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"种植生长",
+				"容器战利品",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
-				"raw": "18w49a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -33084,7 +33207,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -33093,13 +33216,16 @@
 			"renewable": "yes",
 			"material": "mineable/hoe",
 			"resistance": 1,
-			"obtain": null,
+			"obtain": [
+				"种植生长",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w06a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -33414,22 +33540,26 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
+				"功能方块",
 				"自然方块"
 			],
 			"wikiSubGroup": "自然方块",
 			"renewable": "yes",
 			"material": "mineable/hoe",
 			"resistance": 1,
-			"obtain": null,
+			"obtain": [
+				"种植生长",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w06a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -34247,21 +34377,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -34283,21 +34415,23 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/axe",
 			"resistance": 3,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 0,
@@ -34468,21 +34602,25 @@
 			"luminance": "no",
 			"fullBlock": "yes",
 			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"管理员用品"
+			],
 			"wikiSubGroup": "管理员用品",
 			"renewable": "no",
 			"material": "default",
 			"resistance": 3600000,
-			"obtain": null,
+			"obtain": [
+				"仅创造/指令"
+			],
 			"firstVersion": {
 				"k": 109,
 				"id": "1.9",
 				"raw": "1.9",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -34497,21 +34635,25 @@
 			"luminance": "no",
 			"fullBlock": "yes",
 			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"管理员用品"
+			],
 			"wikiSubGroup": "管理员用品",
 			"renewable": "no",
 			"material": "default",
 			"resistance": 3600000,
-			"obtain": null,
+			"obtain": [
+				"仅创造/指令"
+			],
 			"firstVersion": {
 				"k": 126,
 				"id": "1.14",
-				"raw": "18w46a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.14",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -34526,21 +34668,25 @@
 			"luminance": "no",
 			"fullBlock": "yes",
 			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"管理员用品"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": "default",
 			"resistance": 3600000,
-			"obtain": null,
+			"obtain": [
+				"仅创造/指令"
+			],
 			"firstVersion": {
 				"k": 161,
 				"id": "1.21.5",
 				"raw": "1.21.5",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -34554,22 +34700,26 @@
 			],
 			"luminance": "no",
 			"fullBlock": "yes",
-			"transparency": "partial",
-			"blockDrop": null,
-			"blockDropList": null,
+			"transparency": "no",
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"管理员用品"
+			],
 			"wikiSubGroup": "仅Java版",
 			"renewable": "no",
 			"material": "default",
 			"resistance": 3600000,
-			"obtain": null,
+			"obtain": [
+				"仅创造/指令"
+			],
 			"firstVersion": {
 				"k": 161,
 				"id": "1.21.5",
 				"raw": "1.21.5",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -34627,7 +34777,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"红石方块"
@@ -34636,13 +34786,16 @@
 			"renewable": "yes",
 			"material": "mineable/hoe",
 			"resistance": 0.5,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w09a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -34803,20 +34956,24 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"建筑方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 1200,
-			"obtain": null,
+			"obtain": [
+				"合成"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w06a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -34834,22 +34991,26 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
+				"原材料",
 				"自然方块"
 			],
 			"wikiSubGroup": "自然方块",
 			"renewable": "no",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 1200,
-			"obtain": null,
+			"obtain": [
+				"容器战利品",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w06a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -35584,9 +35745,12 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"金粒"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
@@ -35595,13 +35759,16 @@
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"容器战利品",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 134,
 				"id": "1.16",
-				"raw": "20w15a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.16",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -37214,9 +37381,9 @@
 			],
 			"luminance": "no",
 			"fullBlock": "yes",
-			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"transparency": "partial",
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -37225,13 +37392,15 @@
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 1.5,
-			"obtain": null,
+			"obtain": [
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -37247,9 +37416,12 @@
 			"fullBlock": "no",
 			"transparency": "yes",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"紫水晶碎片"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -37258,13 +37430,16 @@
 			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 1.5,
-			"obtain": null,
+			"obtain": [
+				"种植生长",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -37923,10 +38098,10 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
@@ -38130,9 +38305,11 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "partial",
-			"blockDrop": null,
-			"blockDropList": null,
+			"transparency": "yes",
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -38141,13 +38318,16 @@
 			"renewable": "yes",
 			"material": "mineable/hoe",
 			"resistance": 0.2,
-			"obtain": null,
+			"obtain": [
+				"机制生成",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "Deep Dark Experimental Snapshot 1",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -38383,9 +38563,12 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"粗铜"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -38394,14 +38577,20 @@
 			"renewable": "no",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 3,
-			"obtain": null,
+			"obtain": [
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
-			}
+				"src": "reference 答案",
+				"confidence": "answer"
+			},
+			"hardnessRange": [
+				3,
+				4.5
+			]
 		},
 		{
 			"id": "deepslate_copper_ore",
@@ -38416,9 +38605,12 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"粗铜"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -38427,14 +38619,20 @@
 			"renewable": "no",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 3,
-			"obtain": null,
+			"obtain": [
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
-			}
+			},
+			"hardnessRange": [
+				3,
+				4.5
+			]
 		},
 		{
 			"id": "oxidized_cut_copper",
@@ -39835,25 +40033,27 @@
 			"enName": "Copper Door",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -39871,25 +40071,27 @@
 			"enName": "Exposed Copper Door",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -39907,25 +40109,27 @@
 			"enName": "Oxidized Copper Door",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -39943,25 +40147,27 @@
 			"enName": "Weathered Copper Door",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -39979,25 +40185,27 @@
 			"enName": "Waxed Copper Door",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40015,25 +40223,27 @@
 			"enName": "Waxed Exposed Copper Door",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40051,25 +40261,27 @@
 			"enName": "Waxed Oxidized Copper Door",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40087,25 +40299,27 @@
 			"enName": "Waxed Weathered Copper Door",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40123,25 +40337,27 @@
 			"enName": "Copper Trapdoor",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40159,25 +40375,27 @@
 			"enName": "Exposed Copper Trapdoor",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40195,25 +40413,27 @@
 			"enName": "Oxidized Copper Trapdoor",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40231,25 +40451,27 @@
 			"enName": "Weathered Copper Trapdoor",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40267,25 +40489,27 @@
 			"enName": "Waxed Copper Trapdoor",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40303,25 +40527,27 @@
 			"enName": "Waxed Exposed Copper Trapdoor",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40339,25 +40565,27 @@
 			"enName": "Waxed Oxidized Copper Trapdoor",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40375,25 +40603,27 @@
 			"enName": "Waxed Weathered Copper Trapdoor",
 			"hardness": 3,
 			"tool": [
-				"镐"
+				"斧头"
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "partial",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
 				"k": 153,
@@ -40419,7 +40649,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
@@ -40428,13 +40658,18 @@
 			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石",
+				"方块转化"
+			],
 			"firstVersion": {
-				"k": 153,
-				"id": "1.20.3",
-				"raw": "1.20.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 157,
+				"id": "1.21",
+				"raw": "1.21",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -40452,16 +40687,21 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40485,16 +40725,21 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40518,16 +40763,21 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40551,16 +40801,21 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40584,16 +40839,21 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40617,16 +40877,21 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40650,16 +40915,21 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40677,28 +40947,34 @@
 			"tool": [
 				"镐"
 			],
-			"luminance": "no",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"功能方块",
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
-				"k": 153,
-				"id": "1.20.3",
-				"raw": "1.20.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 157,
+				"id": "1.21",
+				"raw": "1.21",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -40710,22 +40986,28 @@
 			"tool": [
 				"镐"
 			],
-			"luminance": "no",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"功能方块",
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40743,22 +41025,28 @@
 			"tool": [
 				"镐"
 			],
-			"luminance": "no",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"功能方块",
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40776,22 +41064,28 @@
 			"tool": [
 				"镐"
 			],
-			"luminance": "no",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"功能方块",
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40809,22 +41103,28 @@
 			"tool": [
 				"镐"
 			],
-			"luminance": "no",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"功能方块",
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40842,22 +41142,28 @@
 			"tool": [
 				"镐"
 			],
-			"luminance": "no",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"功能方块",
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40875,22 +41181,28 @@
 			"tool": [
 				"镐"
 			],
-			"luminance": "no",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"功能方块",
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -40908,22 +41220,28 @@
 			"tool": [
 				"镐"
 			],
-			"luminance": "no",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"功能方块",
+				"建筑方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 153,
 				"id": "1.20.3",
@@ -41592,16 +41910,20 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"功能方块"
+				"功能方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "功能方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
@@ -41625,16 +41947,20 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"功能方块"
+				"功能方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "功能方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
@@ -41658,16 +41984,20 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"功能方块"
+				"功能方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "功能方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
@@ -41691,16 +42021,20 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"功能方块"
+				"功能方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "功能方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
@@ -41724,16 +42058,20 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"功能方块"
+				"功能方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "功能方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
@@ -41757,16 +42095,20 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"功能方块"
+				"功能方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "功能方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
@@ -41790,16 +42132,20 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"功能方块"
+				"功能方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "功能方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
@@ -41891,24 +42237,35 @@
 			"tool": [
 				"任意工具"
 			],
-			"luminance": "partial",
+			"luminance": "yes",
 			"fullBlock": "no",
 			"transparency": "yes",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [
+				"非自身"
+			],
+			"blockDropList": [
+				"发光浆果"
+			],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"自然方块",
+				"食物与饮品"
+			],
 			"wikiSubGroup": null,
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"种植生长",
+				"容器战利品",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -41951,11 +42308,11 @@
 			],
 			"luminance": "no",
 			"fullBlock": "no",
-			"transparency": "yes",
+			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -41964,13 +42321,15 @@
 			"renewable": "no",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -42025,7 +42384,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -42034,7 +42393,11 @@
 			"renewable": "yes",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"方块掉落",
+				"种植生长",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
@@ -42095,7 +42458,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -42104,13 +42467,16 @@
 			"renewable": "yes",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"种植生长",
+				"自然生成"
+			],
 			"firstVersion": {
-				"k": 149,
-				"id": "1.19.4",
-				"raw": "1.19.4",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -42201,7 +42567,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -42210,13 +42576,19 @@
 			"renewable": "yes",
 			"material": "mineable/hoe",
 			"resistance": 0.1,
-			"obtain": null,
+			"obtain": [
+				"种植生长",
+				"容器战利品",
+				"生物产出",
+				"自然生成",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -42411,7 +42783,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -42420,13 +42792,17 @@
 			"renewable": "yes",
 			"material": "mineable/shovel",
 			"resistance": 0.5,
-			"obtain": null,
+			"obtain": [
+				"生物产出",
+				"自然生成",
+				"方块转化"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "22w11a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -42442,25 +42818,39 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
-			}
+				"src": "reference 答案",
+				"confidence": "answer"
+			},
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "cobbled_deepslate",
@@ -42475,25 +42865,39 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
-			}
+			},
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "cobbled_deepslate_stairs",
@@ -42502,31 +42906,33 @@
 			"enName": "Cobbled Deepslate Stairs",
 			"hardness": 3.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": [],
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "partial",
+			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
+				"方块掉落",
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -42548,31 +42954,33 @@
 			"enName": "Cobbled Deepslate Slab",
 			"hardness": 3.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "partial",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": [],
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "partial",
+			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
+				"方块掉落",
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -42596,22 +43004,30 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "yes",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -42620,7 +43036,11 @@
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
 			},
-			"valueSrc": "inherit: cobbled_deepslate"
+			"valueSrc": "inherit: cobbled_deepslate",
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "polished_deepslate",
@@ -42635,25 +43055,39 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
-			}
+			},
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "polished_deepslate_stairs",
@@ -42662,31 +43096,33 @@
 			"enName": "Polished Deepslate Stairs",
 			"hardness": 3.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": [],
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "partial",
+			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
+				"方块掉落",
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -42708,31 +43144,33 @@
 			"enName": "Polished Deepslate Slab",
 			"hardness": 3.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "partial",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": [],
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "partial",
+			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
+				"方块掉落",
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -42756,22 +43194,30 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "yes",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -42780,7 +43226,11 @@
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
 			},
-			"valueSrc": "inherit: polished_deepslate"
+			"valueSrc": "inherit: polished_deepslate",
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "deepslate_tiles",
@@ -42795,25 +43245,39 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
-			}
+			},
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "deepslate_tile_stairs",
@@ -42822,31 +43286,33 @@
 			"enName": "Deepslate Tile Stairs",
 			"hardness": 3.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": [],
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "partial",
+			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
+				"方块掉落",
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -42868,31 +43334,33 @@
 			"enName": "Deepslate Tile Slab",
 			"hardness": 3.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "partial",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": [],
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "partial",
+			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
+				"方块掉落",
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -42916,22 +43384,30 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "yes",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -42940,7 +43416,11 @@
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
 			},
-			"valueSrc": "inherit: deepslate_tiles"
+			"valueSrc": "inherit: deepslate_tiles",
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "deepslate_bricks",
@@ -42955,25 +43435,39 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
-			}
+			},
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "deepslate_brick_stairs",
@@ -42982,31 +43476,33 @@
 			"enName": "Deepslate Brick Stairs",
 			"hardness": 3.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": [],
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "partial",
+			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
+				"方块掉落",
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -43028,31 +43524,33 @@
 			"enName": "Deepslate Brick Slab",
 			"hardness": 3.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "partial",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": [],
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "partial",
+			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
+				"方块掉落",
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -43076,22 +43574,30 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "yes",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
 			"obtain": [
-				"合成"
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -43100,7 +43606,11 @@
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
 			},
-			"valueSrc": "inherit: deepslate_bricks"
+			"valueSrc": "inherit: deepslate_bricks",
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "chiseled_deepslate",
@@ -43115,25 +43625,39 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
-			}
+			},
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "cracked_deepslate_bricks",
@@ -43148,25 +43672,39 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
-			}
+			},
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "cracked_deepslate_tiles",
@@ -43181,25 +43719,39 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"深板岩圆石"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"方块掉落",
+				"合成",
+				"自然生成",
+				"熔炼",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
 				"src": "minecraft-data 跨版本扫描",
 				"confidence": "exact"
-			}
+			},
+			"hardnessRange": [
+				3,
+				3.5
+			]
 		},
 		{
 			"id": "infested_deepslate",
@@ -43214,25 +43766,27 @@
 			"fullBlock": "yes",
 			"transparency": "no",
 			"blockDrop": [
+				"自身",
 				"非自身"
 			],
 			"blockDropList": [
-				"圆石",
-				"深板岩",
-				"石头",
-				"石砖"
+				"深板岩圆石"
 			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"功能方块"
+				"建筑方块",
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
-			"renewable": "partial",
+			"renewable": "no",
 			"material": "mineable/pickaxe",
 			"resistance": 0.75,
 			"obtain": [
+				"方块掉落",
+				"合成",
 				"自然生成",
-				"方块转化"
+				"熔炼",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 140,
@@ -43301,20 +43855,25 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"自然方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -43332,22 +43891,25 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
-				"建筑方块"
+				"自然方块"
 			],
 			"wikiSubGroup": "建筑方块",
 			"renewable": "no",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -43365,20 +43927,24 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"自然方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 6,
-			"obtain": null,
+			"obtain": [
+				"合成"
+			],
 			"firstVersion": {
 				"k": 140,
 				"id": "1.17",
 				"raw": "1.17",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -43474,22 +44040,25 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
+				"功能方块",
 				"自然方块"
 			],
 			"wikiSubGroup": "自然方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "default",
 			"resistance": 0.3,
-			"obtain": null,
+			"obtain": [
+				"生物产出"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "22w11a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -43507,16 +44076,19 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
+				"功能方块",
 				"自然方块"
 			],
 			"wikiSubGroup": "自然方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "default",
 			"resistance": 0.3,
-			"obtain": null,
+			"obtain": [
+				"生物产出"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
@@ -43540,16 +44112,19 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
+				"功能方块",
 				"自然方块"
 			],
 			"wikiSubGroup": "自然方块",
-			"renewable": "no",
+			"renewable": "yes",
 			"material": "default",
 			"resistance": 0.3,
-			"obtain": null,
+			"obtain": [
+				"生物产出"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
@@ -43570,21 +44145,25 @@
 			"luminance": "no",
 			"fullBlock": "no",
 			"transparency": "yes",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"自然方块"
+			],
 			"wikiSubGroup": null,
-			"renewable": "yes",
+			"renewable": "partial",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"生物产出"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "22w11a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -43594,13 +44173,13 @@
 			"enName": "Reinforced Deepslate",
 			"hardness": 55,
 			"tool": [
-				"任意工具"
+				"无"
 			],
 			"luminance": "no",
 			"fullBlock": "yes",
 			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块"
@@ -43609,14 +44188,17 @@
 			"renewable": "no",
 			"material": "default",
 			"resistance": 1200,
-			"obtain": null,
+			"obtain": [
+				"自然生成"
+			],
 			"firstVersion": {
 				"k": 145,
 				"id": "1.19",
-				"raw": "Deep Dark Experimental Snapshot 1",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
-			}
+				"raw": "1.19",
+				"src": "reference 答案",
+				"confidence": "answer"
+			},
+			"hardnessRange": null
 		},
 		{
 			"id": "decorated_pot",
@@ -43631,24 +44213,31 @@
 			"fullBlock": "no",
 			"transparency": "yes",
 			"blockDrop": [
-				"自身"
+				"自身",
+				"非自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [
+				"装饰材料"
+			],
 			"stackSize": 64,
 			"creativeCategory": [
-				"功能方块"
+				"功能方块",
+				"红石方块"
 			],
 			"wikiSubGroup": "功能方块",
-			"renewable": "no",
+			"renewable": "partial",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成"
+			],
 			"firstVersion": {
-				"k": 149,
-				"id": "1.19.4",
-				"raw": "1.19.4",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -43658,7 +44247,7 @@
 			"enName": "Crafter",
 			"hardness": 1.5,
 			"tool": [
-				"任意工具"
+				"镐"
 			],
 			"luminance": "no",
 			"fullBlock": "yes",
@@ -43666,7 +44255,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"红石方块"
@@ -43675,13 +44264,15 @@
 			"renewable": "yes",
 			"material": "incorrect_for_wooden_tool",
 			"resistance": 3.5,
-			"obtain": null,
+			"obtain": [
+				"合成"
+			],
 			"firstVersion": {
-				"k": 153,
-				"id": "1.20.3",
-				"raw": "1.20.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 157,
+				"id": "1.21",
+				"raw": "1.21",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -43691,26 +44282,30 @@
 			"enName": "Trial Spawner",
 			"hardness": 50,
 			"tool": [
-				"任意工具"
+				"无"
 			],
-			"luminance": "no",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "partial",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": [],
+			"creativeCategory": [
+				"刷怪蛋"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": "default",
 			"resistance": 50,
-			"obtain": null,
+			"obtain": [
+				"自然生成"
+			],
 			"firstVersion": {
-				"k": 153,
-				"id": "1.20.3",
-				"raw": "1.20.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 157,
+				"id": "1.21",
+				"raw": "1.21",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -43720,13 +44315,13 @@
 			"enName": "Vault",
 			"hardness": 50,
 			"tool": [
-				"任意工具"
+				"无"
 			],
-			"luminance": "yes",
+			"luminance": "partial",
 			"fullBlock": "yes",
 			"transparency": "partial",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [],
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"功能方块"
@@ -43735,13 +44330,15 @@
 			"renewable": "no",
 			"material": "default",
 			"resistance": 50,
-			"obtain": null,
+			"obtain": [
+				"自然生成"
+			],
 			"firstVersion": {
-				"k": 155,
-				"id": "1.20.5",
-				"raw": "24w05a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"k": 157,
+				"id": "1.21",
+				"raw": "1.21",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -44065,7 +44662,7 @@
 			"blockDrop": [
 				"自身"
 			],
-			"blockDropList": null,
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"自然方块"
@@ -44074,13 +44671,17 @@
 			"renewable": "yes",
 			"material": "default",
 			"resistance": 0,
-			"obtain": null,
+			"obtain": [
+				"种植生长",
+				"自然生成",
+				"交易"
+			],
 			"firstVersion": {
 				"k": 161,
 				"id": "1.21.5",
 				"raw": "1.21.5",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -44853,17 +45454,26 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": null,
+			"fullBlock": "yes",
 			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": null,
+			"creativeCategory": [
+				"建筑方块",
+				"自然方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": null,
 			"resistance": null,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 171,
 				"id": "26.2",
@@ -44982,23 +45592,32 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": null,
+			"fullBlock": "yes",
 			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": null,
+			"creativeCategory": [
+				"建筑方块",
+				"自然方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": null,
 			"resistance": null,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 171,
 				"id": "26.2",
 				"raw": "26.2",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"src": "reference 答案",
+				"confidence": "answer"
 			},
 			"valueSrc": "wiki: Cinnabar"
 		},
@@ -45009,13 +45628,11 @@
 			"enName": null,
 			"hardness": 1.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "partial",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
@@ -45023,17 +45640,16 @@
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": null,
-			"renewable": "partial",
+			"renewable": "no",
 			"material": null,
 			"resistance": null,
 			"obtain": [
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"切石"
 			],
 			"firstVersion": {
 				"k": 171,
@@ -45043,10 +45659,7 @@
 				"confidence": "wiki"
 			},
 			"valueSrc": "wiki: Cinnabar_Brick_Slab",
-			"hardnessRange": [
-				0.8,
-				3.5
-			]
+			"hardnessRange": null
 		},
 		{
 			"id": "cinnabar_brick_stairs",
@@ -45055,13 +45668,11 @@
 			"enName": null,
 			"hardness": 1.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
@@ -45069,17 +45680,16 @@
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": null,
-			"renewable": "partial",
+			"renewable": "no",
 			"material": null,
 			"resistance": null,
 			"obtain": [
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"切石"
 			],
 			"firstVersion": {
 				"k": 171,
@@ -45089,10 +45699,7 @@
 				"confidence": "wiki"
 			},
 			"valueSrc": "inherit: cinnabar_bricks",
-			"hardnessRange": [
-				0.8,
-				3.5
-			]
+			"hardnessRange": null
 		},
 		{
 			"id": "cinnabar_brick_wall",
@@ -45104,18 +45711,25 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "yes",
-			"blockDrop": null,
-			"blockDropList": null,
+			"fullBlock": "yes",
+			"transparency": "no",
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": null,
+			"creativeCategory": [
+				"建筑方块",
+				"自然方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": null,
 			"resistance": null,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 171,
@@ -45136,17 +45750,26 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": null,
+			"fullBlock": "yes",
 			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": null,
+			"creativeCategory": [
+				"建筑方块",
+				"自然方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": null,
 			"resistance": null,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 171,
 				"id": "26.2",
@@ -45163,13 +45786,11 @@
 			"enName": null,
 			"hardness": 1.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "partial",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
@@ -45177,17 +45798,16 @@
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": null,
-			"renewable": "partial",
+			"renewable": "no",
 			"material": null,
 			"resistance": null,
 			"obtain": [
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"切石"
 			],
 			"firstVersion": {
 				"k": 171,
@@ -45197,10 +45817,7 @@
 				"confidence": "wiki"
 			},
 			"valueSrc": "wiki: Cinnabar_Slab",
-			"hardnessRange": [
-				0.8,
-				3.5
-			]
+			"hardnessRange": null
 		},
 		{
 			"id": "cinnabar_stairs",
@@ -45209,13 +45826,11 @@
 			"enName": null,
 			"hardness": 1.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
@@ -45223,17 +45838,16 @@
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": null,
-			"renewable": "partial",
+			"renewable": "no",
 			"material": null,
 			"resistance": null,
 			"obtain": [
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"切石"
 			],
 			"firstVersion": {
 				"k": 171,
@@ -45243,10 +45857,7 @@
 				"confidence": "wiki"
 			},
 			"valueSrc": "inherit: cinnabar",
-			"hardnessRange": [
-				0.8,
-				3.5
-			]
+			"hardnessRange": null
 		},
 		{
 			"id": "cinnabar_wall",
@@ -45258,18 +45869,25 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "yes",
-			"blockDrop": null,
-			"blockDropList": null,
+			"fullBlock": "yes",
+			"transparency": "no",
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": null,
+			"creativeCategory": [
+				"建筑方块",
+				"自然方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": null,
 			"resistance": null,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 171,
@@ -46823,11 +47441,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "0.0.14a",
-				"raw": "0.0.14a",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Orange_Poplar_Leaves"
 		},
@@ -47561,17 +48179,26 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": null,
+			"fullBlock": "yes",
 			"transparency": "no",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": null,
+			"creativeCategory": [
+				"建筑方块",
+				"自然方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": null,
 			"resistance": null,
-			"obtain": null,
+			"obtain": [
+				"合成",
+				"自然生成",
+				"切石"
+			],
 			"firstVersion": {
 				"k": 171,
 				"id": "26.2",
@@ -47588,13 +48215,11 @@
 			"enName": null,
 			"hardness": 1.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "partial",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
@@ -47602,17 +48227,16 @@
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": null,
-			"renewable": "partial",
+			"renewable": "no",
 			"material": null,
 			"resistance": null,
 			"obtain": [
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"切石"
 			],
 			"firstVersion": {
 				"k": 171,
@@ -47622,10 +48246,7 @@
 				"confidence": "wiki"
 			},
 			"valueSrc": "wiki: Polished_Cinnabar_Slab",
-			"hardnessRange": [
-				0.8,
-				3.5
-			]
+			"hardnessRange": null
 		},
 		{
 			"id": "polished_cinnabar_stairs",
@@ -47634,13 +48255,11 @@
 			"enName": null,
 			"hardness": 1.5,
 			"tool": [
-				"斧头",
-				"镐",
-				"剪刀"
+				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "partial",
+			"fullBlock": "yes",
+			"transparency": "no",
 			"blockDrop": [
 				"自身"
 			],
@@ -47648,17 +48267,16 @@
 			"stackSize": 64,
 			"creativeCategory": [
 				"建筑方块",
-				"染色方块"
+				"自然方块"
 			],
 			"wikiSubGroup": null,
-			"renewable": "partial",
+			"renewable": "no",
 			"material": null,
 			"resistance": null,
 			"obtain": [
 				"合成",
 				"自然生成",
-				"切石",
-				"方块转化"
+				"切石"
 			],
 			"firstVersion": {
 				"k": 171,
@@ -47668,10 +48286,7 @@
 				"confidence": "wiki"
 			},
 			"valueSrc": "inherit: polished_cinnabar",
-			"hardnessRange": [
-				0.8,
-				3.5
-			]
+			"hardnessRange": null
 		},
 		{
 			"id": "polished_cinnabar_wall",
@@ -47683,18 +48298,25 @@
 				"镐"
 			],
 			"luminance": "no",
-			"fullBlock": "no",
-			"transparency": "yes",
-			"blockDrop": null,
-			"blockDropList": null,
+			"fullBlock": "yes",
+			"transparency": "no",
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": null,
+			"creativeCategory": [
+				"建筑方块",
+				"自然方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "no",
 			"material": null,
 			"resistance": null,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成",
+				"切石"
 			],
 			"firstVersion": {
 				"k": 171,
@@ -47901,11 +48523,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": 80,
-				"id": "1.4.2",
-				"raw": "1.4.2",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "inherit: poplar_planks"
 		},
@@ -47915,27 +48537,35 @@
 			"nameSrc": "official",
 			"enName": null,
 			"hardness": 3,
-			"tool": null,
+			"tool": [
+				"斧头"
+			],
 			"luminance": "no",
 			"fullBlock": "no",
 			"transparency": "partial",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
-			"creativeCategory": null,
+			"creativeCategory": [
+				"建筑方块",
+				"红石方块"
+			],
 			"wikiSubGroup": null,
 			"renewable": "yes",
 			"material": null,
 			"resistance": null,
 			"obtain": [
-				"合成"
+				"合成",
+				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "20100607",
-				"raw": "20100607",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "inherit: poplar_planks"
 		},
@@ -47969,11 +48599,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "v1.0.17",
-				"raw": "v1.0.17",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "inherit: poplar_planks"
 		},
@@ -47999,11 +48629,11 @@
 				"合成"
 			],
 			"firstVersion": {
-				"k": 99,
-				"id": "1.8",
-				"raw": "1.8",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "inherit: poplar_planks"
 		},
@@ -48037,11 +48667,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Hanging_Sign"
 		},
@@ -48082,11 +48712,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "0.0.14a",
-				"raw": "0.0.14a",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Leaves"
 		},
@@ -48161,11 +48791,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "rd-20090515",
-				"raw": "rd-20090515",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Planks"
 		},
@@ -48201,11 +48831,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "v1.0.1",
-				"raw": "v1.0.1",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "inherit: poplar_planks"
 		},
@@ -48240,11 +48870,11 @@
 				"交易"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "rd-161348",
-				"raw": "rd-161348",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Sapling"
 		},
@@ -48277,11 +48907,11 @@
 				"合成"
 			],
 			"firstVersion": {
-				"k": 165,
-				"id": "1.21.9",
-				"raw": "1.21.9",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Shelf"
 		},
@@ -48315,11 +48945,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "0.24_SURVIVAL_TEST",
-				"raw": "0.24_SURVIVAL_TEST",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Sign"
 		},
@@ -48357,11 +48987,11 @@
 				"方块转化"
 			],
 			"firstVersion": {
-				"k": 78,
-				"id": "1.3.1",
-				"raw": "1.3",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Slab",
 			"hardnessRange": [
@@ -48403,11 +49033,11 @@
 				"方块转化"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "20100629",
-				"raw": "20100629",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "inherit: poplar_planks",
 			"hardnessRange": [
@@ -48445,11 +49075,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": 88,
-				"id": "1.6.1",
-				"raw": "1.6",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Trapdoor"
 		},
@@ -48483,11 +49113,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Wall_Hanging_Sign"
 		},
@@ -48521,11 +49151,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "0.24_SURVIVAL_TEST",
-				"raw": "0.24_SURVIVAL_TEST",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Wall_Sign"
 		},
@@ -48561,11 +49191,11 @@
 				"方块转化"
 			],
 			"firstVersion": {
-				"k": 78,
-				"id": "1.3.1",
-				"raw": "1.3.1",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Poplar_Wood"
 		},
@@ -48963,11 +49593,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "0.0.14a",
-				"raw": "0.0.14a",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Red_Poplar_Leaves"
 		},
@@ -49396,11 +50026,11 @@
 				"方块转化"
 			],
 			"firstVersion": {
-				"k": 123,
-				"id": "1.13",
-				"raw": "1.13",
-				"src": "wiki 历史段",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Stripped_Poplar_Wood"
 		},
@@ -50064,11 +50694,11 @@
 				"自然生成"
 			],
 			"firstVersion": {
-				"k": null,
-				"id": "0.0.14a",
-				"raw": "0.0.14a",
-				"src": "wiki 历史段（版本表里没有）",
-				"confidence": "wiki"
+				"k": 172,
+				"id": "26.3",
+				"raw": "26.3",
+				"src": "官方版本（杨木家族统一）",
+				"confidence": "official"
 			},
 			"valueSrc": "wiki: Yellow_Poplar_Leaves"
 		},

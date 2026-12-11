@@ -39,6 +39,7 @@
   .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);
     color:var(--fg);font-size:13px;line-height:1.2}
   .chip.on{background:var(--accent2);border-color:var(--accent2);color:#04121d;font-weight:600}
+  .chip.ex{background:#e0564f;border-color:#e0564f;color:#fff;font-weight:600}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
   .seg button{padding:8px 12px;border:0;background:var(--panel2);color:var(--dim);font-size:13px}
   .seg button.on{background:var(--accent2);color:#04121d;font-weight:600}
@@ -80,6 +81,7 @@
     border:1px solid var(--line);font-size:11px;flex:none}
   .tag.warn{border-color:var(--warn);color:var(--warn)}
   .note{font-size:12px;color:var(--dim);padding:5px 2px}
+  .note.hr{margin:22px 0 10px;padding:14px 2px 4px;border-top:1px solid var(--line);color:var(--fg);font-weight:600;font-size:13px}
   .ed{margin-top:8px}
   .ed textarea{width:100%;min-height:170px;background:#0f1215;color:#cfe3d0;border:1px solid var(--line);
     border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
@@ -98,7 +100,7 @@
     <button data-tab="mobs" class="on">猜生物</button>
     <button data-tab="items">猜物品</button>
     <button data-tab="blocks">猜方块</button>
-    <button data-tab="data">数据</button>
+    <button data-tab="all">全部</button>
   </div>
 </header>
 
@@ -134,9 +136,12 @@
   function versionsFor(tab) {
     if (usedKCache[tab]) return usedKCache[tab];
     const ks = new Set();
-    for (const row of DATA[tab] || []) {
-      const k = row.firstVersion?.k;
-      if (k != null) ks.add(k);
+    const tables = tab === "all" ? ["mobs", "items", "blocks"] : [tab];
+    for (const t of tables) {
+      for (const row of DATA[t] || []) {
+        const k = row.firstVersion?.k;
+        if (k != null) ks.add(k);
+      }
     }
     usedKCache[tab] = VER.filter(v => ks.has(v.k));
     return usedKCache[tab];
@@ -167,7 +172,8 @@
           "破坏", "自然生成", "钓鱼", "以物易物", "考古", "创造模式", "签书和羽毛笔", "复制",
           "食用", "烹饪", "拾取箭矢", "方块掉落", "猫的礼物", "战术钓鱼", "实体掉落", "交互", "耕作",
           "回收", "制图桌", "起始地图", "嗅探兽", "指令", "可疑方块掉落", "鉴定",
-          "砂轮", "胡萝卜/扭曲菌棒", "后期生成", "饮用", "泥巴", "炼药锅", "容器掉落", "掉落物", "附魔", "酿造", "装瓶", "堆肥箱"] },
+          "砂轮", "胡萝卜/扭曲菌棒", "后期生成", "饮用", "泥巴", "炼药锅", "容器掉落", "掉落物", "附魔", "酿造", "装瓶", "堆肥箱",
+          "宝库战利品"] },
       { key: "usage", label: "用途", type: "multi",
         opts: ["合成材料", "近战攻击", "伤害", "破坏方块耗时", "可附魔", "用于附魔", "燃料", "熔炼材料",
           "修理", "猪灵", "锻造台材料", "酿造材料", "交易", "告示牌", "打蜡", "治疗铁傀儡", "信标",
@@ -188,7 +194,9 @@
           "喷溅型水瓶", "填充炼药锅", "不可合成的喷溅型药水", "无效果药箭", "创建区域效果云",
           "滞留型水瓶", "不可合成的滞留型药水", "烟花", "触发警报！", "实体移动", "生长", "光源", "厄运", "坐下",
           "火车机制", "物品运输", "挖掘", "土垠", "篝火",
-          "放大", "肥料", "创造新植物", "农夫村民", "动物食物"] },
+          "放大", "肥料", "创造新植物", "农夫村民", "动物食物",
+          "修改器", "基础药水", "效果药水", "不可合成的药水", "恶搞药水", "亡灵生物",
+          "泥巴转换", "用药水填充炼药锅", "复活令牌", "远程攻击", "穿刺伤害"] },
       { key: "inventoryCategory", label: "库存类别", type: "multi", opts: ["材料", "工具与实用物品", "战斗物品", "食物与饮品", "功能性方块", "红石方块", "生成蛋", "自然方块", "无", "功能方块", "管理员工具", "染色方块"] },
       { key: "craft", label: "合成方式", type: "multi", emptyAs: "无", opts: ["无", "工作台", "熔炉", "营火", "锻造台", "酿造台"] },
       { key: "itemDrop", label: "掉落方式", type: "multi", emptyAs: "无", opts: ["容器", "生物掉落", "交易", "无", "钓鱼"] },
@@ -211,7 +219,7 @@
     ],
   };
 
-  const state = { tab: "mobs", conds: { mobs: {}, items: {}, blocks: {} }, results: null };
+  const state = { tab: "mobs", conds: { mobs: {}, items: {}, blocks: {}, all: {} }, results: null };
   const condOf = tab => (state.conds[tab] ||= {});
 
   // ---------- 本机校正 ----------
@@ -258,7 +266,9 @@
   }
   const dimState = (tab, d) => {
     const c = condOf(tab);
-    return (c[d.key] ||= d.type === "multi" ? { values: [] } : d.type === "text" ? { text: "" } : { mode: "range", lo: null, hi: null, v: null });
+    const s = (c[d.key] ||= d.type === "multi" ? { values: [], ex: [] } : d.type === "text" ? { text: "" } : { mode: "range", lo: null, hi: null, v: null });
+    if (d.type === "multi") s.ex ||= []; // 旧存档里没有 ex 字段
+    return s;
   };
 
   // ---------- 匹配 ----------
@@ -296,11 +306,15 @@
   function matchMulti(c, row, d) {
     const vals = rowArray(row, d);
     if (vals == null) return { ok: false, missing: true };
-    if (!c.values.length) return { ok: true, skip: true };
+    const inc = c.values || [], ex = c.ex || [];
+    if (!inc.length && !ex.length) return { ok: true, skip: true };
     const set = new Set(vals.map(String));
-    const matched = c.values.filter(w => set.has(w)).length;
+    // 排除项：数据里**不许**出现这些标签（点两下的红标签）
+    if (ex.some(w => set.has(w))) return { ok: false, excluded: true };
+    if (!inc.length) return { ok: true }; // 只点了排除，没有正向条件
+    const matched = inc.filter(w => set.has(w)).length;
     // union：勾多项表示「任一项命中即可」（堆叠数量 1+16 → 1 或 16）
-    const ok = d.union ? matched > 0 : matched === c.values.length;
+    const ok = d.union ? matched > 0 : matched === inc.length;
     return { ok, matched, extra: set.size - matched };
   }
   // 文本：数据是数组（如 blockDropList），命中任一元素包含关键词即可
@@ -327,7 +341,7 @@
   }
   const isUnknown = (c, d) => {
     if (!c) return true;
-    if (d.type === "multi") return !c.values.length;
+    if (d.type === "multi") return !c.values.length && !(c.ex || []).length;
     if (d.type === "text") return !(c.text || "").trim();
     if (c.mode === "exact") return c.v == null;
     return c.lo == null && c.hi == null;
@@ -376,8 +390,11 @@
       const c = condOf(tab)[d.key];
       if (!c || isUnknown(c, d)) continue;
       if (d.type === "multi") {
-        const more = c.values.length > 1 ? "（全含）" : "";
-        out.push({ key: d.key, label: d.label, text: c.values.join("+") + more });
+        const inc = c.values || [], ex = c.ex || [];
+        const parts = [];
+        if (inc.length) parts.push(inc.join("+") + (inc.length > 1 && !d.union ? "（全含）" : ""));
+        if (ex.length) parts.push("排除:" + ex.join("+"));
+        out.push({ key: d.key, label: d.label, text: parts.join(" 且 ") });
       }
       else if (d.type === "text") out.push({ key: d.key, label: d.label, text: `含「${c.text.trim()}」` });
       else if (c.mode === "exact") out.push({ key: d.key, label: d.label, text: `= ${d.type === "ver" ? verLabel(c.v) : c.v}` });
@@ -391,17 +408,20 @@
   }
   function refreshSummaries() {
     const tab = state.tab;
-    if (tab === "data") return;
-    const sum = summarize(tab);
+    const sum = tab === "all" ? summarizeAll() : summarize(tab);
     for (const sec of document.querySelectorAll("section.dim")) {
       const key = sec.dataset.key;
       const badge = sec.querySelector(".state");
       const hit = sum.find(s => s.key === key);
-      badge.textContent = hit ? hit.text : "未填";
+      badge.textContent = hit ? hit.text : (tab === "all" && key === "tables" ? "全部" : "未填");
       badge.classList.toggle("set", !!hit);
     }
     const bar = document.getElementById("countBar");
-    bar.textContent = sum.length ? `${sum.length} 项条件：${sum.map(s => `${s.label} ${s.text}`).join("，")}` : "所有维度都未填 → 分析列出全部条目";
+    if (!sum.length) {
+      bar.textContent = tab === "all" ? "三张表全量检索 → 点分析列出所有条目" : "所有维度都未填 → 分析列出全部条目";
+    } else {
+      bar.textContent = `${sum.length} 项条件：${sum.map(s => `${s.label} ${s.text}`).join("，")}`;
+    }
   }
 
   // ---------- 控件：分段按钮 ----------
@@ -452,17 +472,21 @@
     return line;
   }
 
-  // ---------- 控件：多选标签 ----------
+  // ---------- 控件：多选标签（三态循环）----------
+  // 点一下=选中（绿，必须包含）→ 再点=排除（红，不许包含）→ 再点=取消
   function multiControl(tab, d) {
     const c = dimState(tab, d);
     const row = el("div", "row");
+    const cls = (o) => c.values.includes(o) ? " on" : (c.ex || []).includes(o) ? " ex" : "";
     for (const o of d.opts) {
-      const b = el("button", "chip" + (c.values.includes(o) ? " on" : ""), o);
+      const b = el("button", "chip" + cls(o), o);
       b.onclick = () => {
-        const i = c.values.indexOf(o);
-        if (i >= 0) c.values.splice(i, 1);
-        else c.values.push(o);
-        b.classList.toggle("on", i < 0);
+        const inc = c.values, ex = (c.ex ||= []);
+        const ii = inc.indexOf(o), ei = ex.indexOf(o);
+        if (ii >= 0) { inc.splice(ii, 1); ex.push(o); }      // 选中 → 排除
+        else if (ei >= 0) { ex.splice(ei, 1); }               // 排除 → 取消
+        else { inc.push(o); }                                 // 取消 → 选中
+        b.className = "chip" + cls(o);
         onEditState();
       };
       row.append(b);
@@ -603,22 +627,188 @@
     return arr.length ? arr.join("、") : "—";
   }
 
+  // ========== 「全部」跨表搜索 ==========
+  const ALL_TABLES = [["mobs", "生物"], ["items", "物品"], ["blocks", "方块"]];
+  const TABLE_LABEL = { mobs: "生物", items: "物品", blocks: "方块" };
+  function allCond() {
+    const c = condOf("all");
+    if (c.text == null) c.text = "";
+    if (!c.tables) c.tables = { mobs: true, items: true, blocks: true };
+    if (!c.ver) c.ver = { mode: "range", lo: null, hi: null, v: null };
+    return c;
+  }
+  const allTablesOn = c => ALL_TABLES.filter(([k]) => c.tables[k] !== false).map(([k]) => k);
+  const VER_SPEC = { type: "ver" };
+
+  function renderAllTab() {
+    const c = allCond();
+    // 关键词
+    const s1 = el("section", "dim");
+    s1.dataset.key = "text";
+    const h1 = el("div", "dimhead");
+    h1.append(el("span", "name", "关键词"), el("span", "state", "未填"));
+    s1.append(h1);
+    const r1 = el("div", "row");
+    const inp = el("input");
+    inp.type = "text";
+    inp.placeholder = "名字 / 英文名 / ID 的片段，比如 石、ore、pickaxe";
+    inp.value = c.text || "";
+    inp.style.flex = "1 1 auto";
+    inp.oninput = () => { c.text = inp.value; onEditState(); };
+    r1.append(inp);
+    s1.append(r1);
+
+    // 范围（三张表随便关掉）
+    const s2 = el("section", "dim");
+    s2.dataset.key = "tables";
+    const h2 = el("div", "dimhead");
+    h2.append(el("span", "name", "范围"), el("span", "state", "全部"));
+    s2.append(h2);
+    const r2 = el("div", "row");
+    for (const [k, lab] of ALL_TABLES) {
+      const on = c.tables[k] !== false;
+      const b = el("button", "chip" + (on ? " on" : ""), lab);
+      b.onclick = () => {
+        c.tables[k] = c.tables[k] === false;
+        b.className = "chip" + (c.tables[k] !== false ? " on" : "");
+        onEditState();
+      };
+      r2.append(b);
+    }
+    s2.append(r2);
+
+    // 初始版本
+    const s3 = el("section", "dim");
+    s3.dataset.key = "ver";
+    const h3 = el("div", "dimhead");
+    h3.append(el("span", "name", "初始版本"), el("span", "state", "未填"));
+    s3.append(h3);
+    s3.append(verControl("all", { key: "ver", type: "ver" }));
+
+    app.append(s1, s2, s3);
+  }
+
+  function summarizeAll() {
+    const c = allCond();
+    const out = [];
+    const q = (c.text || "").trim();
+    if (q) out.push({ key: "text", label: "关键词", text: `含「${q}」` });
+    const on = allTablesOn(c);
+    if (on.length !== 3) out.push({ key: "tables", label: "范围", text: on.length ? on.map(k => TABLE_LABEL[k]).join("+") : "无" });
+    const vc = c.ver;
+    if (!isUnknown(vc, VER_SPEC)) {
+      if (vc.mode === "exact") out.push({ key: "ver", label: "初始版本", text: `= ${verLabel(vc.v)}` });
+      else {
+        const a = vc.lo == null ? "…" : verLabel(vc.lo);
+        const b = vc.hi == null ? "…" : verLabel(vc.hi);
+        out.push({ key: "ver", label: "初始版本", text: `(${a} ~ ${b})` });
+      }
+    }
+    return out;
+  }
+
+  function runAll() {
+    const c = allCond();
+    const q = (c.text || "").trim().toLowerCase();
+    const vc = c.ver;
+    const useVer = !isUnknown(vc, VER_SPEC);
+    const hits = [];
+    let gapRows = 0, gapCells = 0, total = 0;
+    for (const t of allTablesOn(c)) {
+      const rows = DATA[t] || [];
+      total += rows.length;
+      for (const row of rows) {
+        if (q) {
+          const hay = [row.name, row.enName, row.id].filter(Boolean).join(" ").toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+        const gap = [];
+        if (useVer) {
+          const r = matchVer(vc, row);
+          if (r.missing) gap.push("ver");
+          else if (!r.ok) continue;
+        }
+        if (gap.length) { gapRows++; gapCells += gap.length; }
+        hits.push({ row, table: t, gap, i: hits.length });
+      }
+    }
+    hits.sort((a, b) => (a.gap.length - b.gap.length) || (a.i - b.i));
+    state.results = { tab: "all", hits, total, gapRows, gapCells };
+    renderAllResults();
+  }
+
+  function renderAllResults() {
+    document.getElementById("results")?.remove();
+    const r = state.results;
+    if (!r || r.tab !== "all" || state.tab !== "all") return;
+    const wrap = el("div");
+    wrap.id = "results";
+    const c = allCond();
+    const head = el("div", "note");
+    const cnt = { mobs: 0, items: 0, blocks: 0 };
+    for (const h of r.hits) cnt[h.table]++;
+    const parts = ALL_TABLES.filter(([k]) => cnt[k]).map(([k, lab]) => `${lab} ${cnt[k]}`);
+    head.innerHTML = `列出 <b style="color:var(--accent)">${r.hits.length}</b> 条`
+      + (parts.length ? `（${parts.join(" · ")}）` : "")
+      + (c.text?.trim() ? `　关键词「${c.text.trim()}」` : "")
+      + (r.gapRows
+        ? `　<span class="miss">（其中 ${r.gapRows} 条在版本上数据缺失：已保留、黄字标出、排在后面）</span>`
+        : "");
+    wrap.append(head);
+    const mount = w => {
+      const dp = document.getElementById("dataPanel");
+      if (dp) dp.parentNode.insertBefore(w, dp); else document.getElementById("app").append(w);
+    };
+    if (!r.hits.length) {
+      wrap.append(el("div", "empty", "没有命中。"));
+      mount(wrap);
+      return;
+    }
+    for (const h of r.hits.slice(0, 300)) {
+      const row = h.row, table = h.table;
+      const card = el("div", "card" + (h.gap.length ? " gap" : ""));
+      const ch = el("div", "ch");
+      const sub = brief(row, table);
+      ch.append(el("div", "nm", row.name || row.id), el("div", "sub", TABLE_LABEL[table] + (sub ? " · " + sub : "")));
+      if (row.firstVersion?.k == null) ch.append(el("span", "tag warn", "版本缺"));
+      if (h.gap.length) ch.append(el("span", "tag warn", "缺 1 维"));
+      const cb = el("div", "cb");
+      cb.append(detailRow("所属表", TABLE_LABEL[table]), detailRow("ID", row.id ?? "—"), detailRow("英文名", row.enName ?? "—"));
+      for (const d of DIMS[table]) {
+        const miss = dimMissing(row, d);
+        const kv = detailRow(d.label, dimText(row, d));
+        if (miss) kv.classList.add("unk");
+        if (h.gap.includes(d.key)) kv.title = "你填了这个维度，但这条数据里没有值——这就是要补的数据";
+        cb.append(kv);
+      }
+      ch.onclick = () => card.classList.toggle("open");
+      card.append(ch, cb);
+      wrap.append(card);
+    }
+    if (r.hits.length > 300) wrap.append(el("div", "note", `（只显示前 300 条，共 ${r.hits.length} 条）`));
+    mount(wrap);
+  }
+
   function renderResults() {
     document.getElementById("results")?.remove();
     const r = state.results;
-    if (!r || r.tab !== state.tab) return;
+    if (!r || r.tab !== state.tab || state.tab === "all") return;
     const wrap = el("div");
     wrap.id = "results";
     const head = el("div", "note");
     head.innerHTML = `列出 <b style="color:var(--accent)">${r.hits.length}</b> / 共 ${r.total} 条`
       + (r.gapRows
         ? `　<span class="miss">（其中 ${r.gapRows} 条在你已填的维度上数据缺失，共 ${r.gapCells} 格：已保留、黄字标出、排在后面）</span>`
-        : "");    wrap.append(head);
+        : "");
+    wrap.append(head);
     if (!r.hits.length) {
-      const multiMany = DIMS[state.tab].some(d => d.type === "multi" && (condOf(state.tab)[d.key]?.values?.length ?? 0) > 1);
+      const cd = condOf(state.tab);
+      const multiMany = DIMS[state.tab].some(d => d.type === "multi" && (cd[d.key]?.values?.length ?? 0) > 1);
+      const hasEx = DIMS[state.tab].some(d => d.type === "multi" && (cd[d.key]?.ex?.length ?? 0) > 0);
       const e = el("div", "empty");
       e.innerHTML = "没有命中。<br>"
         + (multiMany ? "多选维度是「必须同时包含」，去掉一个试试；" : "")
+        + (hasEx ? "红色标签是「不许包含」，点第三下可取消；" : "")
         + "也可以把数字维度从区间改成「精确值」看看。";
       wrap.append(e);
     }
@@ -656,12 +846,13 @@
     document.getElementById("app").append(wrap);
   }
 
-  // ---------- 数据页 ----------
-  function renderDataTab() {
+  // ---------- 数据概况（并入「全部」页底部） ----------
+  function dataPanel() {
     const wrap = el("div");
+    wrap.id = "dataPanel";
     const m = DATA.meta || {};
-    wrap.append(el("div", "note",
-      `基准版本 ${m.baseVersion ?? "?"} · 版本表最新 ${m.latestVersion ?? "?"} · 生成于 ${(m.generatedAt || "").slice(0, 19).replace("T", " ")}`));
+    wrap.append(el("div", "note hr",
+      `数据概况　基准版本 ${m.baseVersion ?? "?"} · 版本表最新 ${m.latestVersion ?? "?"} · 生成于 ${(m.generatedAt || "").slice(0, 19).replace("T", " ")}`));
     for (const [k, lab] of [["mobs", "生物"], ["items", "物品"], ["blocks", "方块"]]) {
       const arr = DATA[k] || [];
       const okFirst = arr.filter(r => r.firstVersion?.k != null).length;
@@ -728,9 +919,11 @@
     for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.tab === state.tab);
     document.getElementById("metaInfo").textContent =
       `基准 ${DATA.meta?.baseVersion ?? "?"} · ${VER.length} 版本`;
-    if (state.tab === "data") {
-      app.append(renderDataTab());
-      document.getElementById("countBar").textContent = "";
+    if (state.tab === "all") {
+      renderAllTab();
+      refreshSummaries();
+      renderResults();
+      app.append(dataPanel());
       return;
     }
     for (const d of DIMS[state.tab]) {
@@ -758,8 +951,7 @@
     window.scrollTo({ top: 0 });
   };
   document.getElementById("btnRun").onclick = () => {
-    if (state.tab === "data") { render(); return; }
-    runAnalysis(state.tab);
+    if (state.tab === "all") runAll(); else runAnalysis(state.tab);
     document.getElementById("results")?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
   document.getElementById("btnReset").onclick = () => {

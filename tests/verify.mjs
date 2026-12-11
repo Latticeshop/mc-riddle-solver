@@ -100,7 +100,8 @@ ok(!it("stone") && !it("sticky_piston"), "物品库里没有方块物品（石�
 ok(it("diamond_sword")?.craft?.includes("工作台"), `钻石剑工作台合成（实际 ${it("diamond_sword")?.craft}）`);
 ok(it("iron_ingot")?.craft?.some((x) => ["熔炉", "高炉"].includes(x)), `铁锭可熔炼/高炉（实际 ${it("iron_ingot")?.craft}）`);
 ok(it("apple")?.renewable === "yes", `苹果可再生（实际 ${it("apple")?.renewable}）`);
-ok(it("diamond")?.renewable === "no", `钻石不可再生（实际 ${it("diamond")?.renewable}）`);ok(it("apple")?.firstVersion?.k != null,
+ok(it("diamond")?.usage?.includes("信标"), `钻石可用于信标（实际 ${it("diamond")?.usage}）`);
+ok(it("apple")?.firstVersion?.k != null,
   `苹果首现版本已解析（实际 ${it("apple")?.firstVersion?.id}）`);
 ok(it("diamond_sword")?.firstVersion?.k != null, "钻石剑首现版本已解析");
 

@@ -840,6 +840,28 @@ export const RAW_BLOCKS13 = `
 岩浆块\t是\t镐\t是\t是\t自身\t0.5\t否\t功能方块、自然方块\t合成、自然生成\t1.10
 `;
 
+// 第二十七批：物品 18 行 —— 荧光墨囊/河豚/海龟壳/甜菜汤 等（地图、烟花火箭、兔肉煲、海洋之心、唱片残片、蜘蛛眼 为重复行，后批覆盖）
+export const RAW_ITEMS13 = `
+荧光墨囊\t是\t64\t普通\t生物掉落\t合成材料、告示牌\t材料\t无\t生物掉落\t1.17
+蜘蛛眼\t是\t64\t普通\t生物掉落、箱子掉落\t食物、合成材料、酿造材料\t食物与饮料、材料\t无\t容器、生物掉落\t1.0.0
+烟花火箭\t是\t64\t普通\t合成\t发射烟花、鞘翅、弩\t工具与实用物品、战斗物品\t工作台\t无\t1.4.6
+海龟鳞甲\t是\t64\t普通\t生物掉落\t合成材料、修理、交易\t材料\t无\t生物掉落\t1.13
+指南针\t是\t64\t普通\t箱子掉落、合成、交易\t合成材料、交易、可附魔\t工具与实用物品\t工作台\t容器、交易\tAlpha 1.1.0
+地图（多变种）\t是\t64\t普通\t合成、箱子掉落、制图桌、起始地图、交易、村民礼物\t地图制作、地图内容、玩家标记与指针、缩小、克隆、合成材料、标记点、锁定\t工具与实用物品\t工作台\t容器、交易\tBeta 1.6
+甜菜种子\t是\t64\t普通\t破坏、自然生成、箱子掉落、交易、考古\t耕作、繁殖、驯服、堆肥、交易\t自然方块\t无\t容器、交易\t1.9
+生羊肉\t是\t64\t普通\t生物掉落、箱子掉落\t食物、熔炼材料、狼、交易\t食物与饮料\t无\t容器、生物掉落\t1.8
+生鲑鱼\t是\t64\t普通\t生物掉落、箱子掉落、钓鱼、村民礼物\t熔炼材料、食物、猫、海豚、交易、狼\t食物与饮料\t无\t容器、生物掉落、钓鱼、交易\t1.7.2
+熟鲑鱼\t是\t64\t普通\t生物掉落、箱子掉落、烹饪、交易\t食物、狼\t食物与饮料\t熔炉\t容器、生物掉落、交易\t1.7.2
+河豚\t是\t64\t普通\t生物掉落、钓鱼\t食物、酿造材料、交易、狼\t食物与饮料、材料\t无\t生物掉落、钓鱼\t1.7.2
+刷怪蛋（多变种）\t否\t64\t普通\t创造模式\t生成生物、发射器、幼年生物、刷怪笼\t生成蛋\t无\t无\t1.1
+唱片残片\t否\t64\t不常见\t箱子掉落\t合成材料\t材料\t无\t容器\t1.19
+音乐唱片（多变种）\t部分\t1\t混合\t生物掉落、箱子掉落、合成、考古\t播放音乐\t工具与实用物品\t工作台\t容器、生物掉落\tAlpha 1.0.14
+海洋之心\t否\t64\t不常见\t箱子掉落\t合成材料\t材料\t无\t容器\t1.13
+海龟壳\t是\t1\t普通\t合成\t海龟壳效果、酿造材料、修理、可附魔、护甲修饰\t战斗物品、材料\t工作台\t无\t1.13
+兔肉煲\t是\t1\t普通\t合成、交易\t食物、狼\t食物与饮料\t工作台\t交易\t1.8
+甜菜汤\t是\t1\t普通\t箱子掉落、合成\t食物\t食物与饮料\t工作台\t容器\t1.9
+`;
+
 /** 解析一行参考数据（列数因表而异，按给定列名映射） */
 export function parseRows(raw, cols, extra) {
   const out = [];
@@ -849,62 +871,458 @@ export function parseRows(raw, cols, extra) {
     const f = t.split("\t").map((x) => x.trim());
     if (f.length < cols.length) continue;
     const row = {};
-    cols.forEach((c, i) => { row[c] = f[i]; });
+    cols.forEach((c, i) => {
+      row[c] = f[i];
+    });
     // 名字里的「（多变种）」标记 → 家族答案：name 去掉标记，另记 variants: true
     const m = row.name && row.name.match(/^(.+?)\s*[（(]多变种[)）]$/);
-    if (m) { row.name = m[1].trim(); row.variants = true; }
+    if (m) {
+      row.name = m[1].trim();
+      row.variants = true;
+    }
     if (extra) Object.assign(row, extra);
     out.push(row);
   }
   return out;
 }
 
-// ============ 批次声明：每批的列定义（calibrate 依此解析，避免列错位）============// 历史上答案列在扩展：先有 10 列方块 / 6 列生物 / 7 列物品，后面批次加了
+// ============ 批次声明：每批的列定义（calibrate 依此解析，避免列错位）============
+// 历史上答案列在扩展：先有 10 列方块 / 6 列生物 / 7 列物品，后面批次加了
 // drops（掉落物）、spawn（生成方式）、obtain/usage/itemDrop（获得方式/用途/掉落方式）。
-const COLS_BLOCKS_BASE = ["name", "renewable", "tool", "luminance", "fullBlock", "hardness", "transparency", "category", "how", "version"];
-const COLS_BLOCKS_DROP = ["name", "renewable", "tool", "luminance", "fullBlock", "drops", "hardness", "transparency", "category", "how", "version"];
-const COLS_MOBS_BASE = ["name", "health", "behavior", "category", "height", "version"];
-const COLS_MOBS_SPAWN = ["name", "health", "behavior", "spawn", "category", "height", "version"];
-const COLS_ITEMS_BASE = ["name", "renewable", "stack", "rarity", "category", "craft", "version"];
-const COLS_ITEMS_FULL = ["name", "renewable", "stack", "rarity", "obtain", "usage", "category", "craft", "itemDrop", "version"];
+export const RAW_ITEMS15 = `
+热带鱼\t是\t64\t普通\t钓鱼、生物掉落\t食物、交易、狼\t食物与饮料\t无\t生物掉落、钓鱼\t1.7.2
+锻造模板（多变种）\t部分\t64\t混合\t合成、生成物品、生物掉落、箱子掉落、考古\t合成材料、锻造台材料\t材料\t工作台\t容器、生物掉落\t1.20
+船（多变种）\t是\t1\t普通\t合成\t合成材料、交易、燃料、运输\t工具与实用物品\t工作台\t无\tAlpha 1.0.6
+粗铁\t否\t64\t普通\t采矿、合成\t合成材料、熔炼材料\t材料\t工作台\t无\t1.17
+粗金\t否\t64\t普通\t采矿、合成\t合成材料、熔炼材料、猪灵\t材料\t工作台\t无\t1.17
+粗铜\t否\t64\t普通\t采矿、合成\t合成材料、熔炼材料\t材料\t工作台\t无\t1.17
+下界合金锭\t否\t64\t普通\t合成、箱子掉落\t合成材料、锻造台材料、修理、信标\t材料\t工作台\t容器\t1.16
+下界合金碎片\t否\t64\t普通\t熔炼、箱子掉落\t合成材料\t材料\t熔炉\t容器\t1.16
+附魔金苹果\t是\t64\t稀有\t箱子掉落\t马、合成材料、猪灵、食物\t食物与饮料\t无\t容器\t1.3.1
+追溯指针\t否\t64\t不常见\t合成\t可附魔\t工具与实用物品\t工作台\t无\t1.19
+药水（多变种）\t部分\t1\t普通\t生物掉落、箱子掉落、酿造、以物易物、钓鱼、交易\t修改器、基础药水、效果药水、不可合成的药水、恶搞药水、亡灵生物、泥巴转换、用药水填充炼药锅、交易\t食物与饮料\t酿造台\t容器、生物掉落、钓鱼、交易\t1.0.0
+地图（多变种）\t是\t64\t普通\t合成、箱子掉落、制图桌、起始地图、交易、村民礼物\t地图制作、地图内容、玩家标记与指针、缩小、克隆、合成材料、标记点、锁定\t工具与实用物品\t工作台\t容器、交易\tBeta 1.6
+不死图腾\t是\t1\t不常见\t生物掉落\t复活令牌\t战斗物品\t无\t生物掉落\t1.11
+铁粒\t是\t64\t普通\t合成、熔炼、以物易物、箱子掉落\t合成材料\t材料\t工作台、熔炉\t容器、交易\t1.11.1
+三叉戟\t是\t1\t稀有\t生物掉落、宝库战利品\t近战攻击、远程攻击、鞘翅、穿刺伤害、可附魔、修理\t战斗物品\t无\t容器、生物掉落\t1.13
+雪球\t是\t16\t普通\t采矿、生物掉落、箱子掉落\t合成材料、投掷、发射器\t战斗物品、材料\t无\t容器、生物掉落\tAlpha 1.0.5
+树脂砖\t是\t64\t普通\t熔炼\t合成材料、锻造台材料\t材料\t熔炉\t无\t1.21.4
+`;
+
+export const RAW_BLOCKS14 = `
+硫磺（多变种）\t是\t镐\t否\t是\t自身\t1.5\t否\t建筑方块、自然方块\t合成、种植生长、自然生成、切石、交易\t26.2
+砂岩（多变种）\t是\t镐\t否\t是\t自身\t0.8~2\t否\t建筑方块、自然方块\t合成、自然生成、烧炼、切石\tBeta 1.2
+冰\t是\t镐\t否\t是\t自身\t0.5\t部分\t自然方块\t自然生成、方块转化\tAlpha 1.0.4
+紫水晶块\t是\t镐\t否\t是\t自身\t1.5\t部分\t建筑方块、红石方块、自然方块\t合成、自然生成\t1.17
+木门（多变种）\t是\t斧头\t否\t否\t自身\t3\t部分\t建筑方块、红石方块\t合成、自然生成\tpre-alpha
+珊瑚（多变种）\t是\t任意工具\t否\t否\t自身\t0\t是\t自然方块\t种植生长、自然生成、方块转化\t1.13
+紫水晶母岩\t否\t镐\t否\t是\t无\t1.5\t部分\t自然方块\t自然生成\t1.17
+紫水晶簇（多变种）\t是\t镐\t是\t否\t紫水晶碎片、自身\t1.5\t是\t自然方块\t种植生长、自然生成\t1.17
+幽匿块\t是\t锄头\t否\t是\t自身\t0.2\t否\t自然方块\t容器战利品、机制生成、自然生成\t1.19
+强化深板岩\t否\t无\t否\t是\t无\t55\t否\t建筑方块\t自然生成\t1.19
+方解石\t否\t镐\t否\t是\t自身\t0.75\t否\t自然方块\t自然生成\t1.17
+朱砂（多变种）\t否\t镐\t否\t是\t自身\t1.5\t否\t建筑方块、自然方块\t合成、自然生成、切石\t26.2
+浮冰\t是\t镐\t否\t是\t自身\t0.5\t否\t自然方块\t合成、容器战利品、自然生成、交易\t1.7.2
+活塞（多变种）\t是\t镐\t否\t部分\t自身\t-1~1.5\t是\t红石方块\t合成、自然生成\tBeta 1.7
+失水恶魂\t是\t任意工具\t否\t否\t自身\t0\t是\t自然方块\t以物易物、合成、自然生成\t1.21.6
+末地传送门框架\t否\t无\t是\t否\t无\t-1\t部分\t功能方块\t自然生成\t1.0.0
+光源方块\t否\t无\t部分\t否\t无\t-1\t是\t管理员用品\t仅创造/指令\t1.17
+霜冰\t是\t任意工具\t否\t是\t无\t0.5\t部分\t不在创造物品栏\t方块转化\t1.9
+海龟蛋\t是\t任意工具\t否\t否\t自身\t0.5\t否\t自然方块\t生物产出\t1.13
+甜浆果丛\t是\t任意工具\t否\t否\t甜浆果\t0\t是\t自然方块、食物与饮品\t种植生长、容器战利品、自然生成\t1.14
+垂泪藤\t是\t任意工具\t否\t否\t自身\t0\t是\t自然方块\t种植生长、自然生成\t1.16
+缠怨藤\t是\t任意工具\t否\t否\t自身\t0\t是\t自然方块\t种植生长、自然生成\t1.16
+结构方块\t否\t无\t否\t是\t无\t-1\t否\t管理员用品\t仅创造/指令\t1.9
+拼图方块\t否\t无\t否\t是\t无\t-1\t否\t管理员用品\t仅创造/指令\t1.14
+测试方块\t否\t无\t否\t是\t无\t-1\t否\t管理员用品\t仅创造/指令\t1.21.5
+测试实例方块\t否\t无\t否\t是\t无\t-1\t否\t管理员用品\t仅创造/指令\t1.21.5
+洞穴藤蔓\t是\t任意工具\t是\t否\t发光浆果\t0\t是\t自然方块、食物与饮品\t种植生长、容器战利品、自然生成\t1.17
+青蛙卵\t部分\t任意工具\t否\t否\t无\t0\t是\t自然方块\t生物产出\t1.19
+试炼刷怪笼\t否\t无\t部分\t是\t无\t50\t部分\t刷怪蛋\t自然生成\t1.21
+宝库\t否\t无\t部分\t是\t无\t50\t部分\t功能方块\t自然生成\t1.21
+末地传送门\t是\t无\t是\t否\t无\t-1\t是\t不在创造物品栏\t机制生成、自然生成\t1.0.0
+铜矿石（多变种）\t否\t镐\t否\t是\t粗铜、自身\t3~4.5\t否\t自然方块\t自然生成\t1.17
+岩浆块\t是\t镐\t是\t是\t自身\t0.5\t否\t功能方块、自然方块\t合成、自然生成\t1.10
+铜块（多变种）\t是\t镐\t否\t是\t自身\t3\t否\t建筑方块\t合成、自然生成、切石、方块转化\t1.17
+沙砾\t是\t铲子\t否\t是\t燧石、自身\t0.6\t否\t自然方块\t以物易物、生物产出、自然生成、方块转化\tpre-alpha
+铜格栅（多变种）\t是\t镐\t否\t是\t自身\t3\t是\t建筑方块\t合成、自然生成、切石、方块转化\t1.21
+铜灯（多变种）\t是\t镐\t部分\t是\t自身\t3\t否\t功能方块、建筑方块、红石方块\t合成、自然生成、方块转化\t1.21
+避雷针（多变种）\t是\t镐\t否\t否\t自身\t3\t是\t功能方块、红石方块\t合成、方块转化\t1.17
+小型垂滴叶\t是\t剪刀\t否\t否\t自身\t0\t是\t自然方块\t自然生成、交易\t1.17
+深板岩（多变种）\t否\t镐\t否\t是\t深板岩圆石、自身\t3~3.5\t否\t建筑方块、自然方块\t方块掉落、合成、自然生成、烧炼、切石\t1.17
+蛙明灯（多变种）\t是\t任意工具\t是\t是\t自身\t0.3\t否\t功能方块、自然方块\t生物产出\t1.19
+钻石矿石（多变种）\t否\t镐\t否\t是\t钻石、自身\t3~4.5\t否\t自然方块\t自然生成\tpre-alpha
+红石火把\t是\t任意工具\t部分\t否\t自身\t0\t是\t功能方块、红石方块\t合成、自然生成\tAlpha 1.0.1
+泥砖\t是\t镐\t否\t是\t自身\t1.5\t否\t建筑方块\t合成、自然生成\t1.19
+南瓜（多变种）\t是\t斧头\t否\t是\t自身\t1\t部分\t自然方块\t种植生长、容器战利品、生物产出、自然生成、交易、方块转化\tAlpha 1.2.0
+西瓜\t是\t斧头、剑\t否\t是\t西瓜片、自身\t1\t部分\t自然方块\t合成、种植生长、生物产出、自然生成\tBeta 1.8
+末影箱\t是\t镐\t是\t否\t黑曜石、自身\t22.5\t是\t功能方块\t合成、自然生成\t1.3.1
+激活铁轨\t是\t镐\t否\t否\t自身\t0.7\t是\t工具与实用物品、红石方块\t合成、容器战利品\t1.5
+末地烛\t是\t任意工具\t是\t否\t自身\t0\t是\t功能方块\t合成、自然生成\t1.9
+紫颂植株\t部分\t斧头\t否\t否\t紫颂果\t0.4\t是\t自然方块\t种植生长、自然生成\t1.9
+火把花\t是\t任意工具\t否\t否\t火把花种子、自身\t0\t是\t自然方块\t种植生长、生物产出\t1.20
+土径\t是\t铲子\t否\t否\t泥土\t0.65\t是\t自然方块\t自然生成、方块转化\t1.9
+海带\t是\t任意工具\t否\t否\t自身\t0\t是\t自然方块\t种植生长、自然生成、交易\t1.13
+嗅探兽蛋\t是\t任意工具\t否\t否\t自身\t0.5\t否\t自然方块\t考古、生物产出\t1.20
+潮涌核心\t否\t镐\t是\t否\t自身\t3\t是\t功能方块\t合成\t1.13
+竹子\t是\t斧头、剑\t否\t否\t自身\t1\t是\t自然方块\t钓鱼、种植生长、容器战利品、生物产出、自然生成\t1.14
+高炉\t是\t镐\t部分\t是\t自身\t3.5\t部分\t功能方块\t合成、自然生成\t1.14
+灯笼（多变种）\t是\t镐\t是\t否\t自身\t3.5\t是\t功能方块\t合成、自然生成、交易、方块转化\t1.14
+营火（多变种）\t是\t斧头\t部分\t否\t灵魂土、木炭、自身\t2\t是\t功能方块\t合成、自然生成、交易\t1.14
+末地石\t是\t镐\t否\t是\t自身\t3\t否\t建筑方块、自然方块\t机制生成、自然生成\t1.0.0
+木头（多变种）\t是\t斧头\t否\t是\t自身\t2\t否\t建筑方块、自然方块\t合成、种植生长、自然生成、方块转化\t1.3.1
+缠根泥土\t是\t铲子\t否\t是\t自身\t0.5\t否\t自然方块\t生物产出、自然生成、交易、方块转化\t1.17
+幽匿脉络\t是\t锄头\t否\t否\t自身\t0.2\t是\t自然方块\t机制生成、自然生成\t1.19
+诡异疣块\t是\t锄头\t否\t是\t自身\t1\t否\t自然方块\t种植生长、自然生成\t1.16
+菌光体\t是\t锄头\t是\t是\t自身\t1\t否\t功能方块、自然方块\t种植生长、自然生成\t1.16
+标靶\t是\t锄头\t否\t是\t自身\t0.5\t否\t红石方块\t合成、自然生成\t1.16
+下界合金块\t否\t镐\t否\t是\t自身\t50\t否\t建筑方块\t合成\t1.16
+远古残骸\t否\t镐\t否\t是\t自身\t30\t否\t原材料、自然方块\t容器战利品、自然生成\t1.16
+镶金黑石\t否\t镐\t否\t是\t金粒、自身\t1.5\t否\t建筑方块\t容器战利品、自然生成\t1.16
+孢子花\t否\t任意工具\t否\t否\t自身\t0\t否\t自然方块\t自然生成\t1.17
+杜鹃花丛（多变种）\t是\t任意工具\t否\t否\t自身\t0\t是\t自然方块\t方块掉落、种植生长、自然生成\t1.17
+粉红色花簇\t是\t任意工具\t否\t否\t自身\t0\t是\t自然方块\t种植生长、自然生成\t1.20
+苔藓块\t是\t锄头\t否\t是\t自身\t0.1\t否\t自然方块\t种植生长、容器战利品、生物产出、自然生成、交易\t1.17
+泥巴\t是\t铲子\t否\t否\t自身\t0.5\t否\t自然方块\t生物产出、自然生成、方块转化\t1.19
+粗铁块\t否\t镐\t否\t是\t自身\t5\t否\t自然方块\t合成、自然生成\t1.17
+粗铜块\t否\t镐\t否\t是\t自身\t5\t否\t自然方块\t合成、自然生成\t1.17
+粗金块\t否\t镐\t否\t是\t自身\t5\t否\t自然方块\t合成\t1.17
+饰纹陶罐\t部分\t任意工具\t否\t否\t装饰材料、自身\t0\t是\t功能方块、红石方块\t合成、自然生成\t1.20
+合成器\t是\t镐\t否\t是\t自身\t1.5\t否\t红石方块\t合成\t1.21
+萤火虫灌木丛\t是\t任意工具\t是\t否\t自身\t0\t是\t自然方块\t种植生长、自然生成、交易\t1.21.5
+`;
+
+const COLS_BLOCKS_BASE = [
+  "name",
+  "renewable",
+  "tool",
+  "luminance",
+  "fullBlock",
+  "hardness",
+  "transparency",
+  "category",
+  "how",
+  "version",
+];
+const COLS_BLOCKS_DROP = [
+  "name",
+  "renewable",
+  "tool",
+  "luminance",
+  "fullBlock",
+  "drops",
+  "hardness",
+  "transparency",
+  "category",
+  "how",
+  "version",
+];
+const COLS_MOBS_BASE = [
+  "name",
+  "health",
+  "behavior",
+  "category",
+  "height",
+  "version",
+];
+const COLS_MOBS_SPAWN = [
+  "name",
+  "health",
+  "behavior",
+  "spawn",
+  "category",
+  "height",
+  "version",
+];
+const COLS_ITEMS_BASE = [
+  "name",
+  "renewable",
+  "stack",
+  "rarity",
+  "category",
+  "craft",
+  "version",
+];
+export const RAW_ITEMS14 = `
+钻石\t是\t64\t普通\t采矿、生成物品、合成、熔炼、考古\t合成材料、交易、修理、信标、锻造台材料\t材料\t工作台、熔炉\t容器\tpre-alpha
+挽具（多变种）\t是\t1\t普通\t合成\t骑乘生物、染色\t工具与实用物品\t工作台\t无\t1.21.6
+运输矿车\t是\t1\t普通\t自然生成、合成\t物品运输\t红石相关方块、工具与实用物品\t工作台\t无\tAlpha 1.0.14
+TNT矿车\t是\t1\t普通\t合成\t爆炸\t红石相关方块、工具与实用物品\t工作台\t无\t1.5
+船（多变种）\t是\t1\t普通\t合成\t合成材料、交易、燃料、运输\t工具与实用物品\t工作台\t无\tAlpha 1.0.6
+`;
+
+const COLS_ITEMS_6 = [
+  "name",
+  "renewable",
+  "stack",
+  "rarity",
+  "obtain",
+  "usage",
+];
+const COLS_ITEMS_FULL = [
+  "name",
+  "renewable",
+  "stack",
+  "rarity",
+  "obtain",
+  "usage",
+  "category",
+  "craft",
+  "itemDrop",
+  "version",
+];
 
 export const BATCHES = [
-  { id: "RAW_BLOCKS", table: "blocks", note: "第1批 方块 61 行（无掉落物列）", cols: COLS_BLOCKS_BASE, raw: RAW_BLOCKS },
-  { id: "RAW_BLOCKS2", table: "blocks", note: "第2批 方块 6 行（加掉落物列）", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS2 },
-  { id: "RAW_BLOCKS3", table: "blocks", note: "第3批 植物方块 6 行", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS3 },
-  { id: "RAW_BLOCKS4", table: "blocks", note: "第4批 1.21.4 方块 6 行", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS4 },
-  { id: "RAW_BLOCKS5", table: "blocks", note: "第5批 方块 31 行", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS5 },
-  { id: "RAW_BLOCKS6", table: "blocks", note: "第8批 方块 3 行（掉落物双向：自身 + 非自身）", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS6 },
-  { id: "RAW_MOBS", table: "mobs", note: "第1批 生物 22 行（无生成方式列）", cols: COLS_MOBS_BASE, raw: RAW_MOBS },
-  { id: "RAW_MOBS2", table: "mobs", note: "第3批 鱼/兔子 3 行（加生成方式列）", cols: COLS_MOBS_SPAWN, raw: RAW_MOBS2 },
-  { id: "RAW_MOBS3", table: "mobs", note: "第7批 僵尸猪灵/羊驼/熊猫 3 行（生成方式 9 词）", cols: COLS_MOBS_SPAWN, raw: RAW_MOBS3 },
-  { id: "RAW_ITEMS", table: "items", note: "第1批 物品 18 行（只有 7 列）", cols: COLS_ITEMS_BASE, raw: RAW_ITEMS },
-  { id: "RAW_ITEMS2", table: "items", note: "第2批 物品 9 行（全维度 10 列）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS2 },
-  { id: "RAW_ITEMS3", table: "items", note: "第6批 物品 2 行（全维度 10 列）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS3 },
-  { id: "RAW_ITEMS4", table: "items", note: "第9批 物品 10 行（含多变种家族 + 新词）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS4 },
-  { id: "RAW_BLOCKS7", table: "blocks", note: "第10批 方块 5 行（掉落物只有自身）", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS7 },
-  { id: "RAW_BLOCKS8", table: "blocks", note: "第12批 方块 47 行（家族 + 区间硬度 + 26.3 红灌木）", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS8 },
-  { id: "RAW_ITEMS5", table: "items", note: "第11批 物品 53 行（掉落方式独立「容器」选项 + 大批新词）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS5 },
-  { id: "RAW_ITEMS6", table: "items", note: "第13批 物品 25 行（生物桶/斧家族 + 工具箱新词）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS6 },
-  { id: "RAW_MOBS4", table: "mobs", note: "第14批 生物 6 行（生成方式加「光照等级」+ 鱼家族）", cols: COLS_MOBS_SPAWN, raw: RAW_MOBS4 },
-  { id: "RAW_ITEMS7", table: "items", note: "第15批 物品 3 行（音乐唱片家族 + 用途新词）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS7 },
-  { id: "RAW_BLOCKS9", table: "blocks", note: "第16批 方块 19 行（床/栅栏/铜块/蕨/树苗/珊瑚/南瓜/硫黄 家族）", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS9 },
-  { id: "RAW_ITEMS8", table: "items", note: "第17批 物品 37 行（音乐唱片/地图/挽具/锻造模板/陶片 家族）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS8 },
-  { id: "RAW_BLOCKS10", table: "blocks", note: "第18批 方块 48 行（19 个家族 + 原材料/管理员用品/刷子 新词）", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS10 },
-  { id: "RAW_ITEMS9", table: "items", note: "第19批 物品 4 行（剑家族 + 农作物/烹饪 新词）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS9 },
-  { id: "RAW_ITEMS10", table: "items", note: "第20批 物品 60 行（盔甲/船/药水 家族 + 防御点数/酿造台 新词）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS10 },
-  { id: "RAW_MOBS5", table: "mobs", note: "第21批 生物 77 行（召唤/魔法/袭击/围攻/投射物/孵化/草地 新词 + 首领分类）", cols: COLS_MOBS_SPAWN, raw: RAW_MOBS5 },
-  { id: "RAW_ITEMS11", table: "items", note: "第22批 物品 8 行（矿车/锹 家族 + 火车机制/物品运输/挖掘/篝火 新词）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS11 },
-  { id: "RAW_BLOCKS11", table: "blocks", note: "第23批 方块 61 行（28 个家族 + 火/屏障/结构空位 等管理员方块）", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS11 },
-  { id: "RAW_TOOLS1", table: "items", note: "工具维度补充 镐/锄（多变种，家族口径与锹斧剑一致）", cols: COLS_ITEMS_FULL, raw: RAW_TOOLS1 },
-  { id: "RAW_ITEMS12", table: "items", note: "第24批 物品 18 行（鱼/食物/骨粉/刷子 + 堆肥箱/肥料/放大 新词）", cols: COLS_ITEMS_FULL, raw: RAW_ITEMS12 },
-  { id: "RAW_BLOCKS12", table: "blocks", note: "第25批 方块 31 行（楼梯/矮草丛/菌索/菌 家族 + 红石元件）", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS12 },
-  { id: "RAW_BLOCKS13", table: "blocks", note: "第26批 方块 17 行（菌岩/紫珀块/海晶石/石英块 家族 + 工作台类）", cols: COLS_BLOCKS_DROP, raw: RAW_BLOCKS13 },
+  {
+    id: "RAW_BLOCKS",
+    table: "blocks",
+    note: "第1批 方块 61 行（无掉落物列）",
+    cols: COLS_BLOCKS_BASE,
+    raw: RAW_BLOCKS,
+  },
+  {
+    id: "RAW_BLOCKS2",
+    table: "blocks",
+    note: "第2批 方块 6 行（加掉落物列）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS2,
+  },
+  {
+    id: "RAW_BLOCKS3",
+    table: "blocks",
+    note: "第3批 植物方块 6 行",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS3,
+  },
+  {
+    id: "RAW_BLOCKS4",
+    table: "blocks",
+    note: "第4批 1.21.4 方块 6 行",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS4,
+  },
+  {
+    id: "RAW_BLOCKS5",
+    table: "blocks",
+    note: "第5批 方块 31 行",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS5,
+  },
+  {
+    id: "RAW_BLOCKS6",
+    table: "blocks",
+    note: "第8批 方块 3 行（掉落物双向：自身 + 非自身）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS6,
+  },
+  {
+    id: "RAW_MOBS",
+    table: "mobs",
+    note: "第1批 生物 22 行（无生成方式列）",
+    cols: COLS_MOBS_BASE,
+    raw: RAW_MOBS,
+  },
+  {
+    id: "RAW_MOBS2",
+    table: "mobs",
+    note: "第3批 鱼/兔子 3 行（加生成方式列）",
+    cols: COLS_MOBS_SPAWN,
+    raw: RAW_MOBS2,
+  },
+  {
+    id: "RAW_MOBS3",
+    table: "mobs",
+    note: "第7批 僵尸猪灵/羊驼/熊猫 3 行（生成方式 9 词）",
+    cols: COLS_MOBS_SPAWN,
+    raw: RAW_MOBS3,
+  },
+  {
+    id: "RAW_ITEMS",
+    table: "items",
+    note: "第1批 物品 18 行（只有 7 列）",
+    cols: COLS_ITEMS_BASE,
+    raw: RAW_ITEMS,
+  },
+  {
+    id: "RAW_ITEMS2",
+    table: "items",
+    note: "第2批 物品 9 行（全维度 10 列）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS2,
+  },
+  {
+    id: "RAW_ITEMS3",
+    table: "items",
+    note: "第6批 物品 2 行（全维度 10 列）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS3,
+  },
+  {
+    id: "RAW_ITEMS4",
+    table: "items",
+    note: "第9批 物品 10 行（含多变种家族 + 新词）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS4,
+  },
+  {
+    id: "RAW_BLOCKS7",
+    table: "blocks",
+    note: "第10批 方块 5 行（掉落物只有自身）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS7,
+  },
+  {
+    id: "RAW_BLOCKS8",
+    table: "blocks",
+    note: "第12批 方块 47 行（家族 + 区间硬度 + 26.3 红灌木）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS8,
+  },
+  {
+    id: "RAW_ITEMS5",
+    table: "items",
+    note: "第11批 物品 53 行（掉落方式独立「容器」选项 + 大批新词）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS5,
+  },
+  {
+    id: "RAW_ITEMS6",
+    table: "items",
+    note: "第13批 物品 25 行（生物桶/斧家族 + 工具箱新词）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS6,
+  },
+  {
+    id: "RAW_MOBS4",
+    table: "mobs",
+    note: "第14批 生物 6 行（生成方式加「光照等级」+ 鱼家族）",
+    cols: COLS_MOBS_SPAWN,
+    raw: RAW_MOBS4,
+  },
+  {
+    id: "RAW_ITEMS7",
+    table: "items",
+    note: "第15批 物品 3 行（音乐唱片家族 + 用途新词）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS7,
+  },
+  {
+    id: "RAW_BLOCKS9",
+    table: "blocks",
+    note: "第16批 方块 19 行（床/栅栏/铜块/蕨/树苗/珊瑚/南瓜/硫黄 家族）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS9,
+  },
+  {
+    id: "RAW_ITEMS8",
+    table: "items",
+    note: "第17批 物品 37 行（音乐唱片/地图/挽具/锻造模板/陶片 家族）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS8,
+  },
+  {
+    id: "RAW_BLOCKS10",
+    table: "blocks",
+    note: "第18批 方块 48 行（19 个家族 + 原材料/管理员用品/刷子 新词）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS10,
+  },
+  {
+    id: "RAW_ITEMS9",
+    table: "items",
+    note: "第19批 物品 4 行（剑家族 + 农作物/烹饪 新词）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS9,
+  },
+  {
+    id: "RAW_ITEMS10",
+    table: "items",
+    note: "第20批 物品 60 行（盔甲/船/药水 家族 + 防御点数/酿造台 新词）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS10,
+  },
+  {
+    id: "RAW_MOBS5",
+    table: "mobs",
+    note: "第21批 生物 77 行（召唤/魔法/袭击/围攻/投射物/孵化/草地 新词 + 首领分类）",
+    cols: COLS_MOBS_SPAWN,
+    raw: RAW_MOBS5,
+  },
+  {
+    id: "RAW_ITEMS11",
+    table: "items",
+    note: "第22批 物品 8 行（矿车/锹 家族 + 火车机制/物品运输/挖掘/篝火 新词）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS11,
+  },
+  {
+    id: "RAW_BLOCKS11",
+    table: "blocks",
+    note: "第23批 方块 61 行（28 个家族 + 火/屏障/结构空位 等管理员方块）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS11,
+  },
+  {
+    id: "RAW_TOOLS1",
+    table: "items",
+    note: "工具维度补充 镐/锄（多变种，家族口径与锹斧剑一致）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_TOOLS1,
+  },
+  {
+    id: "RAW_ITEMS12",
+    table: "items",
+    note: "第24批 物品 18 行（鱼/食物/骨粉/刷子 + 堆肥箱/肥料/放大 新词）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS12,
+  },
+  {
+    id: "RAW_BLOCKS12",
+    table: "blocks",
+    note: "第25批 方块 31 行（楼梯/矮草丛/菌索/菌 家族 + 红石元件）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS12,
+  },
+  {
+    id: "RAW_BLOCKS13",
+    table: "blocks",
+    note: "第26批 方块 17 行（菌岩/紫珀块/海晶石/石英块 家族 + 工作台类）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS13,
+  },
+  {
+    id: "RAW_ITEMS13",
+    table: "items",
+    note: "第27批 物品 18 行（荧光墨囊/河豚/海龟壳/甜菜汤 等）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS13,
+  },
+  {
+    id: "RAW_ITEMS14",
+    table: "items",
+    note: "第28批 物品 5 行（钻石/挽具/运输矿车/TNT矿车/船）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS14,
+  },
+  {
+    id: "RAW_ITEMS15",
+    table: "items",
+    note: "第29批 物品 17 行（热带鱼/锻造模板/药水/三叉戟/树脂砖 等）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS15,
+  },
+  {
+    id: "RAW_BLOCKS14",
+    table: "blocks",
+    note: "第29批 方块 80 行（26.x 新方块 + 珊瑚/铜/深板岩/紫水晶 家族 + 管理员方块）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS14,
+  },
 ];
 
 /** 全部批次按表汇总（供 calibrate / 统计使用） */
 export function allRows(table) {
   return BATCHES.filter((b) => b.table === table).flatMap((b) =>
-    parseRows(b.raw, b.cols, { batch: b.id })
+    parseRows(b.raw, b.cols, { batch: b.id }),
   );
 }

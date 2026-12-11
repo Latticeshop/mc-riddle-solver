@@ -232,6 +232,24 @@ for (const [table, key, rkey] of RANGE_PAIRS) {
   if (n) changed[table][`${rkey}自洽修正`] = n;
 }
 
+// ---------- 杨木家族统一首现版本 ----------
+// 白杨木（poplar）是 26.3 新增的整套木质方块，wiki 历史段抓到的是错映射
+// （v1.0.6 / 20100607 / rd-20090515 这类）。按你的口径：杨木* 归家族、特性一样，
+// 首现版本统一取官方版本 26.3。
+const POPLAR_VER = versionOf("26.3");
+if (POPLAR_VER) {
+  for (const table of ["items", "blocks", "mobs"]) {
+    let n = 0;
+    for (const r of DATA[table]) {
+      if (!/(^|_)poplar(_|$)/.test(r.id || "")) continue;
+      if (r.firstVersion?.id === POPLAR_VER.id) continue;
+      r.firstVersion = { ...POPLAR_VER, src: "官方版本（杨木家族统一）", confidence: "official" };
+      n++;
+    }
+    if (n) changed[table]["杨木版本统一"] = (changed[table]["杨木版本统一"] ?? 0) + n;
+  }
+}
+
 // 写盘：保留原文件顶层结构，只替换 rows（与原文件一致：tab 缩进、无尾换行）
 for (const table of ["blocks", "mobs", "items"]) {
   const n = Object.values(changed[table]).reduce((a, b) => a + b, 0);
