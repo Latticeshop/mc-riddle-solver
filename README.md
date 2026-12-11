@@ -3,13 +3,21 @@
 > 手机端可用的《我的世界》猜谜求解器：顶部四个页签「猜生物 / 猜物品 / 猜方块 / 全部」，按维度填条件，点「分析」，
 > 从数据表里遍历出所有满足条件的条目；「全部」页按关键词 + 版本跨三张表一起搜，底部带数据概况与校正面板。
 
+**在线版（已部署，手机直接打开）：<https://latticeshop.github.io/mc-riddle-solver/>**
+（Pages 发布的是 `docs/` 目录，等价于 <https://latticeshop.github.io/mc-riddle-solver/index.html>）
+
 主交付物是**一个离线单文件网页**：`dist/mc-solver.html`。传到手机用浏览器打开即可，断网能用，无需安装。
 
 ---
 
 ## 一、怎么在手机上用
 
-**最简单（推荐）**
+**方式 1：打开线上地址（最省事）**
+
+<https://latticeshop.github.io/mc-riddle-solver/> —— 浏览器菜单 →「添加到主屏幕」，之后像 App 一样全屏用。
+页面加载过一次后断网也能用（数据全部内嵌在这一个 HTML 里）。
+
+**方式 2：传文件离线用**
 
 1. 把 `dist/mc-solver.html` 传到手机（微信/QQ 发给自己、数据线、网盘都行）。
 2. 用手机浏览器打开（Chrome / Edge / 夸克 / Safari 均可）。
@@ -39,6 +47,38 @@ node serve.mjs            # 默认 8080 端口，绑定 0.0.0.0
 
 **想要真 APK**：需要 Java JDK + Android SDK（本机都没有，约 3–4GB）。要么自己装好后用 Capacitor 打包，
 要么把 `dist/mc-solver.html` 上传到 PWABuilder 这类在线打包服务直接生成 apk（无需本地环境）。
+
+---
+
+## 一·附、线上部署（GitHub Pages）
+
+线上地址：**<https://latticeshop.github.io/mc-riddle-solver/>**
+（直连文件：<https://latticeshop.github.io/mc-riddle-solver/index.html>）
+
+仓库：`git@github.com:Latticeshop/mc-riddle-solver.git`（分支 `main`）
+Pages 设置为「Deploy from a branch → `main` → **`/docs`**」，所以线上实际跑的是 **`docs/index.html`**：
+
+| 位置 | 作用 |
+|---|---|
+| `src/app.html` | 源码（带 `__MCS_DATA__` 占位符） |
+| `dist/mc-solver.html` | 打包产物（**唯一交付物**，传给手机用这个） |
+| `docs/index.html` | 与 `dist/mc-solver.html` **内容完全相同**的一份，专给 GitHub Pages 当入口 |
+
+`node build.mjs` 会**同时**写 `dist/mc-solver.html` 和 `docs/index.html`，两份永远一致，不需要手动复制。
+
+**数据/界面更新后怎么上线**（不用动 Pages 设置）：
+
+```bash
+node build.mjs                 # 同时刷新 dist/mc-solver.html 与 docs/index.html
+git add -A
+git commit -m "rebuild: 数据/界面更新"
+git push origin main
+```
+
+推送后 GitHub Pages 一般 30–60 秒生效。手机上如果还是旧版，先下拉刷新；仍是旧版就关「省流模式」或换浏览器
+（Pages 对 html 有约 10 分钟缓存，可以加 `?v=2` 强制拉新）。
+
+> 改页面只改 `src/app.html` + `data/*.json`，**别手改** `dist/` 和 `docs/` 里的产物 —— 下次 `build.mjs` 会覆盖掉。
 
 ---
 
@@ -234,6 +274,7 @@ node tests/gap-report.mjs            # 列「哪些条目缺哪些维度」→ �
 
 ```
 mc-riddle-solver/
+├─ docs/index.html          ← GitHub Pages 入口（与 dist/mc-solver.html 内容一致，由 build.mjs 同步）
 ├─ dist/mc-solver.html      ← 主交付物（单文件离线网页，数据已内联）
 ├─ src/app.html             ← 应用源码（含 __MCS_DATA__ 占位符）
 ├─ data/

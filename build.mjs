@@ -37,6 +37,10 @@ mkdirSync(join(ROOT, "dist"), { recursive: true });
 const out = join(ROOT, "dist", "mc-solver.html");
 writeFileSync(out, html, "utf8");
 
+// GitHub Pages 从 /docs 目录发布，同步写一份，省得每次手动复制
+mkdirSync(join(ROOT, "docs"), { recursive: true });
+writeFileSync(join(ROOT, "docs", "index.html"), html, "utf8");
+
 const kb = (statSync(out).size / 1024).toFixed(0);
-console.log(`✅ dist/mc-solver.html  ${kb} KB`);
+console.log(`✅ dist/mc-solver.html  ${kb} KB   （同时写入 docs/index.html，供 GitHub Pages）`);
 console.log(`   生物 ${boot.mobs.length} / 物品 ${boot.items.length} / 方块 ${boot.blocks.length} / 版本 ${boot.versions.length}`);
