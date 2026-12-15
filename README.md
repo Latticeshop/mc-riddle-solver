@@ -93,6 +93,7 @@ git push origin main
 - 图片只在玩家浏览器内存里处理，不会上传；首次识图下载约 15 MB 的 Tesseract.js 模型（之后浏览器缓存）。
   模型资源放在仓库的 `ocr/v1/`，`build.mjs` 会复制到 `docs/ocr/`（GitHub Pages 同源加载）与 `dist/ocr/`（`serve.mjs` 预览）。
   不带 `ocr/` 目录的离线单文件仍可使用全部筛选功能，只是识图面板会提示缺少识别资源。
+  本地直接双击 `docs/index.html`（`file://`）时浏览器不允许 file:// Worker，页面会自动改为从线上 Pages 拉取 OCR 模型并用 Blob Worker 运行，所以这种打开方式需要联网；完全离线请用线上版缓存或 `node serve.mjs`（本地 http）。
 
 **颜色 → 条件的口径**
 

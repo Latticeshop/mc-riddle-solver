@@ -90,14 +90,18 @@
   .ed .bar .prim{background:var(--accent);border-color:var(--accent);color:#08130a;font-weight:600}
   /* 截图识图 */
   .ocr-sec{background:var(--panel);border:1px solid var(--accent2);border-radius:var(--r);margin-bottom:7px;padding:8px 10px 10px}
-  .ocr-drop{border:1px dashed var(--line);border-radius:10px;padding:10px;transition:border-color .15s,background .15s}
-  .ocr-drop.drag{border-color:var(--accent2);background:rgba(61,155,233,.08)}
-  .ocr-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .ocr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:10px;
-    background:var(--accent2);border:1px solid var(--accent2);color:#04121d;font-weight:600;cursor:pointer;font-size:14px}
-  .ocr-btn.disabled{opacity:.5;pointer-events:none}
+  .ocr-drop{padding:0;border:0;background:transparent}
+  /* 上传入口：不画按钮底色/边框，文字贴近面板底色，整块区域仍可点（file input 的 label） */
+  .ocr-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;padding:10px 12px;
+    box-sizing:border-box;border-radius:8px;background:transparent;border:0;color:#667380;
+    font-weight:500;cursor:pointer;font-size:13px;text-align:center;user-select:none;transition:color .15s,background .15s}
+  .ocr-btn:hover,.ocr-btn:focus-visible{color:var(--dim);background:rgba(255,255,255,.02)}
+  .ocr-btn:active{opacity:.7}
+  .ocr-drop.drag .ocr-btn,.ocr-drop.drag .ocr-preview-wrap{outline:2px solid var(--accent2);outline-offset:2px;border-radius:8px}
+  .ocr-preview-wrap{display:flex;justify-content:center;cursor:pointer;border-radius:8px;user-select:none}
+  .ocr-preview-wrap.busy{cursor:progress}
   .ocr-hint{font-size:12px;color:var(--dim);line-height:1.6}
-  .ocr-preview{display:block;max-width:100%;max-height:140px;border-radius:8px;border:1px solid var(--line);margin:8px 0 4px;object-fit:contain}
+  .ocr-preview{display:block;max-width:100%;max-height:180px;border-radius:8px;border:1px solid var(--line);object-fit:contain}
   .ocr-status{font-size:12px;color:var(--dim);margin-top:6px;min-height:16px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
   .ocr-status.err{color:#e8938f}
   .ocr-progress{height:4px;background:var(--panel2);border-radius:2px;overflow:hidden;margin-top:6px}
@@ -974,7 +978,11 @@
   }
 
   // ========== 截图识图（Tesseract.js，全部在浏览器本地识别） ==========
-  const OCR_BASE = (() => {
+  // 本地直接双击 docs/index.html 时是 file://（origin 为 null），浏览器不允许 file:// Worker。
+  // 这种情况改从同项目的线上 Pages 拉取 OCR 模型，再用 Blob Worker 运行（需要联网）。
+  const OCR_FILE_FALLBACK = "https://latticeshop.github.io/mc-riddle-solver/ocr/v1/";
+  const OCR_IS_FILE = location.protocol === "file:";
+  const OCR_BASE = OCR_IS_FILE ? OCR_FILE_FALLBACK : (() => {
     try { return new URL("ocr/v1/", location.href).href; } catch { return "ocr/v1/"; }
   })();
   const OCR_MODEL_HINT = "首次识图需加载约 15 MB 本地识别模型（之后浏览器会缓存）；图片只在本机处理，不会上传。";
@@ -1004,7 +1012,7 @@
       s.src = src;
       s.async = true;
       s.onload = () => resolve();
-      s.onerror = () => reject(new Error("识图组件加载失败：找不到 " + src + "（线上网页版可用；离线单文件需带上 ocr/ 目录）"));
+          s.onerror = () => reject(new Error("识图组件加载失败：找不到 " + src + "（线上网页版可用；离线单文件需带上 ocr/ 目录，或通过本地 http 服务打开）"));
       document.head.appendChild(s);
     });
   }
@@ -1017,7 +1025,7 @@
           workerPath: OCR_BASE + "worker.min.js",
           corePath: OCR_BASE + "core",
           langPath: OCR_BASE + "lang",
-          workerBlobURL: false,
+          workerBlobURL: OCR_IS_FILE,
           gzip: true,
           logger: (m) => {
             if (!m || !m.status || !state.ocr.busy) return;
@@ -1504,7 +1512,11 @@
     } catch (err) {
       if (!alive()) return;
       state.ocr.busy = false; state.ocr.done = false; state.ocr.progress = 0;
-      state.ocr.error = String((err && err.message) || err);
+      let emsg = String((err && err.message) || err);
+      if (OCR_IS_FILE && /Worker|fetch|Failed|NetworkError|加载|Load/i.test(emsg)) {
+        emsg += "。本地直接双击打开（file://）时需联网从线上网页加载识图模型；若网络不通，请在项目目录运行 node serve.mjs 后访问 http://127.0.0.1:8080/mc-solver.html";
+      }
+      state.ocr.error = emsg;
       state.ocr.status = "识别失败：" + state.ocr.error;
       render();
     }
@@ -1514,21 +1526,16 @@
     const sec = el("section", "ocr-sec");
     const head = el("div", "dimhead");
     head.append(el("span", "name", "📷 截图识图"));
-    const st = el("span", "state", o.busy ? "识别中…" : o.done ? "已识别 · " + (TABLE_LABEL[o.kind] || "") : "未上传");
+    const st = el("span", "state", o.busy ? "" : o.done ? "已识别 · " + (TABLE_LABEL[o.kind] || "") : "未上传");
     if (o.done) st.classList.add("set");
     head.append(st);
     sec.append(head);
     const drop = el("div", "ocr-drop");
-    const actions = el("div", "ocr-actions");
     const input = el("input"); input.type = "file"; input.accept = "image/*"; input.id = "ocrFile";
     input.style.position = "absolute"; input.style.width = "1px"; input.style.height = "1px"; input.style.opacity = "0"; input.style.pointerEvents = "none";
     input.disabled = !!o.busy;
     input.onchange = () => { const f = input.files && input.files[0]; if (f) handleOcrFile(f); };
-    const label = el("label", "ocr-btn" + (o.busy ? " disabled" : ""), o.busy ? "识别中…" : "选择截图 / 相册");
-    label.htmlFor = "ocrFile";
-    actions.append(label, input);
-    drop.append(actions);
-    drop.append(el("div", "ocr-hint", "电脑：把截图拖到本框，或 Ctrl+V 粘贴。手机：点「选择截图 / 相册」。上传后先清空原选项，再自动填入并分析。"));
+    drop.append(input);
     drop.ondragover = e => { if (o.busy) return; e.preventDefault(); drop.classList.add("drag"); };
     drop.ondragleave = () => drop.classList.remove("drag");
     drop.ondrop = e => {
@@ -1536,12 +1543,29 @@
       const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (f) handleOcrFile(f);
     };
-    if (o.previewUrl) { const img = el("img", "ocr-preview"); img.src = o.previewUrl; img.alt = o.fileName || "截图预览"; drop.append(img); }
-    const bar = el("div", "ocr-progress"); bar.id = "ocrProgress";
-    const fill = el("i"); fill.style.width = Math.round((o.progress || 0) * 100) + "%"; bar.append(fill); drop.append(bar);
-    const status = el("div", "ocr-status" + (o.error ? " err" : "")); status.id = "ocrStatus";
-    status.textContent = o.error ? "识别失败：" + o.error : (o.status || OCR_MODEL_HINT);
-    drop.append(status);
+    if (o.previewUrl) {
+      // 有图时：隐藏选择按钮（不占空间），只显示图片；图片本身就是上传入口
+      const wrap = el("label", "ocr-preview-wrap" + (o.busy ? " busy" : ""));
+      wrap.htmlFor = "ocrFile";
+      const img = el("img", "ocr-preview"); img.src = o.previewUrl; img.alt = o.fileName || "截图预览";
+      wrap.title = o.busy ? "" : "点击更换截图，或把新截图拖到这里";
+      wrap.append(img);
+      drop.append(wrap);
+    } else if (!o.busy) {
+      // 没有图（或识别失败且没图）时：低调的文字入口，不做按钮外观
+      const label = el("label", "ocr-btn", "选择截图 / 相册");
+      label.htmlFor = "ocrFile";
+      drop.append(label);
+    }
+    if (o.busy) {
+      // 识别期间不显示「识别中…」文案（含旧图），只保留进度条
+      const bar = el("div", "ocr-progress"); bar.id = "ocrProgress";
+      const fill = el("i"); fill.style.width = Math.round((o.progress || 0) * 100) + "%"; bar.append(fill); drop.append(bar);
+    } else {
+      const status = el("div", "ocr-status" + (o.error ? " err" : "")); status.id = "ocrStatus";
+      status.textContent = o.error ? "识别失败：" + o.error : (o.status || OCR_MODEL_HINT);
+      drop.append(status);
+    }
     if ((o.notes && o.notes.length) || (o.warnings && o.warnings.length)) {
       const notes = el("div", "ocr-notes");
       for (const n of o.notes || []) notes.append(el("div", "y", "黄色（未自动填）：" + n));
