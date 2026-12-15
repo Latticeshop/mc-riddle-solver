@@ -250,6 +250,22 @@ if (POPLAR_VER) {
   }
 }
 
+// ---------- 悬挂式告示牌家族统一首现版本 ----------
+// 猜谜答案（多变种）给的是家族口径：悬挂式告示牌首现 1.20（普通告示牌是 pre-alpha）。
+// wiki/minecraft-data 把 22w42a 等快照记成 1.19.3，和答案不符；答案触发的写回只改代表行，
+// 这里把其余非杨木变体也统一成 1.20。杨木系列是 26.3 官方新增，保留上面的 26.3。
+const HANGING_SIGN_VER = versionOf("1.20");
+if (HANGING_SIGN_VER) {
+  let n = 0;
+  for (const r of DATA.blocks) {
+    if (!/_hanging_sign$/.test(r.id || "") || /^poplar_/.test(r.id || "")) continue;
+    if (r.firstVersion?.id === HANGING_SIGN_VER.id) continue;
+    r.firstVersion = { ...HANGING_SIGN_VER, src: "reference 答案（悬挂式告示牌家族统一）" };
+    n++;
+  }
+  if (n) changed.blocks["悬挂式告示牌首现版本统一"] = (changed.blocks["悬挂式告示牌首现版本统一"] ?? 0) + n;
+}
+
 // 写盘：保留原文件顶层结构，只替换 rows（与原文件一致：tab 缩进、无尾换行）
 for (const table of ["blocks", "mobs", "items"]) {
   const n = Object.values(changed[table]).reduce((a, b) => a + b, 0);

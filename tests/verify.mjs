@@ -68,6 +68,31 @@ ok(b("oak_stairs")?.fullBlock === "no", `橡木楼梯不是完整方块（实际
 ok(b("stone")?.firstVersion?.k === 0, `石头首现 pre-alpha（实际 ${b("stone")?.firstVersion?.id}）`);
 ok(b("obsidian")?.creativeCategory?.length > 0, "黑曜石有创造分类");
 
+// 悬挂式告示牌是独立家族，和普通告示牌不同：获取方式含考古、不含自然生成，首现 1.20
+const hangingSigns = blocks.filter((x) => /_hanging_sign$/.test(x.id || ""));
+const normalSigns = blocks.filter(
+  (x) => /_(wall_)?sign$/.test(x.id || "") && !/_hanging_sign$/.test(x.id || "")
+);
+ok(hangingSigns.length === 26, `悬挂式告示牌 26 个变体（实际 ${hangingSigns.length}）`);
+ok(
+  hangingSigns.every((x) => x.obtain?.join() === "考古,合成,容器战利品"),
+  "悬挂式告示牌获取方式 = 考古、合成、容器战利品（不含自然生成）"
+);
+ok(
+  hangingSigns.filter((x) => !/^poplar_/.test(x.id)).every((x) => x.firstVersion?.id === "1.20"),
+  "悬挂式告示牌（非杨木变体）首现 1.20"
+);
+ok(
+  hangingSigns.filter((x) => /^poplar_/.test(x.id)).every((x) => x.firstVersion?.id === "26.3"),
+  "杨木悬挂式告示牌保留官方首现 26.3"
+);
+ok(
+  normalSigns.length === 26 &&
+    normalSigns.every((x) => x.obtain?.includes("自然生成") && !x.obtain.includes("考古")),
+  `普通告示牌 26 个变体仍是 合成、容器战利品、自然生成（没有考古）`
+);
+ok(b("oak_sign")?.firstVersion?.id === "pre-alpha", `橡木告示牌首现 pre-alpha（实际 ${b("oak_sign")?.firstVersion?.id}）`);
+
 // 掉落物：blockDrop 是「自身 / 非自身」的集合（可以两者都有），blockDropList 只放具体掉落物名
 const byName = (n) => blocks.find((x) => x.name === n);
 const grass = byName("草方块");

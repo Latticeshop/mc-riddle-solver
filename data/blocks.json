@@ -9074,16 +9074,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9111,16 +9111,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9148,16 +9148,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9185,16 +9185,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9222,16 +9222,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "22w42a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9259,16 +9259,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9296,16 +9296,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9333,16 +9333,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "22w42a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9370,16 +9370,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9407,16 +9407,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9444,16 +9444,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9481,16 +9481,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9518,16 +9518,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9555,16 +9555,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9592,16 +9592,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9629,16 +9629,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9666,16 +9666,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "22w42a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9703,16 +9703,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9740,16 +9740,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9777,16 +9777,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "22w42a",
-				"src": "wiki History（修正补丁号/改名错位）",
-				"confidence": "dev-mapped"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9814,16 +9814,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9851,16 +9851,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9888,16 +9888,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -9925,16 +9925,16 @@
 			"material": "mineable/axe",
 			"resistance": 1,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
-				"k": 148,
-				"id": "1.19.3",
-				"raw": "1.19.3",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"k": 150,
+				"id": "1.20",
+				"raw": "1.20",
+				"src": "reference 答案（悬挂式告示牌家族统一）",
+				"confidence": "answer"
 			}
 		},
 		{
@@ -48662,9 +48662,9 @@
 			"material": null,
 			"resistance": null,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
 				"k": 172,
@@ -49108,9 +49108,9 @@
 			"material": null,
 			"resistance": null,
 			"obtain": [
+				"考古",
 				"合成",
-				"容器战利品",
-				"自然生成"
+				"容器战利品"
 			],
 			"firstVersion": {
 				"k": 172,

@@ -992,6 +992,12 @@ export const RAW_BLOCKS14 = `
 萤火虫灌木丛\t是\t任意工具\t是\t否\t自身\t0\t是\t自然方块\t种植生长、自然生成、交易\t1.21.5
 `;
 
+// 第三十批：方块 1 行 —— 悬挂式告示牌（多变种）
+// 来自猜谜反馈：悬挂式告示牌与普通告示牌不同 —— 获取方式「考古、合成、容器战利品」（不含自然生成），首现 1.20
+export const RAW_BLOCKS15 = `
+悬挂式告示牌（多变种）\t是\t斧头\t否\t否\t自身\t1\t是\t功能方块\t考古、合成、容器战利品\t1.20
+`;
+
 const COLS_BLOCKS_BASE = [
   "name",
   "renewable",
@@ -1317,6 +1323,13 @@ export const BATCHES = [
     note: "第29批 方块 80 行（26.x 新方块 + 珊瑚/铜/深板岩/紫水晶 家族 + 管理员方块）",
     cols: COLS_BLOCKS_DROP,
     raw: RAW_BLOCKS14,
+  },
+  {
+    id: "RAW_BLOCKS15",
+    table: "blocks",
+    note: "第30批 方块 1 行（悬挂式告示牌家族：考古、合成、容器战利品 + 首现 1.20，与普通告示牌区分）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS15,
   },
 ];
 
