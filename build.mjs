@@ -1,6 +1,6 @@
 // 把 data/*.json 内联进 src/app.html → 生成单文件应用 dist/mc-solver.html
 // 用法：node build.mjs
-import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, statSync, cpSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,6 +40,16 @@ writeFileSync(out, html, "utf8");
 // GitHub Pages 从 /docs 目录发布，同步写一份，省得每次手动复制
 mkdirSync(join(ROOT, "docs"), { recursive: true });
 writeFileSync(join(ROOT, "docs", "index.html"), html, "utf8");
+// GitHub Pages 默认会过 Jekyll；空的 .nojekyll 让它原样发布
+writeFileSync(join(ROOT, "docs", ".nojekyll"), "", "utf8");
+
+// 截图识别用的静态资源（Tesseract.js 内核 + 中英文语言包）：
+// 源码放在 ocr/，构建时同步到 docs/ocr（GitHub Pages 同源加载）和 dist/ocr（本地 serve.mjs 预览）。
+const ocrSrc = join(ROOT, "ocr");
+if (existsSync(ocrSrc)) {
+  cpSync(ocrSrc, join(ROOT, "docs", "ocr"), { recursive: true });
+  cpSync(ocrSrc, join(ROOT, "dist", "ocr"), { recursive: true });
+}
 
 const kb = (statSync(out).size / 1024).toFixed(0);
 console.log(`✅ dist/mc-solver.html  ${kb} KB   （同时写入 docs/index.html，供 GitHub Pages）`);

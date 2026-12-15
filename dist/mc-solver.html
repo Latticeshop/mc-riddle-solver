@@ -88,6 +88,26 @@
   .ed .bar{display:flex;gap:8px;margin-top:8px}
   .ed .bar button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg)}
   .ed .bar .prim{background:var(--accent);border-color:var(--accent);color:#08130a;font-weight:600}
+  /* 截图识图 */
+  .ocr-sec{background:var(--panel);border:1px solid var(--accent2);border-radius:var(--r);margin-bottom:7px;padding:8px 10px 10px}
+  .ocr-drop{border:1px dashed var(--line);border-radius:10px;padding:10px;transition:border-color .15s,background .15s}
+  .ocr-drop.drag{border-color:var(--accent2);background:rgba(61,155,233,.08)}
+  .ocr-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ocr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:10px;
+    background:var(--accent2);border:1px solid var(--accent2);color:#04121d;font-weight:600;cursor:pointer;font-size:14px}
+  .ocr-btn.disabled{opacity:.5;pointer-events:none}
+  .ocr-hint{font-size:12px;color:var(--dim);line-height:1.6}
+  .ocr-preview{display:block;max-width:100%;max-height:140px;border-radius:8px;border:1px solid var(--line);margin:8px 0 4px;object-fit:contain}
+  .ocr-status{font-size:12px;color:var(--dim);margin-top:6px;min-height:16px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+  .ocr-status.err{color:#e8938f}
+  .ocr-progress{height:4px;background:var(--panel2);border-radius:2px;overflow:hidden;margin-top:6px}
+  .ocr-progress i{display:block;height:100%;width:0;background:var(--accent2);transition:width .15s}
+  .ocr-notes{font-size:12px;line-height:1.65;margin-top:6px;display:flex;flex-direction:column;gap:4px}
+  .ocr-notes .y{color:#e8c15a}
+  .ocr-notes .w{color:#e8938f}
+  .ocr-notes .g{color:var(--accent)}
+  .ocr-raw{white-space:pre-wrap;font-size:12px;line-height:1.6;max-height:220px;overflow:auto;background:var(--panel2);
+    border:1px solid var(--line);padding:8px;border-radius:8px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -219,7 +239,8 @@
     ],
   };
 
-  const state = { tab: "mobs", conds: { mobs: {}, items: {}, blocks: {}, all: {} }, results: null };
+  const state = { tab: "mobs", conds: { mobs: {}, items: {}, blocks: {}, all: {} }, results: null,
+    ocr: { busy: false, done: false, status: "", progress: 0, previewUrl: "", fileName: "", kind: null, notes: [], warnings: [], rawText: "", error: "" } };
   const condOf = tab => (state.conds[tab] ||= {});
 
   // ---------- 本机校正 ----------
@@ -268,6 +289,7 @@
     const c = condOf(tab);
     const s = (c[d.key] ||= d.type === "multi" ? { values: [], ex: [] } : d.type === "text" ? { text: "" } : { mode: "range", lo: null, hi: null, v: null });
     if (d.type === "multi") s.ex ||= []; // 旧存档里没有 ex 字段
+    if (d.type === "num" || d.type === "ver") s.ex ||= []; // 红色=完全排除：数字/版本也有排除列表
     return s;
   };
 
@@ -282,6 +304,13 @@
     const hasRng = Array.isArray(rng) && rng.length === 2;
     if (raw == null && !hasRng) return { ok: false, missing: true };
     const rlo = hasRng ? rng[0] : raw, rhi = hasRng ? rng[1] : raw;
+    // 红色=完全排除：数据可能值包含任一被排除值 → 该行不命中
+    if (Array.isArray(c.ex) && c.ex.length) {
+      for (const ev of c.ex) {
+        if (rlo === rhi) { if (Math.abs(rlo - ev) < 1e-9) return { ok: false, excluded: true }; }
+        else if (ev >= rlo - 1e-9 && ev <= rhi + 1e-9) return { ok: false, excluded: true };
+      }
+    }
     if (c.mode === "exact") {
       const V = c.v;
       if (V == null) return { ok: true, skip: true };
@@ -330,6 +359,8 @@
   function matchVer(c, row) {
     const k = row.firstVersion?.k;
     if (k == null) return { ok: false, missing: true };
+    // 红色=完全排除（没有箭头时填进 ex；有箭头时用区间表达）
+    if (Array.isArray(c.ex) && c.ex.includes(k)) return { ok: false, excluded: true };
     if (c.mode === "exact") {
       if (c.v == null) return { ok: true, skip: true };
       return { ok: k === c.v };
@@ -343,8 +374,8 @@
     if (!c) return true;
     if (d.type === "multi") return !c.values.length && !(c.ex || []).length;
     if (d.type === "text") return !(c.text || "").trim();
-    if (c.mode === "exact") return c.v == null;
-    return c.lo == null && c.hi == null;
+    if (c.mode === "exact") return c.v == null && !(c.ex || []).length;
+    return c.lo == null && c.hi == null && !(c.ex || []).length;
   };
   // 该行在这个维度上是否有数据（null / 版本无 k = 未知）
   function dimMissing(row, d) {
@@ -397,11 +428,18 @@
         out.push({ key: d.key, label: d.label, text: parts.join(" 且 ") });
       }
       else if (d.type === "text") out.push({ key: d.key, label: d.label, text: `含「${c.text.trim()}」` });
-      else if (c.mode === "exact") out.push({ key: d.key, label: d.label, text: `= ${d.type === "ver" ? verLabel(c.v) : c.v}` });
       else {
-        const a = c.lo == null ? "…" : (d.type === "ver" ? verLabel(c.lo) : c.lo);
-        const b = c.hi == null ? "…" : (d.type === "ver" ? verLabel(c.hi) : c.hi);
-        out.push({ key: d.key, label: d.label, text: `(${a} ~ ${b})` });
+        const exShow = x => (d.type === "ver" ? verLabel(x) : x);
+        const exs = Array.isArray(c.ex) && c.ex.length ? c.ex.map(exShow).join("、") : "";
+        let main = "";
+        if (c.mode === "exact") { if (c.v != null) main = `= ${exShow(c.v)}`; }
+        else {
+          const a = c.lo == null ? "…" : exShow(c.lo);
+          const b = c.hi == null ? "…" : exShow(c.hi);
+          if (c.lo != null || c.hi != null) main = `(${a} ~ ${b})`;
+        }
+        const text = [main, exs ? `排除:${exs}` : ""].filter(Boolean).join(" ");
+        if (text) out.push({ key: d.key, label: d.label, text });
       }
     }
     return out;
@@ -436,6 +474,21 @@
   }
 
   // ---------- 控件：数字 ----------
+  // 数字/版本的红色排除标签（OCR 识别到「红色=完全排除」但没给箭头时填这里）
+  function exChipBox(c, d) {
+    const ex = Array.isArray(c.ex) ? c.ex : [];
+    if (!ex.length) return null;
+    const row = el("div", "row");
+    row.style.marginTop = "6px";
+    row.append(el("span", "lbl", "红色排除"));
+    for (const v of ex) {
+      const b = el("button", "chip ex", d.type === "ver" ? verLabel(v) : String(v));
+      b.title = "红色=完全排除；点一下取消这条排除";
+      b.onclick = () => { c.ex = c.ex.filter(x => x !== v); onEditState(); render(); };
+      row.append(b);
+    }
+    return row;
+  }
   function numControl(tab, d) {
     const c = dimState(tab, d);
     const line = el("div", "row");
@@ -469,7 +522,11 @@
       onEditState();
     }));
     rebuild();
-    return line;
+    const wrap = el("div");
+    wrap.append(line);
+    const exRow = exChipBox(c, d);
+    if (exRow) wrap.append(exRow);
+    return wrap;
   }
 
   // ---------- 控件：多选标签（三态循环）----------
@@ -560,7 +617,11 @@
       }
     };
     build();
-    return line;
+    const wrap = el("div");
+    wrap.append(line);
+    const exRow = exChipBox(c, d);
+    if (exRow) wrap.append(exRow);
+    return wrap;
   }
 
   // ---------- 编辑后：清空结果、刷新摘要 ----------
@@ -912,6 +973,605 @@
     return wrap;
   }
 
+  // ========== 截图识图（Tesseract.js，全部在浏览器本地识别） ==========
+  const OCR_BASE = (() => {
+    try { return new URL("ocr/v1/", location.href).href; } catch { return "ocr/v1/"; }
+  })();
+  const OCR_MODEL_HINT = "首次识图需加载约 15 MB 本地识别模型（之后浏览器会缓存）；图片只在本机处理，不会上传。";
+  const OCR_STATUS_CN = {
+    "loading tesseract core": "加载识别内核",
+    "initializing tesseract": "初始化识别引擎",
+    "loading language traineddata": "加载语言模型",
+    "initializing api": "准备识别",
+    "recognizing text": "识别文字",
+  };
+  let ocrChi = null, ocrEng = null, ocrLoadingPromise = null;
+  let ocrRunToken = 0;
+  function blankOcr() {
+    return { busy: false, done: false, status: "", progress: 0, previewUrl: "", fileName: "", kind: null, notes: [], warnings: [], rawText: "", error: "" };
+  }
+  function setOcrStatus(text, pct) {
+    state.ocr.status = text;
+    if (pct != null) state.ocr.progress = Math.max(0, Math.min(1, pct));
+    const st = document.getElementById("ocrStatus");
+    if (st) st.textContent = text;
+    const bar = document.getElementById("ocrProgress");
+    if (bar) bar.style.width = Math.round((state.ocr.progress || 0) * 100) + "%";
+  }
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("识图组件加载失败：找不到 " + src + "（线上网页版可用；离线单文件需带上 ocr/ 目录）"));
+      document.head.appendChild(s);
+    });
+  }
+  async function ensureOcrWorkers() {
+    if (ocrChi && ocrEng) return;
+    if (!ocrLoadingPromise) {
+      ocrLoadingPromise = (async () => {
+        if (!window.Tesseract) await loadScript(OCR_BASE + "tesseract.min.js");
+        const common = {
+          workerPath: OCR_BASE + "worker.min.js",
+          corePath: OCR_BASE + "core",
+          langPath: OCR_BASE + "lang",
+          workerBlobURL: false,
+          gzip: true,
+          logger: (m) => {
+            if (!m || !m.status || !state.ocr.busy) return;
+            const cn = OCR_STATUS_CN[m.status] || m.status;
+            const p = typeof m.progress === "number" ? m.progress : 0;
+            setOcrStatus("加载模型：" + cn + " " + Math.round(p * 100) + "%", 0.02 + p * 0.13);
+          },
+        };
+        ocrChi = await window.Tesseract.createWorker("chi_sim", 1, common);
+        ocrEng = await window.Tesseract.createWorker("eng", 1, common);
+      })();
+      ocrLoadingPromise.catch(() => { ocrLoadingPromise = null; });
+    }
+    await ocrLoadingPromise;
+  }
+  function loadImageForOcr(file) {
+    return new Promise((resolve, reject) => {
+      let url = "";
+      try { url = URL.createObjectURL(file); } catch { reject(new Error("无法读取该图片文件")); return; }
+      const img = new Image();
+      img.onload = () => resolve({ img, url });
+      img.onerror = () => { try { URL.revokeObjectURL(url); } catch {} reject(new Error("图片无法解码，请换一张 PNG/JPG 截图")); };
+      img.src = url;
+    });
+  }
+  function runsOf(flags, gapMax) {
+    const out = [];
+    let s = -1, last = -1;
+    for (let i = 0; i < flags.length; i++) {
+      if (!flags[i]) continue;
+      if (s < 0) { s = i; last = i; }
+      else if (i - last - 1 <= gapMax) last = i;
+      else { out.push([s, last]); s = i; last = i; }
+    }
+    if (s >= 0) out.push([s, last]);
+    return out;
+  }
+  // 版式识别：按「属性格有浅色底」来找数据行和属性列；不依赖固定像素坐标/字号
+  function analyzeTableLayout(img) {
+    const { width: W, height: H, data } = img;
+    const colored = new Uint8Array(W * H);
+    for (let i = 0, j = 0; j < W * H; j++, i += 4) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (mx - mn > 25 && lum > 140) colored[j] = 1;
+    }
+    const rowCnt = new Int32Array(H);
+    for (let y = 0; y < H; y++) {
+      let c = 0; const off = y * W;
+      for (let x = 0; x < W; x++) c += colored[off + x];
+      rowCnt[y] = c;
+    }
+    const rowThr = W * 0.25;
+    const rowFlag = new Uint8Array(H);
+    for (let y = 0; y < H; y++) rowFlag[y] = rowCnt[y] > rowThr ? 1 : 0;
+    // 注意：Chrome 解码 JPEG 时会在色块边缘产生 1px 的彩色毛边；不能用「小间隙就合并」，
+    // 否则毛边会把相邻两行粘成一行。改成先取连续色带，再丢掉只有几像素高的毛边碎片。
+    const rawBands = runsOf(rowFlag, 0);
+    if (!rawBands.length) return null;
+    const maxBandH = Math.max(...rawBands.map(([a, b]) => b - a + 1));
+    const bands = rawBands.filter(([a, b]) => b - a + 1 >= Math.max(6, maxBandH * 0.25));
+    if (!bands.length) return null;
+    const totalH = bands.reduce((s, [a, b]) => s + b - a + 1, 0);
+    const colCnt = new Int32Array(W);
+    for (const [a, b] of bands) {
+      for (let y = a; y <= b; y++) {
+        const off = y * W;
+        for (let x = 0; x < W; x++) if (colored[off + x]) colCnt[x]++;
+      }
+    }
+    const colThr = totalH * 0.55;
+    const colFlag = new Uint8Array(W);
+    for (let x = 0; x < W; x++) colFlag[x] = colCnt[x] > colThr ? 1 : 0;
+    const cGap = Math.max(2, Math.round(W * 0.002));
+    const cols = runsOf(colFlag, cGap).filter(([a, b]) => b - a + 1 >= Math.max(10, W * 0.012));
+    const kind = cols.length === 10 ? "blocks" : cols.length === 9 ? "items" : cols.length === 6 ? "mobs" : null;
+    return { W, H, kind, bands, cols };
+  }
+  function classifyCellColor(img, rect) {
+    const { width: W, data } = img;
+    const [x0, y0, x1, y1] = rect;
+    let sr = 0, sg = 0, sb = 0, n = 0;
+    for (let y = y0 + 3; y <= y1 - 3; y += 2) {
+      for (let x = x0 + 3; x <= x1 - 3; x += 2) {
+        const i = (y * W + x) * 4, r = data[i], g = data[i + 1], b = data[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (lum < 150) continue;
+        sr += r; sg += g; sb += b; n++;
+      }
+    }
+    if (!n) return null;
+    const r = sr / n, g = sg / n, b = sb / n;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    if (mx - mn < 20) return null;
+    if (g >= r && g >= b) return "green";
+    if (g - b > 30) return "yellow";
+    return "red";
+  }
+  function cellMedianLum(img, rect) {
+    const { width: W, data } = img;
+    const [x0, y0, x1, y1] = rect;
+    const vals = [];
+    for (let y = y0 + 2; y <= y1 - 2; y += 2)
+      for (let x = x0 + 2; x <= x1 - 2; x += 2) {
+        const i = (y * W + x) * 4;
+        vals.push(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+      }
+    vals.sort((a, b) => a - b);
+    return vals[vals.length >> 1] || 0;
+  }
+  // 识别属性格文字右端的方向箭头（↑=答案更大 / ↓=答案更小）；只看数字/版本维度
+  function detectCellArrow(img, rect, med) {
+    const { width: W, data } = img;
+    const [x0, y0, x1, y1] = rect;
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    const iconW = Math.max(10, Math.round(w * 0.30)), iconH = Math.max(8, Math.round(h * 0.26));
+    const bits = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1) continue;
+      if (x >= w - iconW && y <= iconH) continue;
+      const i = ((y0 + y) * W + (x0 + x)) * 4;
+      const l = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      if (l < med - 45) bits[y * w + x] = 1;
+    }
+    const seen = new Uint8Array(w * h), comps = [];
+    for (let p = 0; p < w * h; p++) {
+      if (!bits[p] || seen[p]) continue;
+      const st = [p]; seen[p] = 1;
+      let minx = w, maxx = 0, miny = h, maxy = 0, cnt = 0;
+      while (st.length) {
+        const q = st.pop(); const qx = q % w, qy = (q / w) | 0;
+        cnt++; if (qx < minx) minx = qx; if (qx > maxx) maxx = qx;
+        if (qy < miny) miny = qy; if (qy > maxy) maxy = qy;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          const nx = qx + dx, ny = qy + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          const n = ny * w + nx;
+          if (bits[n] && !seen[n]) { seen[n] = 1; st.push(n); }
+        }
+      }
+      if (cnt >= 6) comps.push({ minx, maxx, miny, maxy, cnt });
+    }
+    const glyphs = comps.filter(c => {
+      const cw = c.maxx - c.minx + 1, ch = c.maxy - c.miny + 1;
+      return cw <= 0.35 * w && ch >= 0.2 * h && ch <= 0.75 * h;
+    });
+    if (!glyphs.length) return null;
+    const c = glyphs.reduce((a, b) => (b.maxx > a.maxx ? b : a));
+    const cw = c.maxx - c.minx + 1, ch = c.maxy - c.miny + 1;
+    const rw = [];
+    for (let y = c.miny; y <= c.maxy; y++) {
+      let n = 0; for (let x = c.minx; x <= c.maxx; x++) if (bits[y * w + x]) n++;
+      rw.push(n);
+    }
+    const hh = rw.length;
+    const inner = rw.slice(2, -2).filter(v => v > 0).sort((a, b) => a - b);
+    const stem = inner.length ? inner[Math.floor(inner.length * 0.4)] : 1;
+    const topMax = Math.max(...rw.slice(0, Math.floor(hh * 0.45)));
+    const bottomMax = Math.max(...rw.slice(Math.ceil(hh * 0.55)));
+    const topWide = rw.slice(0, Math.ceil(hh * 0.5)).filter(v => v >= stem + 2).length;
+    const botWide = rw.slice(Math.floor(hh * 0.5)).filter(v => v >= stem + 2).length;
+    let dir = null;
+    if (cw >= 0.3 * ch && cw <= 0.9 * ch && topMax >= 2 * bottomMax && topWide >= 3) dir = "up";
+    else if (cw >= 0.3 * ch && cw <= 0.9 * ch && bottomMax >= 2 * topMax && botWide >= 3) dir = "down";
+    if (!dir) return null;
+    return { dir, bbox: [c.minx + x0, c.miny + y0, cw, ch] };
+  }
+  // 把一个属性格做成「白底黑字」的放大图交给 Tesseract；遮掉角落的勾/叉图标和右端箭头
+  function makeCellCanvas(img, rect, arrow, med) {
+    const { width: W, data } = img;
+    const [x0, y0, x1, y1] = rect;
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    const scale = h < 50 ? 3 : 2;
+    const iconW = Math.max(10, Math.round(w * 0.30)), iconH = Math.max(8, Math.round(h * 0.26));
+    const ab = arrow ? arrow.bbox : null;
+    const g = new Float32Array(w * h).fill(255);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (x < 2 || y < 2 || x > w - 3 || y > h - 3) continue;
+      if (x >= w - iconW && y <= iconH) continue;
+      const gx = x0 + x, gy = y0 + y;
+      if (ab && gx >= ab[0] - 1 && gx <= ab[0] + ab[2] && gy >= ab[1] - 1 && gy <= ab[1] + ab[3]) continue;
+      const i = (gy * W + gx) * 4;
+      const l = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      g[y * w + x] = Math.max(0, Math.min(255, ((l - (med - 55)) * 255) / 55));
+    }
+    const cw = w * scale, ch = h * scale;
+    const canvas = document.createElement("canvas");
+    canvas.width = cw; canvas.height = ch;
+    const ctx = canvas.getContext("2d");
+    const out = ctx.createImageData(cw, ch);
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const sx = (x + 0.5) / scale - 0.5, sy = (y + 0.5) / scale - 0.5;
+      const xf = Math.floor(sx), yf = Math.floor(sy), tx = sx - xf, ty = sy - yf;
+      const gv = (xx, yy) => g[Math.max(0, Math.min(h - 1, yy)) * w + Math.max(0, Math.min(w - 1, xx))];
+      const v = gv(xf, yf) * (1 - tx) * (1 - ty) + gv(xf + 1, yf) * tx * (1 - ty) +
+        gv(xf, yf + 1) * (1 - tx) * ty + gv(xf + 1, yf + 1) * tx * ty;
+      const j = (y * cw + x) * 4;
+      out.data[j] = out.data[j + 1] = out.data[j + 2] = Math.max(0, Math.min(255, Math.round(v)));
+      out.data[j + 3] = 255;
+    }
+    ctx.putImageData(out, 0, 0);
+    return canvas;
+  }
+  function cleanOcrText(s) {
+    return String(s || "").replace(/\r/g, "").replace(/\n+/g, " ").replace(/[ \t\u3000]+/g, " ").trim();
+  }
+  function levenshtein(a, b) {
+    if (a === b) return 0;
+    const m = a.length, n = b.length;
+    if (!m) return n; if (!n) return m;
+    let prev = new Array(n + 1);
+    for (let j = 0; j <= n; j++) prev[j] = j;
+    for (let i = 1; i <= m; i++) {
+      const cur = [i];
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  // 把 OCR 文本按「、」拆词并模糊匹配到该维度的选项词表（只接受唯一最近且误差在阈值内的）
+  const OCR_TOKEN_FIXES = {
+    // 小字号下 Tesseract 对「斧头」「镐」的典型误读（只在这几个字符完全相等时替换，且必须仍是该维度的合法选项）
+    "着头": "斧头", "莽头": "斧头", "芹头": "斧头", "荐头": "斧头", "弃头": "斧头",
+    "本": "镐", "锁": "镐", "镑": "镐", "匀": "镐",
+  };
+  function mapTokens(raw, d) {
+    const opts = [...new Set((d.opts || []).concat(d.emptyAs ? [d.emptyAs] : []))];
+    const norm = x => String(x).replace(/[\s\u3000]+/g, "");
+    const s = String(raw || "").replace(/[。，,；;]/g, "、").replace(/、+/g, "、").replace(/^、+|、+$/g, "").trim();
+    if (!s) return { options: [], unknown: [] };
+    const tokens = s.split("、").map(norm).filter(Boolean);
+    const mapped = [], unknown = [];
+    const acceptToken = originalTok => {
+      let tok = originalTok;
+      if (OCR_TOKEN_FIXES[tok] && opts.includes(OCR_TOKEN_FIXES[tok])) { mapped.push(OCR_TOKEN_FIXES[tok]); return true; }
+      if (d.num) {
+        const digits = tok.replace(/[^0-9]/g, "");
+        if (digits && opts.includes(digits)) { mapped.push(digits); return true; }
+      }
+      let best = null, bestDist = Infinity, second = Infinity;
+      for (const o of opts) {
+        const oo = norm(o);
+        const dist = levenshtein(tok, oo);
+        if (dist < bestDist) { second = bestDist; bestDist = dist; best = o; }
+        else if (dist < second) second = dist;
+      }
+      const len = Math.max(tok.length, 1);
+      let maxAccept = len <= 1 ? 0 : len === 2 ? 1 : len === 3 ? 1 : 2;
+      if (best && bestDist <= maxAccept && bestDist < second) { mapped.push(best); return true; }
+      return false;
+    };
+    for (const tok of tokens) if (!acceptToken(tok)) unknown.push(tok);
+    // OCR 可能吞掉「、」：如果整串没切出词，尝试用词表做一次贪心切分
+    if (!mapped.length && tokens.length === 1 && tokens[0].length >= 3) {
+      const rest = tokens[0];
+      const parts = [];
+      let pos = 0, ok = true;
+      while (pos < rest.length) {
+        let hit = null;
+        for (const o of opts) { const oo = norm(o); if (oo.length >= 2 && rest.startsWith(oo, pos) && (!hit || oo.length > norm(hit).length)) hit = o; }
+        if (!hit) { ok = false; break; }
+        parts.push(hit); pos += norm(hit).length;
+      }
+      if (ok && parts.length >= 2) { mapped.push(...parts); unknown.length = 0; }
+    }
+    return { options: [...new Set(mapped)], unknown };
+  }
+  function parseOcrNumber(text) {
+    let s = String(text || "").replace(/[oO]/g, "0").replace(/[iIlL|]/g, "1").replace(/[，]/g, ".")
+      .replace(/[–—−]/g, "-").replace(/[^0-9.\-]/g, "");
+    const m = s.match(/-?\d+(?:\.\d+)?/);
+    if (!m) return null;
+    const v = Number(m[0]);
+    return Number.isFinite(v) ? v : null;
+  }
+  let ocrVersionIndex = null;
+  const normVerText = s => String(s ?? "").toLowerCase().replace(/\s+/g, "").replace(/[。，,]/g, ".").replace(/[–—−]/g, "-");
+  function matchVersionText(text) {
+    if (!ocrVersionIndex) {
+      const list = [];
+      for (const v of VER) {
+        const names = new Set([v.id, v.label].filter(Boolean).map(cleanLabel));
+        for (const n of names) { const key = normVerText(n); if (key) list.push({ k: v.k, key }); }
+      }
+      ocrVersionIndex = list;
+    }
+    const q = normVerText(text).replace(/[^a-z0-9.\-]/g, "");
+    if (!q) return null;
+    const exact = ocrVersionIndex.find(x => x.key === q);
+    if (exact) return exact.k;
+    let best = null, bestD = Infinity, second = Infinity;
+    for (const c of ocrVersionIndex) {
+      const d = levenshtein(q, c.key);
+      if (d < bestD) { second = bestD; bestD = d; best = c; }
+      else if (d < second) second = d;
+    }
+    const maxD = q.length <= 4 ? 1 : q.length <= 8 ? 2 : 3;
+    if (best && bestD <= maxD && bestD < second) return best.k;
+    return null;
+  }
+  async function ocrChineseCell(canvas, d) {
+    const tryPsm = async (psm) => {
+      await ocrChi.setParameters({ tessedit_pageseg_mode: psm, preserve_interword_spaces: "1", tessedit_char_whitelist: "" });
+      const { data } = await ocrChi.recognize(canvas, {}, { text: true });
+      const text = cleanOcrText(data.text);
+      const m = mapTokens(text, d);
+      return { text, conf: Math.round(data.confidence || 0), options: m.options, unknown: m.unknown };
+    };
+    const score = c => c.options.length * 1000 + (c.options.length && !c.unknown.length ? 300 : 0) + c.conf;
+    let best = await tryPsm("6");
+    const shortSet = ["是", "否", "部分"];
+    const shortDim = (d.opts || []).some(o => shortSet.includes(o)) || (d.opts || []).every(o => o.length <= 1);
+    if (shortDim || !best.options.length || best.unknown.length) {
+      const b = await tryPsm("7");
+      if (score(b) > score(best)) best = b;
+    }
+    return best;
+  }
+  async function ocrEnglishCell(canvas) {
+    await ocrEng.setParameters({ tessedit_pageseg_mode: "7", tessedit_char_whitelist: "0123456789.-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" });
+    const { data } = await ocrEng.recognize(canvas, {}, { text: true });
+    return { text: cleanOcrText(data.text), conf: Math.round(data.confidence || 0) };
+  }
+  async function ocrTable(imgData, layout, alive) {
+    const kind = layout.kind, dims = DIMS[kind];
+    const total = layout.bands.length * layout.cols.length;
+    let done = 0;
+    const grid = [];
+    for (let ri = 0; ri < layout.bands.length; ri++) {
+      const [y0, y1] = layout.bands[ri];
+      const row = [];
+      for (let ci = 0; ci < dims.length; ci++) {
+        if (!alive()) return null;
+        const [x0, x1] = layout.cols[ci];
+        const rect = [x0, y0, x1, y1];
+        const d = dims[ci];
+        const color = classifyCellColor(imgData, rect);
+        const med = cellMedianLum(imgData, rect);
+        let arrow = null;
+        if (d.type === "num" || d.type === "ver") arrow = detectCellArrow(imgData, rect, med);
+        const canvas = makeCellCanvas(imgData, rect, arrow, med);
+        let cell;
+        if (d.type === "num" || d.type === "ver") {
+          const r = await ocrEnglishCell(canvas);
+          if (d.type === "ver") cell = { text: r.text, conf: r.conf, color, arrow: arrow ? arrow.dir : null, verK: matchVersionText(r.text) };
+          else cell = { text: r.text, conf: r.conf, color, arrow: arrow ? arrow.dir : null, num: parseOcrNumber(r.text) };
+        } else {
+          const r = await ocrChineseCell(canvas, d);
+          cell = { text: r.text, conf: r.conf, color, options: r.options, unknown: r.unknown };
+        }
+        row.push(cell);
+        done++;
+        setOcrStatus(`识别中 ${done}/${total}（猜${TABLE_LABEL[kind]}，${layout.bands.length} 行）`, 0.15 + (0.85 * done) / total);
+      }
+      grid.push(row);
+    }
+    return grid;
+  }
+  function gridToRawText(grid, kind) {
+    const cmap = { green: "绿", red: "红", yellow: "黄" };
+    return grid.map((row, ri) => `第${ri + 2}行  ` + row.map(c =>
+      `${c.text || "∅"}${c.arrow === "up" ? "↑" : c.arrow === "down" ? "↓" : ""}${c.color ? "[" + cmap[c.color] + "]" : ""}`
+    ).join(" | ")).join("\n");
+  }
+  function buildOcrConditions(kind, grid) {
+    const dims = DIMS[kind];
+    const conds = {}, notes = [], warnings = [];
+    for (let ci = 0; ci < dims.length; ci++) {
+      const d = dims[ci];
+      const greenOpts = [], redOpts = [], greenNums = [], greenKs = [], redExNums = [], redExKs = [];
+      let loN = null, hiN = null, loK = null, hiK = null;
+      for (let ri = 0; ri < grid.length; ri++) {
+        const cell = grid[ri][ci];
+        if (!cell) continue;
+        const color = cell.color;
+        const rowLabel = `第${ri + 2}行`;
+        if (color === "yellow") {
+          notes.push(`${d.label}（${rowLabel}）：识别到「${cell.text || "?"}」——黄色是模糊范围，未自动填入，请自行判断或更新；有箭头请手动取最窄区间`);
+          continue;
+        }
+        if (color !== "green" && color !== "red") continue;
+        const tag = color === "green" ? "绿" : "红";
+        if (d.type === "multi") {
+          if (!cell.options || !cell.options.length) { warnings.push(`${d.label}（${rowLabel}，${tag}）：未对上的文本「${cell.text || "空"}」`); continue; }
+          for (const o of cell.options) (color === "green" ? greenOpts : redOpts).push(o);
+          if (cell.unknown && cell.unknown.length) warnings.push(`${d.label}（${rowLabel}，${tag}）：有未对上的词「${cell.unknown.join("、")}」（原文本：${cell.text}）`);
+        } else if (d.type === "num") {
+          if (color === "green") {
+            if (cell.num != null) greenNums.push(cell.num);
+            else warnings.push(`${d.label}（${rowLabel}，绿）：未识别出数字「${cell.text || "空"}」`);
+          } else if (cell.arrow === "up" && cell.num != null) loN = loN == null ? cell.num : Math.max(loN, cell.num);
+          else if (cell.arrow === "down" && cell.num != null) hiN = hiN == null ? cell.num : Math.min(hiN, cell.num);
+          else if (cell.num != null) redExNums.push(cell.num);
+          else warnings.push(`${d.label}（${rowLabel}，红）：未识别出数字/箭头「${cell.text || "空"}」`);
+        } else if (d.type === "ver") {
+          if (color === "green") {
+            if (cell.verK != null) greenKs.push(cell.verK);
+            else warnings.push(`${d.label}（${rowLabel}，绿）：未识别出版本「${cell.text || "空"}」`);
+          } else if (cell.arrow === "up" && cell.verK != null) loK = loK == null ? cell.verK : Math.max(loK, cell.verK);
+          else if (cell.arrow === "down" && cell.verK != null) hiK = hiK == null ? cell.verK : Math.min(hiK, cell.verK);
+          else if (cell.verK != null) redExKs.push(cell.verK);
+          else warnings.push(`${d.label}（${rowLabel}，红）：未识别出版本/箭头「${cell.text || "空"}」`);
+        }
+      }
+      if (d.type === "multi") {
+        const inc = [...new Set(greenOpts)];
+        const ex = [...new Set(redOpts)].filter(x => !inc.includes(x));
+        if (inc.length || ex.length) conds[d.key] = { values: inc, ex };
+      } else if (d.type === "num") {
+        const gv = [...new Set(greenNums)];
+        if (gv.length) {
+          if (gv.length > 1) warnings.push(`${d.label}：绿色命中给出多个不同数字（${gv.join("、")}），已取 ${gv[0]}`);
+          conds[d.key] = { mode: "exact", lo: null, hi: null, v: gv[0], ex: [...new Set(redExNums)] };
+        } else if (loN != null || hiN != null || redExNums.length) {
+          if (loN != null && hiN != null && loN >= hiN) warnings.push(`${d.label}：箭头区间矛盾（>${loN} 且 <${hiN}），请人工检查`);
+          conds[d.key] = { mode: "range", lo: loN, hi: hiN, v: null, ex: [...new Set(redExNums)] };
+        }
+      } else if (d.type === "ver") {
+        const gk = [...new Set(greenKs)];
+        if (gk.length) {
+          if (gk.length > 1) warnings.push(`${d.label}：绿色命中给出多个不同版本（${gk.map(verLabel).join("、")}），已取 ${verLabel(gk[0])}`);
+          conds[d.key] = { mode: "exact", lo: null, hi: null, v: gk[0], ex: [...new Set(redExKs)] };
+        } else if (loK != null || hiK != null || redExKs.length) {
+          if (loK != null && hiK != null && loK >= hiK) warnings.push(`${d.label}：箭头区间矛盾（>${verLabel(loK)} 且 <${verLabel(hiK)}），请人工检查`);
+          conds[d.key] = { mode: "range", lo: loK, hi: hiK, v: null, ex: [...new Set(redExKs)] };
+        }
+      }
+    }
+    return { conds, notes, warnings };
+  }
+  async function handleOcrFile(file) {
+    if (!file) return;
+    if (file.type && file.type.indexOf("image/") !== 0) {
+      state.ocr.error = "不是图片文件：" + (file.name || file.type);
+      state.ocr.status = "识别失败：" + state.ocr.error;
+      render();
+      return;
+    }
+    if (state.ocr.busy) return;
+    const token = ++ocrRunToken;
+    if (state.ocr.previewUrl) { try { URL.revokeObjectURL(state.ocr.previewUrl); } catch {} }
+    // 每次上传都是一次新的「当前游戏场次」：先清空全部页签的条件与结果，不跨图关联
+    state.conds = { mobs: {}, items: {}, blocks: {}, all: {} };
+    state.results = null;
+    state.ocr = { ...blankOcr(), busy: true, fileName: file.name || "", status: "正在读取图片…", progress: 0.01 };
+    render();
+    const alive = () => token === ocrRunToken;
+    try {
+      const loaded = await loadImageForOcr(file);
+      if (!alive()) return;
+      state.ocr.previewUrl = loaded.url;
+      render();
+      const img = loaded.img;
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+      const ctx = cv.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const layout = analyzeTableLayout(imgData);
+      if (!layout || !layout.kind) {
+        throw new Error(layout && layout.cols ? `未识别出猜谜表格（检测到 ${layout.cols.length} 个属性列，应为 6/9/10；请确认截图来自猜谜页面）` : "未识别出猜谜表格（没找到彩色属性格）");
+      }
+      if (!alive()) return;
+      state.ocr.kind = layout.kind;
+      state.tab = layout.kind;
+      setOcrStatus(`识别为「猜${TABLE_LABEL[layout.kind]}」：${layout.bands.length} 行 × ${layout.cols.length + 1} 列，准备加载识别模型…`, 0.05);
+      render();
+      await ensureOcrWorkers();
+      if (!alive()) return;
+      setOcrStatus(`识别中 0/${layout.bands.length * layout.cols.length}…`, 0.15);
+      const grid = await ocrTable(imgData, layout, alive);
+      if (!alive() || !grid) return;
+      const built = buildOcrConditions(layout.kind, grid);
+      state.conds[layout.kind] = built.conds;
+      state.ocr.busy = false; state.ocr.done = true; state.ocr.progress = 1; state.ocr.error = "";
+      state.ocr.notes = built.notes; state.ocr.warnings = built.warnings;
+      state.ocr.rawText = gridToRawText(grid, layout.kind);
+      state.ocr.status = `已完成：猜${TABLE_LABEL[layout.kind]} · ${layout.bands.length} 行 × ${layout.cols.length + 1} 列`;
+      render();
+      runAnalysis(layout.kind);
+      document.getElementById("results")?.scrollIntoView({ block: "start", behavior: "smooth" });
+    } catch (err) {
+      if (!alive()) return;
+      state.ocr.busy = false; state.ocr.done = false; state.ocr.progress = 0;
+      state.ocr.error = String((err && err.message) || err);
+      state.ocr.status = "识别失败：" + state.ocr.error;
+      render();
+    }
+  }
+  function renderOcrBox() {
+    const o = state.ocr;
+    const sec = el("section", "ocr-sec");
+    const head = el("div", "dimhead");
+    head.append(el("span", "name", "📷 截图识图"));
+    const st = el("span", "state", o.busy ? "识别中…" : o.done ? "已识别 · " + (TABLE_LABEL[o.kind] || "") : "未上传");
+    if (o.done) st.classList.add("set");
+    head.append(st);
+    sec.append(head);
+    const drop = el("div", "ocr-drop");
+    const actions = el("div", "ocr-actions");
+    const input = el("input"); input.type = "file"; input.accept = "image/*"; input.id = "ocrFile";
+    input.style.position = "absolute"; input.style.width = "1px"; input.style.height = "1px"; input.style.opacity = "0"; input.style.pointerEvents = "none";
+    input.disabled = !!o.busy;
+    input.onchange = () => { const f = input.files && input.files[0]; if (f) handleOcrFile(f); };
+    const label = el("label", "ocr-btn" + (o.busy ? " disabled" : ""), o.busy ? "识别中…" : "选择截图 / 相册");
+    label.htmlFor = "ocrFile";
+    actions.append(label, input);
+    drop.append(actions);
+    drop.append(el("div", "ocr-hint", "电脑：把截图拖到本框，或 Ctrl+V 粘贴。手机：点「选择截图 / 相册」。上传后先清空原选项，再自动填入并分析。"));
+    drop.ondragover = e => { if (o.busy) return; e.preventDefault(); drop.classList.add("drag"); };
+    drop.ondragleave = () => drop.classList.remove("drag");
+    drop.ondrop = e => {
+      e.preventDefault(); drop.classList.remove("drag"); if (o.busy) return;
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleOcrFile(f);
+    };
+    if (o.previewUrl) { const img = el("img", "ocr-preview"); img.src = o.previewUrl; img.alt = o.fileName || "截图预览"; drop.append(img); }
+    const bar = el("div", "ocr-progress"); bar.id = "ocrProgress";
+    const fill = el("i"); fill.style.width = Math.round((o.progress || 0) * 100) + "%"; bar.append(fill); drop.append(bar);
+    const status = el("div", "ocr-status" + (o.error ? " err" : "")); status.id = "ocrStatus";
+    status.textContent = o.error ? "识别失败：" + o.error : (o.status || OCR_MODEL_HINT);
+    drop.append(status);
+    if ((o.notes && o.notes.length) || (o.warnings && o.warnings.length)) {
+      const notes = el("div", "ocr-notes");
+      for (const n of o.notes || []) notes.append(el("div", "y", "黄色（未自动填）：" + n));
+      for (const w of o.warnings || []) notes.append(el("div", "w", "需核对：" + w));
+      drop.append(notes);
+    }
+    if (o.done) {
+      drop.append(el("div", "ocr-notes", "绿=命中（选项勾选 / 数值或版本取精确）；红=完全排除（选项标红，数字/版本带 ↑↓ 时转成开区间上限/下限）；黄=模糊范围未自动填。"));
+      if (o.rawText) {
+        const det = el("details");
+        det.append(el("summary", "ocr-hint", "查看识别文本（可校对）"));
+        det.append(el("pre", "ocr-raw", o.rawText));
+        drop.append(det);
+      }
+    }
+    sec.append(drop);
+    return sec;
+  }
+  document.addEventListener("paste", e => {
+    const items = (e.clipboardData && e.clipboardData.items) || [];
+    for (const it of items) {
+      if (it.type && it.type.indexOf("image/") === 0) {
+        const f = it.getAsFile();
+        if (f) { e.preventDefault(); handleOcrFile(f); break; }
+      }
+    }
+  });
+  document.addEventListener("dragover", e => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) e.preventDefault(); });
+  document.addEventListener("drop", e => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) e.preventDefault(); });
+
   // ---------- 主渲染 ----------
   const app = document.getElementById("app");
   function render() {
@@ -926,6 +1586,7 @@
       app.append(dataPanel());
       return;
     }
+    app.append(renderOcrBox());
     for (const d of DIMS[state.tab]) {
       const sec = el("section", "dim");
       sec.dataset.key = d.key;
@@ -955,7 +1616,9 @@
     document.getElementById("results")?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
   document.getElementById("btnReset").onclick = () => {
+    ocrRunToken++;
     state.conds[state.tab] = {};
+    state.ocr = blankOcr();
     state.results = null;
     render();
   };

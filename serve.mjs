@@ -18,6 +18,9 @@ const MIME = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
+  ".wasm": "application/wasm",
+  ".gz": "application/gzip",
+  ".onnx": "application/octet-stream",
 };
 
 // 动态生成一个最小 manifest，让 Android Chrome 能"安装应用"（图标复用 emoji SVG）
