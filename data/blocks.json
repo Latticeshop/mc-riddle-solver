@@ -38238,8 +38238,10 @@
 			"luminance": "yes",
 			"fullBlock": "no",
 			"transparency": "yes",
-			"blockDrop": null,
-			"blockDropList": null,
+			"blockDrop": [
+				"自身"
+			],
+			"blockDropList": [],
 			"stackSize": 64,
 			"creativeCategory": [
 				"红石方块"
@@ -38248,13 +38250,15 @@
 			"renewable": "yes",
 			"material": "mineable/hoe",
 			"resistance": 1.5,
-			"obtain": null,
+			"obtain": [
+				"合成"
+			],
 			"firstVersion": {
 				"k": 150,
 				"id": "1.20",
 				"raw": "1.20",
-				"src": "minecraft-data 跨版本扫描",
-				"confidence": "exact"
+				"src": "reference 答案",
+				"confidence": "answer"
 			}
 		},
 		{

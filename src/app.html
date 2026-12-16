@@ -1394,13 +1394,25 @@
     }
     return { options: [...new Set(mapped)], unknown };
   }
-  function parseOcrNumber(text) {
-    let s = String(text || "").replace(/[oO]/g, "0").replace(/[iIlL|]/g, "1").replace(/[，]/g, ".")
-      .replace(/[–—−]/g, "-").replace(/[^0-9.\-]/g, "");
-    const m = s.match(/-?\d+(?:\.\d+)?/);
-    if (!m) return null;
+  // 数值单元格可能是单个值，也可能是区间（如 3~4.5）；区间用 { range:[左,右] } 返回，不能再把 ~ 删掉拼成 34.5
+  function parseOcrNumberInfo(text) {
+    let s = String(text || "")
+      .replace(/[oO〇]/g, "0").replace(/[iIlL|｜工]/g, "1")
+      .replace(/[Ss]/g, "5").replace(/[Zz]/g, "2").replace(/[，,]/g, ".")
+      .replace(/[–—−]/g, "-");
+    s = s.replace(/[～〜≈∼]/g, "~").replace(/\s+/g, "");
+    const rm = s.match(/(-?\d+(?:\.\d+)?)[~\-](-?\d+(?:\.\d+)?)/);
+    if (rm) {
+      let a = Number(rm[1]), b = Number(rm[2]);
+      if (Number.isFinite(a) && Number.isFinite(b) && a !== b) {
+        if (a > b) [a, b] = [b, a];
+        return { value: null, range: [a, b] };
+      }
+    }
+    const m = s.replace(/[^0-9.\-]/g, "").match(/-?\d+(?:\.\d+)?/);
+    if (!m) return { value: null, range: null };
     const v = Number(m[0]);
-    return Number.isFinite(v) ? v : null;
+    return Number.isFinite(v) ? { value: v, range: null } : { value: null, range: null };
   }
   let ocrVersionIndex = null;
   const normVerText = s => String(s ?? "").toLowerCase().replace(/\s+/g, "").replace(/[。，,]/g, ".").replace(/[–—−]/g, "-");
@@ -1446,7 +1458,7 @@
     return best;
   }
   async function ocrEnglishCell(canvas) {
-    await ocrEng.setParameters({ tessedit_pageseg_mode: "7", tessedit_char_whitelist: "0123456789.-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" });
+    await ocrEng.setParameters({ tessedit_pageseg_mode: "7", tessedit_char_whitelist: "0123456789.~～≈∼-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" });
     const { data } = await ocrEng.recognize(canvas, {}, { text: true });
     return { text: cleanOcrText(data.text), conf: Math.round(data.confidence || 0) };
   }
@@ -1472,7 +1484,10 @@
         if (d.type === "num" || d.type === "ver") {
           const r = await ocrEnglishCell(canvas);
           if (d.type === "ver") cell = { text: r.text, conf: r.conf, color, arrow: arrow ? arrow.dir : null, verK: matchVersionText(r.text) };
-          else cell = { text: r.text, conf: r.conf, color, arrow: arrow ? arrow.dir : null, num: parseOcrNumber(r.text) };
+          else {
+            const nv = parseOcrNumberInfo(r.text);
+            cell = { text: r.text, conf: r.conf, color, arrow: arrow ? arrow.dir : null, num: nv.value, numRange: nv.range };
+          }
         } else {
           const r = await ocrChineseCell(canvas, d);
           cell = { text: r.text, conf: r.conf, color, options: r.options, unknown: r.unknown };
@@ -1514,13 +1529,24 @@
           for (const o of cell.options) (color === "green" ? greenOpts : redOpts).push(o);
           if (cell.unknown && cell.unknown.length) warnings.push(`${d.label}（${rowLabel}，${tag}）：有未对上的词「${cell.unknown.join("、")}」（原文本：${cell.text}）`);
         } else if (d.type === "num") {
+          const range = Array.isArray(cell.numRange) ? cell.numRange : null;
           if (color === "green") {
-            if (cell.num != null) greenNums.push(cell.num);
+            // 绿色命中且是区间（如 3~4.5）→ 精确只填左端（右端也可；区间模式是开区间会丢掉端点）
+            const v = range ? range[0] : cell.num;
+            if (v != null) greenNums.push(v);
             else warnings.push(`${d.label}（${rowLabel}，绿）：未识别出数字「${cell.text || "空"}」`);
-          } else if (cell.arrow === "up" && cell.num != null) loN = loN == null ? cell.num : Math.max(loN, cell.num);
-          else if (cell.arrow === "down" && cell.num != null) hiN = hiN == null ? cell.num : Math.min(hiN, cell.num);
-          else if (cell.num != null) redExNums.push(cell.num);
-          else warnings.push(`${d.label}（${rowLabel}，红）：未识别出数字/箭头「${cell.text || "空"}」`);
+          } else {
+            // 红色区间必带箭头：↓ 取右端作为上限候选，↑ 取左端作为下限候选（例：3~4.5↓ → 上限 4.5）
+            if (range && !cell.arrow) {
+              warnings.push(`${d.label}（${rowLabel}，红）：识别到区间「${cell.text || "空"}」但没有箭头，未自动处理`);
+              continue;
+            }
+            const v = range ? (cell.arrow === "up" ? range[0] : range[1]) : cell.num;
+            if (cell.arrow === "up" && v != null) loN = loN == null ? v : Math.max(loN, v);
+            else if (cell.arrow === "down" && v != null) hiN = hiN == null ? v : Math.min(hiN, v);
+            else if (v != null) redExNums.push(v);
+            else warnings.push(`${d.label}（${rowLabel}，红）：未识别出数字/箭头「${cell.text || "空"}」`);
+          }
         } else if (d.type === "ver") {
           if (color === "green") {
             if (cell.verK != null) greenKs.push(cell.verK);

@@ -1010,6 +1010,11 @@ export const RAW_ITEMS16 = `
 海带\t是\t64\t普通\t破坏、自然生成、交易\t熔炼材料、堆肥、生长机制、耕作\t自然方块\t无\t交易\t1.13
 `;
 
+// 第三十二批：方块 1 行 —— 校频幽匿感测体（补齐缺失的掉落物、获取方式，首现 1.20）
+export const RAW_BLOCKS16 = `
+校频幽匿感测体\t是\t锄头\t是\t否\t自身\t1.5\t是\t红石方块\t合成\t1.20
+`;
+
 const COLS_BLOCKS_BASE = [
   "name",
   "renewable",
@@ -1356,6 +1361,13 @@ export const BATCHES = [
     note: "第31批 物品 1 行（海带物品形态：破坏/自然生成/交易，用途含 生长机制，首现 1.13）",
     cols: COLS_ITEMS_FULL,
     raw: RAW_ITEMS16,
+  },
+  {
+    id: "RAW_BLOCKS16",
+    table: "blocks",
+    note: "第32批 方块 1 行（校频幽匿感测体：补掉落物 自身、获取方式 合成，首现 1.20）",
+    cols: COLS_BLOCKS_DROP,
+    raw: RAW_BLOCKS16,
   },
 ];
 
