@@ -998,6 +998,18 @@ export const RAW_BLOCKS15 = `
 悬挂式告示牌（多变种）\t是\t斧头\t否\t否\t自身\t1\t是\t功能方块\t考古、合成、容器战利品\t1.20
 `;
 
+// 第三十一批：生物 1 行 —— 蝌蚪（新猜谜答案：分类补上「水生」）
+// 反馈线索：尸壳/美西螈/青蛙均不是答案，最后一行蝌蚪全绿。
+export const RAW_MOBS6 = `
+蝌蚪\t6\t被动\t孵化\t动物、水生\t0.3\t1.19
+`;
+
+// 第三十一批：物品 1 行 —— 海带（物品形态，名字就叫「海带」，不是「干海带」）
+// 反馈线索：初始版本 1.13↑ 取下限 1.13（海带 Java 版首现 1.13）。
+export const RAW_ITEMS16 = `
+海带\t是\t64\t普通\t破坏、自然生成、交易\t熔炼材料、堆肥、生长机制、耕作\t自然方块\t无\t交易\t1.13
+`;
+
 const COLS_BLOCKS_BASE = [
   "name",
   "renewable",
@@ -1330,6 +1342,20 @@ export const BATCHES = [
     note: "第30批 方块 1 行（悬挂式告示牌家族：考古、合成、容器战利品 + 首现 1.20，与普通告示牌区分）",
     cols: COLS_BLOCKS_DROP,
     raw: RAW_BLOCKS15,
+  },
+  {
+    id: "RAW_MOBS6",
+    table: "mobs",
+    note: "第31批 生物 1 行（蝌蚪：分类 动物、水生）",
+    cols: COLS_MOBS_SPAWN,
+    raw: RAW_MOBS6,
+  },
+  {
+    id: "RAW_ITEMS16",
+    table: "items",
+    note: "第31批 物品 1 行（海带物品形态：破坏/自然生成/交易，用途含 生长机制，首现 1.13）",
+    cols: COLS_ITEMS_FULL,
+    raw: RAW_ITEMS16,
   },
 ];
 

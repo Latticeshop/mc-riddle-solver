@@ -9061,6 +9061,42 @@
 			}
 		},
 		{
+			"id": "kelp",
+			"name": "海带",
+			"nameSrc": "official",
+			"enName": "Kelp",
+			"stackSize": 64,
+			"maxDurability": null,
+			"inventoryCategory": [
+				"自然方块"
+			],
+			"wikiSubGroup": "自然方块",
+			"rarity": "普通",
+			"craft": [],
+			"renewable": "yes",
+			"obtain": [
+				"破坏",
+				"自然生成",
+				"交易"
+			],
+			"usage": [
+				"熔炼材料",
+				"堆肥",
+				"生长机制",
+				"耕作"
+			],
+			"itemDrop": [
+				"交易"
+			],
+			"firstVersion": {
+				"k": 123,
+				"id": "1.13",
+				"raw": "1.13",
+				"src": "reference 答案",
+				"confidence": "answer"
+			}
+		},
+		{
 			"id": "pumpkin_seeds",
 			"name": "南瓜种子",
 			"nameSrc": "wiki",
