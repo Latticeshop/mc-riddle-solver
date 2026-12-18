@@ -329,10 +329,12 @@
       if (hi != null && !(rlo < hi)) return { ok: false };
       return { ok: true };
     }
-    // 区间数据：上下限包含整段（端点算在内）
-    if (lo != null && rlo < lo) return { ok: false };
-    if (hi != null && rhi > hi) return { ok: false };
-    return { ok: true };
+    // 区间数据（生命值 10~20、台阶硬度 0.8~3.5 等，端点算在内）：
+    // 旧口径「查询区间包住数据整段」继续命中；另外「查询区间落在答案区间内」也命中
+    // （例如答案生命值 10~20，查精确值 12 或区间 12~15 都能匹配这条数据）。
+    const containsData = (lo == null || rlo >= lo - 1e-9) && (hi == null || rhi <= hi + 1e-9);
+    const insideData = (lo == null || lo >= rlo - 1e-9) && (hi == null || hi <= rhi + 1e-9);
+    return { ok: containsData || insideData };
   }
   // 多选：必须**同时包含**所有选中的标签（选几项就得占几项）；
   // 结果再按「准确包含」排序——多余标签越少越靠前（标签集合正好等于所选者第一）

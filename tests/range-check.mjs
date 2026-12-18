@@ -1,5 +1,6 @@
 // 从构建产物里抠出 matchNum / matchVer，直接在 node 里跑「开区间」用例
-// 语义：区间是开区间（端点不算命中）；只有「数据本身是区间」的格子按「上下限包含」判定。
+// 语义：区间是开区间（端点不算命中）；「数据本身是区间」的格子端点算在内：
+// 查询包住数据整段命中，查询落在答案区间内也命中（如熊猫 10~20 查 12~15 命中）。
 import { readFileSync } from "node:fs";
 
 const html = readFileSync("./dist/mc-solver.html", "utf8");
@@ -40,16 +41,25 @@ const numCases = [
   ["只给下限、值正好等于（排除）", { mode: "range", lo: 1.5, hi: null }, { hardness: 1.5 }, false],
   ["只给上限、值更小", { mode: "range", lo: null, hi: 2 }, { hardness: 1.5 }, true],
   ["只给上限、值正好等于（排除）", { mode: "range", lo: null, hi: 1.5 }, { hardness: 1.5 }, false],
-  // 区间数据：上下限包含整段，端点算在内
+  // 区间数据：包含整段（旧口径）或查询区间落在答案区间内，端点算在内
   ["区间数据被包住", { mode: "range", lo: 0.5, hi: 4 }, { hardness: 1.5, hardnessRange: [0.8, 3.5] }, true],
   ["区间数据正好上下限相等（算命中）", { mode: "range", lo: 0.8, hi: 3.5 }, { hardness: 1.5, hardnessRange: [0.8, 3.5] }, true],
-  ["区间数据没被包住", { mode: "range", lo: 1, hi: 3 }, { hardness: 1.5, hardnessRange: [0.8, 3.5] }, false],
+  ["查询区间落在答案区间内（算命中）", { mode: "range", lo: 1, hi: 3 }, { hardness: 1.5, hardnessRange: [0.8, 3.5] }, true],
+  ["区间数据与查询部分重叠但不包含", { mode: "range", lo: 3, hi: 5 }, { hardness: 1.5, hardnessRange: [0.8, 3.5] }, false],
   // 精确值
   ["精确值命中单值", { mode: "exact", v: 1.5 }, { hardness: 1.5 }, true],
   ["精确值落在区间内", { mode: "exact", v: 2 }, { hardness: 1.5, hardnessRange: [0.8, 3.5] }, true],
   ["精确值落在区间外", { mode: "exact", v: 5 }, { hardness: 1.5, hardnessRange: [0.8, 3.5] }, false],
 ];
 for (const [name, c, row, want] of numCases) check(name, matchNum(c, row, spec).ok, want);
+
+// 熊猫生命值 10~20（healthRange）：精确值落入区间命中；查询区间落在答案区间内也命中
+const healthSpec = { key: "health", rangeKey: "healthRange" };
+for (const [name, c, row, want] of [
+  ["熊猫生命值 10~20：精确值 12 命中", { mode: "exact", v: 12 }, { health: 10, healthRange: [10, 20] }, true],
+  ["熊猫生命值 10~20：区间 12~15 命中", { mode: "range", lo: 12, hi: 15 }, { health: 10, healthRange: [10, 20] }, true],
+  ["熊猫生命值 10~20：区间 15~25 不命中", { mode: "range", lo: 15, hi: 25 }, { health: 10, healthRange: [10, 20] }, false],
+]) check(name, matchNum(c, row, healthSpec).ok, want);
 
 // 缺失维度：保留，标记 missing
 check("缺失维度标记", matchNum({ mode: "range", lo: 0, hi: 1 }, { hardness: null }, spec).missing, true);
@@ -68,9 +78,15 @@ check("区间内的版本算命中", matchVer({ mode: "range", lo, hi }, { first
 check("精确版本仍然相等即命中", matchVer({ mode: "exact", v: lo }, { firstVersion: { k: lo } }).ok, true);
 check("版本缺失标记 missing", matchVer({ mode: "range", lo, hi }, { firstVersion: {} }).missing, true);
 
-// 全表体检：区间外一条都不许漏进来
+// 全表体检：区间外一条都不许漏进来（区间数据：数据整段在查询内，或查询落在答案区间内）
 const inside = blocks.filter((r) => matchNum({ mode: "range", lo: 1, hi: 3 }, r, spec).ok);
-const bad = inside.filter((r) => !(Array.isArray(r.hardnessRange) ? r.hardnessRange[0] >= 1 && r.hardnessRange[1] <= 3 : r.hardness > 1 && r.hardness < 3));
+const bad = inside.filter((r) => {
+  if (!Array.isArray(r.hardnessRange)) return !(r.hardness > 1 && r.hardness < 3);
+  const a = r.hardnessRange[0], b = r.hardnessRange[1];
+  const containsData = a >= 1 - 1e-9 && b <= 3 + 1e-9;
+  const insideData = 1 >= a - 1e-9 && 3 <= b + 1e-9;
+  return !(containsData || insideData);
+});
 check(`方块硬度 1~3 开区间结果全合规（${inside.length} 条）`, bad.length, 0);
 
 // 三态多选：排除（红标签）不许包含

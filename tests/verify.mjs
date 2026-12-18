@@ -136,6 +136,9 @@ ok(mb("僵尸")?.health === 20, `僵尸生命值 20（实际 ${mb("僵尸")?.hea
 // 羊驼：以真实答案为准（第 7 批）——生命值 22、行为只有「中立」
 ok(mb("羊驼")?.health === 22 && mb("羊驼")?.healthRange == null,
   `羊驼生命值 22（实际 ${mb("羊驼")?.health} / 范围 ${JSON.stringify(mb("羊驼")?.healthRange)}）`);
+ok(mb("熊猫")?.health === 10 && Array.isArray(mb("熊猫")?.healthRange)
+  && mb("熊猫").healthRange[0] === 10 && mb("熊猫").healthRange[1] === 20,
+  `熊猫生命值是区间 10~20（实际 ${mb("熊猫")?.health} / 范围 ${JSON.stringify(mb("熊猫")?.healthRange)}）`);
 ok(mb("羊驼")?.behavior?.length === 1 && mb("羊驼")?.behavior?.[0] === "中立",
   `羊驼只有中立（实际 ${JSON.stringify(mb("羊驼")?.behavior)}）`);
 ok(mb("僵尸")?.behavior?.length === 1 && mb("僵尸")?.behavior?.[0] === "敌对",

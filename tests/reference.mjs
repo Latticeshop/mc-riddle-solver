@@ -1015,6 +1015,11 @@ export const RAW_BLOCKS16 = `
 校频幽匿感测体\t是\t锄头\t是\t否\t自身\t1.5\t是\t红石方块\t合成\t1.20
 `;
 
+// 第三十三批：生物 1 行 —— 熊猫生命值改为区间 10～20（不再是固定 20）
+export const RAW_MOBS7 = `
+熊猫\t10～20\t中立\t生物群系、繁殖\t动物\t1.25\t1.14
+`;
+
 const COLS_BLOCKS_BASE = [
   "name",
   "renewable",
@@ -1368,6 +1373,13 @@ export const BATCHES = [
     note: "第32批 方块 1 行（校频幽匿感测体：补掉落物 自身、获取方式 合成，首现 1.20）",
     cols: COLS_BLOCKS_DROP,
     raw: RAW_BLOCKS16,
+  },
+  {
+    id: "RAW_MOBS7",
+    table: "mobs",
+    note: "第33批 生物 1 行（熊猫：生命值改为区间 10～20）",
+    cols: COLS_MOBS_SPAWN,
+    raw: RAW_MOBS7,
   },
 ];
 

@@ -2385,8 +2385,11 @@
 			"name": "熊猫",
 			"nameSrc": "wiki",
 			"enName": "Panda",
-			"health": 20,
-			"healthRange": null,
+			"health": 10,
+			"healthRange": [
+				10,
+				20
+			],
 			"behavior": [
 				"中立"
 			],
