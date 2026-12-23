@@ -11,6 +11,7 @@ const versions = readJson("versions.json");
 const mobs = readJson("mobs.json");
 const items = readJson("items.json");
 const blocks = readJson("blocks.json");
+const sts = readJson("sts_cards.json");
 
 const boot = {
   versions: versions.versions,
@@ -24,6 +25,8 @@ const boot = {
   mobs: mobs.rows,
   items: items.rows,
   blocks: blocks.rows,
+  sts: sts.rows,
+  stsMeta: sts.meta || {},
 };
 
 // </script> 安全转义
@@ -54,3 +57,4 @@ if (existsSync(ocrSrc)) {
 const kb = (statSync(out).size / 1024).toFixed(0);
 console.log(`✅ dist/mc-solver.html  ${kb} KB   （同时写入 docs/index.html，供 GitHub Pages）`);
 console.log(`   生物 ${boot.mobs.length} / 物品 ${boot.items.length} / 方块 ${boot.blocks.length} / 版本 ${boot.versions.length}`);
+console.log(`   杀戮尖塔猜卡线索 ${boot.sts.length} 条（${boot.stsMeta.dataVersion || "?"}） / 通用版本 ${boot.versions.length}`);

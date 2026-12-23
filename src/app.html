@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-parser="mc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>MC 猜谜解析器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23e8c36e'/%3E%3Cstop offset='1' stop-color='%238f2c37'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23120e1b'/%3E%3Crect x='10' y='10' width='44' height='44' rx='10' fill='url(%23g)'/%3E%3Cpath d='M32 16l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z' fill='%23150f1c'/%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#14171a; --panel:#1e2329; --panel2:#262c33; --line:#333b44;
@@ -112,13 +113,166 @@
   .ocr-notes .g{color:var(--accent)}
   .ocr-raw{white-space:pre-wrap;font-size:12px;line-height:1.6;max-height:220px;overflow:auto;background:var(--panel2);
     border:1px solid var(--line);padding:8px;border-radius:8px;margin-top:6px}
+
+  /* ---------- 解析器切换 ---------- */
+  .hd{flex-wrap:wrap}
+  .hd h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .switch-btn{display:inline-flex;align-items:center;gap:4px;flex:none;padding:6px 10px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
+  .switch-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .switch-btn:active{transform:translateY(0)}
+  .switch-btn .ico{font-size:14px;line-height:1;font-family:Georgia,"Times New Roman",serif}
+  .modal[hidden]{display:none}
+  .modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(4,6,8,.74);backdrop-filter:blur(7px);animation:modalFade .16s ease-out}
+  .modal-dialog{position:relative;width:min(630px,100%);background:linear-gradient(165deg,#1e252c,#13171c);border:1px solid rgba(255,255,255,.14);
+    border-radius:18px;padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.62);animation:modalPop .18s ease-out}
+  .modal-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+  .modal-kicker{font-size:11px;letter-spacing:.16em;color:#93a2b0;margin-bottom:3px}
+  .modal-title{margin:0;font-size:19px;line-height:1.4;color:#f1f5f8;font-weight:700}
+  .modal-close{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);
+    color:#cfd7df;font-size:21px;line-height:1;cursor:pointer}
+  .modal-close:hover{background:rgba(255,255,255,.11);color:#fff}
+  .parser-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .parser-card{position:relative;display:block;text-align:left;border-radius:14px;padding:14px 13px 13px;border:1px solid;cursor:pointer;
+    overflow:hidden;transition:transform .15s,box-shadow .15s,border-color .15s;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .parser-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .parser-card.mc{background:radial-gradient(220px 120px at 100% 0,rgba(94,194,106,.25),transparent 70%),linear-gradient(160deg,#203029,#15221d);
+    border-color:rgba(94,194,106,.45);color:#e9f3ea}
+  .parser-card.sts{background:radial-gradient(220px 140px at 100% 0,rgba(230,179,77,.25),transparent 70%),radial-gradient(200px 140px at 0 100%,rgba(179,58,58,.32),transparent 75%),linear-gradient(160deg,#2a1d2b,#15111d);
+    border-color:rgba(230,189,103,.55);color:#f5e7cb;font-family:"Noto Serif SC","Songti SC","STSong",Georgia,"Microsoft YaHei",serif}
+  .parser-card.current{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.12)}
+  .pc-emblem{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:12px;letter-spacing:.02em;
+    background:rgba(94,194,106,.14);border:1px solid rgba(94,194,106,.45);color:#9ee7a5}
+  .parser-card.sts .pc-emblem{background:linear-gradient(160deg,#a3383e,#5b1e2c);border-color:#e6bd67;color:#ffe6a8;border-radius:9px 9px 12px 12px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .pc-title{display:block;font-size:16px;font-weight:700;margin:10px 0 4px;line-height:1.35}
+  .parser-card.sts .pc-title{color:#f6dca5;letter-spacing:.03em;text-shadow:0 1px 0 #000}
+  .pc-desc{display:block;font-size:12px;line-height:1.65;opacity:.86}
+  .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:11px;opacity:.9}
+  .pc-current{display:inline-block;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);font-size:10px;white-space:nowrap}
+  .parser-card.sts .pc-current{background:rgba(230,189,103,.14);border-color:rgba(230,189,103,.45);color:#f3d18b}
+  @keyframes modalFade{from{opacity:0}to{opacity:1}}
+  @keyframes modalPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  @media (max-width:460px){
+    .parser-cards{grid-template-columns:1fr}
+    .modal-dialog{padding:14px}
+    .parser-card{display:grid;grid-template-columns:40px 1fr;column-gap:10px;align-items:center}
+    .pc-title{margin:0 0 2px}
+    .pc-desc{grid-column:2}
+    .pc-foot{grid-column:2;margin-top:6px}
+    .pc-emblem{grid-row:1/3}
+  }
+
+  /* ---------- 杀戮尖塔主题 ---------- */
+  html[data-parser="sts"]{
+    --bg:#0b0a12; --panel:#181522; --panel2:#252033; --line:#4b3b45;
+    --fg:#f4e8d1; --dim:#b7a78f; --accent:#e6bd67; --accent2:#b33a3a; --warn:#f0c15c; --r:13px;
+    --sts-gold:#e6bd67; --sts-gold-dim:#a37c42; --sts-red:#8f2c37; --sts-ember:#f07b4a;
+    color-scheme:dark;
+  }
+  html[data-parser="sts"] body{
+    font-family:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC",Georgia,"Microsoft YaHei",serif;
+    background:
+      radial-gradient(900px 470px at 82% -70px,rgba(142,44,55,.42),transparent 70%),
+      radial-gradient(700px 430px at -5% 24%,rgba(54,42,105,.34),transparent 76%),
+      linear-gradient(180deg,#090811 0%,#120e1b 45%,#0a0912 100%);
+    background-attachment:fixed;
+  }
+  html[data-parser="sts"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+    background-image:repeating-linear-gradient(125deg,transparent 0 46px,rgba(230,189,103,.045) 46px 47px),
+      radial-gradient(circle at 50% 0,rgba(230,189,103,.10),transparent 46%)}
+  html[data-parser="sts"] main{position:relative;z-index:1}
+  html[data-parser="sts"] header{background:linear-gradient(180deg,rgba(20,15,27,.985),rgba(29,19,29,.94));
+    border-bottom:1px solid rgba(230,189,103,.42);box-shadow:0 6px 24px rgba(0,0,0,.46),inset 0 -1px 0 rgba(0,0,0,.6)}
+  html[data-parser="sts"] header::after{content:"";display:block;height:2px;
+    background:linear-gradient(90deg,transparent,#8f2c37 18%,#e6bd67 50%,#8f2c37 82%,transparent);opacity:.95}
+  html[data-parser="sts"] .hd{padding-top:10px;padding-bottom:8px;align-items:center}
+  html[data-parser="sts"] .hd h1{font-size:18px;letter-spacing:.055em;color:#f5dda6;font-weight:700;
+    text-shadow:0 1px 0 #000,0 0 18px rgba(230,189,103,.18);flex:1 1 100px}
+  html[data-parser="sts"] .hd .meta{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    font-size:11px;color:#bda37a;white-space:nowrap;margin-left:auto}
+  html[data-parser="sts"] .switch-btn{background:linear-gradient(180deg,#2c233a,#1a1525);border-color:rgba(230,189,103,.5);color:#f2d699;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+  html[data-parser="sts"] .switch-btn:hover{border-color:#f2d18b;background:linear-gradient(180deg,#372b47,#201929)}
+  html[data-parser="sts"] .tabs{gap:8px}
+  html[data-parser="sts"] .tabs button{flex:1;padding:8px 6px;border-radius:9px;border:1px solid rgba(230,189,103,.32);
+    background:linear-gradient(180deg,#251d32,#16121f);color:#dcc99f;font-family:inherit;font-weight:700;letter-spacing:.14em;font-size:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,240,205,.05)}
+  html[data-parser="sts"] .tabs button.on{background:linear-gradient(180deg,#ecc978,#b78634);border-color:#f5dca1;color:#24150b;
+    text-shadow:0 1px 0 rgba(255,255,255,.24);letter-spacing:.14em;
+    box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 20px rgba(230,179,77,.2),inset 0 1px 0 rgba(255,255,255,.3)}
+  html[data-parser="sts"] main{padding:9px 10px 4px}
+  html[data-parser="sts"] .sts-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 10px;margin-bottom:8px;
+    border-radius:10px;border:1px solid rgba(230,189,103,.2);background:linear-gradient(90deg,rgba(32,24,42,.78),rgba(20,17,29,.78));
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-size:11px;line-height:1.5;color:#c9b79b}
+  html[data-parser="sts"] .sts-legend .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+  html[data-parser="sts"] .sts-legend .dot.g{background:#3ca66b}
+  html[data-parser="sts"] .sts-legend .dot.y{background:#d8ae3e}
+  html[data-parser="sts"] .sts-legend .dot.r{background:#b9424b}
+  html[data-parser="sts"] .sts-legend .sp{flex:1}
+  html[data-parser="sts"] .sts-legend b{color:#f1cf83;font-weight:700}
+  html[data-parser="sts"] section.dim{background:linear-gradient(160deg,rgba(33,27,46,.94),rgba(19,17,28,.96));border-color:rgba(145,113,74,.42);
+    border-left:3px solid rgba(143,44,55,.72);padding:9px 11px 11px;box-shadow:0 2px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,235,195,.04)}
+  html[data-parser="sts"] .dimhead .name{letter-spacing:.045em;color:#efdab1}
+  html[data-parser="sts"] .dimhead .state{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#bba68a;font-size:11.5px}
+  html[data-parser="sts"] .dimhead .state.set{color:#f1c967}
+  html[data-parser="sts"] .chip{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(180deg,#2b2439,#1d1829);border-color:#4c3f54;color:#e9ddc9;font-size:13px;padding:7px 11px;border-radius:8px;
+    box-shadow:inset 0 1px 0 rgba(255,240,205,.045);transition:border-color .12s,background .12s,transform .1s}
+  html[data-parser="sts"] .chip:hover{border-color:#a37c49}
+  html[data-parser="sts"] .chip:active{transform:scale(.97)}
+  html[data-parser="sts"] .chip.on{background:linear-gradient(180deg,#eccb7c,#ba8a39);border-color:#f5dca1;color:#26170d;font-weight:700;
+    text-shadow:0 1px 0 rgba(255,255,255,.22);box-shadow:0 0 12px rgba(230,179,77,.18)}
+  html[data-parser="sts"] .chip.ex{background:linear-gradient(180deg,#a63c45,#7d2631);border-color:#d86e73;color:#fff0e8;font-weight:700}
+  html[data-parser="sts"] footer{background:linear-gradient(180deg,rgba(11,10,18,0),rgba(11,10,18,.975) 34%)}
+  html[data-parser="sts"] .count{color:#c5b08f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-size:11.5px}
+  html[data-parser="sts"] .actions .go{background:linear-gradient(180deg,#ecc978,#b78634);border-color:#f5dca1;color:#23140a;
+    font-family:inherit;letter-spacing:.1em;text-shadow:0 1px 0 rgba(255,255,255,.22);
+    box-shadow:0 4px 18px rgba(0,0,0,.4),0 0 16px rgba(230,179,77,.15),inset 0 1px 0 rgba(255,255,255,.28)}
+  html[data-parser="sts"] .actions .reset{background:linear-gradient(180deg,#2a2237,#1a1525);border-color:#51415a;color:#ead8b8;font-family:inherit}
+  html[data-parser="sts"] .actions button:active{transform:translateY(1px)}
+  html[data-parser="sts"] .card{--rc:#9a8465;background:linear-gradient(145deg,rgba(36,30,49,.96),rgba(18,16,27,.98));border-color:rgba(145,113,74,.42);
+    border-left:3px solid var(--rc);border-radius:10px;margin-bottom:9px;
+    box-shadow:0 3px 12px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,235,190,.025)}
+  html[data-parser="sts"] .card>.ch{padding:12px 13px;gap:9px}
+  html[data-parser="sts"] .card .nm{font-size:16px;color:#f1d59b;letter-spacing:.03em;text-shadow:0 1px 0 #000;flex:0 1 auto;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+  html[data-parser="sts"] .card .sub{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#baa994;font-size:12px}
+  html[data-parser="sts"] .card>.cb{background:rgba(9,8,16,.42);border-top-color:rgba(230,189,103,.17);padding:9px 13px 11px}
+  html[data-parser="sts"] .kv{border-bottom:1px dashed rgba(230,189,103,.1)}
+  html[data-parser="sts"] .kv .k{color:#b5a083;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;min-width:78px;font-size:12px}
+  html[data-parser="sts"] .kv .v{color:#efe2ca;font-size:13px}
+  html[data-parser="sts"] .kv.hit .v{color:#ffd36e}
+  html[data-parser="sts"] .kv.need .v{color:#ffb35e}
+  html[data-parser="sts"] .kv.unk .v{color:#d6a35d}
+  html[data-parser="sts"] .card.gap{border-color:rgba(230,179,77,.36);border-left-color:#e0a33e}
+  html[data-parser="sts"] .empty{color:#c7b49b}
+  html[data-parser="sts"] .note{color:#bba98e;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7}
+  html[data-parser="sts"] .tag{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:#2b2238;border-color:#59445c;color:#e4d0ac}
+  html[data-parser="sts"] .tag.warn{border-color:#d39f43;color:#f3c36e;background:rgba(120,76,27,.25)}
+  html[data-parser="sts"] .ocr-sec{border-color:rgba(230,189,103,.38);background:linear-gradient(160deg,rgba(35,27,44,.96),rgba(20,17,29,.97));
+    box-shadow:0 2px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,235,195,.04)}
+  html[data-parser="sts"] .ocr-sec .dimhead .name{color:#f0d69c}
+  html[data-parser="sts"] .ocr-btn{color:#bda98d;font-family:inherit}
+  html[data-parser="sts"] .ocr-status,html[data-parser="sts"] .ocr-notes,html[data-parser="sts"] .ocr-hint{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#bca98f}
+  html[data-parser="sts"] .ocr-notes .y{color:#f0c467}
+  html[data-parser="sts"] .ocr-notes .w{color:#ee9d82}
+  html[data-parser="sts"] .ocr-notes .g{color:#8ed0a0}
+  html[data-parser="sts"] .ocr-raw{background:#0c0a13;border-color:#3e3149;color:#e7d5b3}
+  html[data-parser="sts"] .ocr-progress{background:#2a2135}
+  html[data-parser="sts"] .ocr-progress i{background:linear-gradient(90deg,#b88735,#f1ca77)}
+  @media (max-width:470px){
+    html[data-parser="sts"] .hd .meta{display:none}
+    html[data-parser="sts"] .hd h1{font-size:17px;letter-spacing:.04em}
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="hd">
-    <h1>MC 猜谜解析器</h1>
+    <h1 id="appTitle">MC 猜谜解析器</h1>
     <span class="meta" id="metaInfo"></span>
+    <button class="switch-btn" id="btnSwitch" type="button" aria-haspopup="dialog" aria-controls="parserModal" title="切换解析器"><span class="ico" aria-hidden="true">⇄</span>切换</button>
   </div>
   <div class="tabs" id="tabs">
     <button data-tab="mobs" class="on">猜生物</button>
@@ -138,6 +292,33 @@
   </div>
 </footer>
 
+<div class="modal" id="parserModal" aria-hidden="true" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="parserModalTitle" tabindex="-1">
+    <div class="modal-head">
+      <div style="flex:1;min-width:0">
+        <div class="modal-kicker">选择解析器</div>
+        <h2 class="modal-title" id="parserModalTitle">这次要推演哪一个？</h2>
+      </div>
+      <button class="modal-close" type="button" id="modalClose" aria-label="关闭切换面板">×</button>
+    </div>
+    <div class="parser-cards">
+      <button class="parser-card mc" type="button" data-parser-pick="mc" aria-label="切换到 MC 猜谜解析器">
+        <span class="pc-emblem" aria-hidden="true">MC</span>
+        <span class="pc-title">MC 猜谜解析器</span>
+        <span class="pc-desc">猜生物、猜物品、猜方块与跨表“全部”搜索；保留截图识图。</span>
+        <span class="pc-foot"><span class="pc-meta-line">我的世界 · 四页签</span><span class="pc-current" hidden>当前</span></span>
+      </button>
+      <button class="parser-card sts" type="button" data-parser-pick="sts" aria-label="切换到杀戮尖塔猜谜解析器">
+        <span class="pc-emblem" aria-hidden="true">尖塔</span>
+        <span class="pc-title">杀戮尖塔猜谜解析器</span>
+        <span class="pc-desc">一代与二代全卡池猜卡牌：归属、费用、类型、稀有度、词条、状态与效果线索推演。</span>
+        <span class="pc-foot"><span class="pc-meta-line">猜塔卡牌 · v0.115.0</span><span class="pc-current" hidden>当前</span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <script id="mcs-data" type="application/json">__MCS_DATA__</script>
 <script>
 (() => {
@@ -149,7 +330,10 @@
     items: boot.items || [],
     blocks: boot.blocks || [],
     meta: boot.meta || {},
+    sts: boot.sts || [],
+    stsMeta: boot.stsMeta || {},
   };
+  const STS = DATA.sts;
   const VER = DATA.versions;
   const verByK = new Map(VER.map(v => [v.k, v]));
   // 显示名与答案口径对齐：Alpha v1.0.1 → Alpha 1.0.1
@@ -243,10 +427,179 @@
     ],
   };
 
-  const state = { tab: "mobs", conds: { mobs: {}, items: {}, blocks: {}, all: {} }, results: null,
-    ocr: { busy: false, done: false, status: "", progress: 0, previewUrl: "", fileName: "", kind: null, notes: [], warnings: [], rawText: "", error: "" } };
+  const PARSER_KEY = "riddlesolver.parser.v1";
+  let initialParser = "mc";
+  try { const saved = localStorage.getItem(PARSER_KEY); if (saved === "mc" || saved === "sts") initialParser = saved; } catch {}
+  const state = { parser: initialParser, tab: "mobs", conds: { mobs: {}, items: {}, blocks: {}, all: {}, sts: {} }, results: null,
+    ocr: { busy: false, done: false, status: "", progress: 0, previewUrl: "", fileName: "", kind: null, notes: [], warnings: [], rawText: "", error: "" },
+    sts: { conds: {}, results: null, ocr: blankOcr(), ocrUsed: false },
+    modalOpen: false };
   const condOf = tab => (state.conds[tab] ||= {});
 
+  // ========== 杀戮尖塔猜卡牌：数据词表与线索比较 ==========
+  const STS_OWNER_ORDER = ["铁甲战士", "静默猎手", "故障机器人", "观者", "储君", "亡灵契约师", "愚者", "事件", "衍生", "无色", "状态", "诅咒"];
+  const STS_TYPE_ORDER = ["攻击", "技能", "能力", "诅咒", "状态", "任务"];
+  const STS_RARITY_ORDER = ["初始", "普通", "稀有", "罕见", "先古", "事件", "特殊", "衍生", "诅咒", "状态", "任务"];
+  const STS_KW_ORDER = ["无", "不能打出", "固有", "永恒", "虚无", "消耗", "保留", "奇巧"];
+  const STS_STATUS_ORDER = ["无", "力量", "失去力量", "虚弱", "敏捷", "易伤", "中毒", "荆棘", "多层护甲", "无实体", "仪式", "失去集中", "集中", "人工制品", "金属化", "壁垒", "活力"];
+  const STS_OTHER_ORDER = ["无", "可以丢弃卡牌", "可以抽牌", "可以复制卡牌", "可以打出卡牌", "可以添加重放", "可以升级卡牌", "可以增加伤害", "可以移动卡牌", "多人专属", "铸剑", "可以减少卡牌费用", "可以增加卡牌", "召唤", "可以获得能量", "可以切换姿态", "可以生成充能球", "可以保留格挡", "可以保留卡牌", "可以消耗卡牌", "多段攻击", "群攻", "与失去生命有关", "可以增加格挡", "可以获得格挡", "与受到伤害有关", "会减少能量获取"];
+  const STS_RARITY_COLOR = { "初始": "#c8b28c", "普通": "#a8afb8", "罕见": "#58a6e8", "稀有": "#e6bd67", "先古": "#e07b4f", "事件": "#9d78d8", "特殊": "#7fc9b4", "衍生": "#b48fd8", "诅咒": "#9b3d66", "状态": "#9a9a9a", "任务": "#d0b060" };
+  const stsOrderedPresent = (order, present) => {
+    const known = order.filter(x => present.has(x));
+    return known.concat([...present].filter(x => !order.includes(x)).sort((a, b) => a.localeCompare(b, "zh-Hans-CN")));
+  };
+  const stsCostSortKey = c => {
+    if (/^\d+$/.test(c)) return [0, Number(c), 0];
+    const m = String(c).match(/^(\d+|X)能量\+(\d+|X)辉星$/);
+    if (m) return [1, m[1] === "X" ? 999 : Number(m[1]), m[2] === "X" ? 999 : Number(m[2])];
+    if (c === "X") return [2, 0, 0];
+    if (c === "不能打出") return [3, 0, 0];
+    return [9, 0, 0];
+  };
+  // __STS_LOGIC_START__（纯逻辑；tests/sts-check.mjs 会原样抽出在 node 里跑，勿在此块引用 DOM）
+  function stsValues(row, key) {
+    if (key === "owner") return row.owners || [];
+    if (key === "version") return row.versions || [];
+    if (key === "cost") return row.costs || [];
+    if (key === "type") return row.types || [];
+    if (key === "rarity") return row.rarities || [];
+    if (key === "keywords") return row.keywords?.length ? row.keywords : ["无"];
+    if (key === "status") return row.status == null ? null : (row.status.length ? row.status : ["无"]);
+    if (key === "other") return row.other == null ? null : (row.other.length ? row.other : ["无"]);
+    return row[key] == null ? [] : [row[key]];
+  }
+  const stsKnown = (row, key) => !(key === "status" || key === "other") || row[key] != null;
+  function stsCondMatch(c, row, d) {
+    if (!stsKnown(row, d.key)) return { ok: false, missing: true };
+    const inc = c.values || [], ex = c.ex || [];
+    // 识图的精确枚举（版本「一代+二代」的黄色、多费用近似档位等）：候选的值集合必须恰为允许集合之一。
+    if (Array.isArray(c.allowed)) {
+      const vals = [...new Set(stsValues(row, d.key).map(String))].sort();
+      const ok = c.allowed.some(sig => {
+        const b = [...new Set(sig.map(String))].sort();
+        return vals.length === b.length && vals.every((v, i) => v === b[i]);
+      });
+      return { ok, matched: ok ? vals.length : 0, extra: 0 };
+    }
+    if (!inc.length && !ex.length) return { ok: true, skip: true };
+    const vals = stsValues(row, d.key).map(String);
+    const set = new Set(vals);
+    if (ex.some(w => set.has(w))) return { ok: false, excluded: true };
+    if (!inc.length) return { ok: true };
+    const matched = inc.filter(w => set.has(w)).length;
+    return { ok: matched === inc.length, matched, extra: set.size - matched };
+  }
+  function stsCostSpecs(row) {
+    if (Array.isArray(row.costSpecs) && row.costSpecs.length) return row.costSpecs;
+    return [{ energy: row.energy, star: row.star ?? null }];
+  }
+  const stsSpecialEnergy = e => e === "X" || e === "不能打出";
+  // 费用：完全同费=绿；都不耗辉星时普通能量差 1=黄；至少一张耗辉星时能量/辉星有一项相同=黄。
+  // X 与不能打出各自成一类，不参与数值差 1；缺省的辉星不当作 0，不参与「辉星相同」。
+  function stsCostCompare(guess, target) {
+    const G = stsCostSpecs(guess), T = stsCostSpecs(target);
+    const keyOf = x => `${x.energy}|${x.star ?? ""}`;
+    const gs = [...new Set(G.map(keyOf))].sort(), ts = [...new Set(T.map(keyOf))].sort();
+    if (gs.length === ts.length && gs.every((x, i) => x === ts[i])) return "green";
+    let yellow = false;
+    for (const g of G) for (const t of T) {
+      // 多费用牌只要有一组费用相同或接近，整格就不是纯红，而是黄色提示。
+      if (keyOf(g) === keyOf(t)) { yellow = true; continue; }
+      const special = stsSpecialEnergy(String(g.energy)) || stsSpecialEnergy(String(t.energy));
+      const energySame = String(g.energy) === String(t.energy);
+      const starSame = g.star != null && t.star != null && String(g.star) === String(t.star);
+      if (special) { if (energySame || starSame) yellow = true; }
+      else if (g.star == null && t.star == null) {
+        if (Math.abs(Number(g.energy) - Number(t.energy)) === 1) yellow = true;
+      } else if (energySame || starSame) yellow = true;
+    }
+    return yellow ? "yellow" : "red";
+  }
+  function stsDimColor(guess, target, key) {
+    if (!stsKnown(guess, key) || !stsKnown(target, key)) return null;
+    if (key === "cost") return stsCostCompare(guess, target);
+    const a = [...new Set(stsValues(guess, key).map(String))].sort();
+    const b = [...new Set(stsValues(target, key).map(String))].sort();
+    if (a.length === b.length && a.every((x, i) => x === b[i])) return "green";
+    if (a.some(x => b.includes(x))) return "yellow";
+    return "red";
+  }
+  // 截图里看到的颜色：绿=完全相同，红=完全不相同（集合无交集）；黄只识别费用与版本（版本黄只可能是 单代↔两代）。
+  function stsObservedConsistent(guess, target, key, observed) {
+    if (observed == null || !stsKnown(guess, key)) return { ok: true };
+    if (key !== "cost" && key !== "version" && observed === "yellow") return { ok: true, ignored: true };
+    const pred = stsDimColor(guess, target, key);
+    if (pred == null) return { ok: true, missing: true };
+    return { ok: pred === observed };
+  }
+  // 与 MC 解析器同一口径：已填条件但该行缺数据的维度记为“未知”，保留该行，按未知维度数从少到多排。
+  function stsCondEmpty(c) {
+    if (!c) return true;
+    if (Array.isArray(c.allowed)) return false;
+    return !(c.values || []).length && !(c.ex || []).length;
+  }
+  function stsFilterRows(rows, dims, conds) {
+    const hits = [];
+    let gapRows = 0, gapCells = 0;
+    for (const row of rows) {
+      let ok = true, score = 0;
+      const gap = [];
+      for (const d of dims) {
+        const c = conds[d.key];
+        if (stsCondEmpty(c)) continue;
+        const r = stsCondMatch(c, row, d);
+        if (r.missing) { gap.push(d.key); continue; } // 未知不排除，只标缺
+        if (!r.ok) { ok = false; break; }
+        score += r.matched * 10 - r.extra;
+      }
+      if (!ok) continue;
+      if (gap.length) { gapRows++; gapCells += gap.length; }
+      hits.push({ row, score, gap, i: hits.length });
+    }
+    // 未知维度越少越靠前；同样少时按匹配度、再按原表顺序。
+    hits.sort((a, b) => (a.gap.length - b.gap.length) || (b.score - a.score) || (a.i - b.i));
+    return { hits, total: rows.length, gapRows, gapCells };
+  }
+  // __STS_LOGIC_END__
+  const stsUiOpts = (field, order) => {
+    const present = new Set();
+    for (const r of STS) {
+      const a = r[field];
+      if (a == null) continue;
+      if (!a.length) present.add("无");
+      else for (const x of a) present.add(x);
+    }
+    return stsOrderedPresent(order, present);
+  };
+  const STS_DIMS = [
+    { key: "owner", label: "归属", type: "multi", opts: stsOrderedPresent(STS_OWNER_ORDER, new Set(STS.flatMap(r => r.owners || []))) },
+    { key: "cost", label: "费用", type: "multi", opts: [...new Set(STS.flatMap(r => r.costs || []))].sort((a, b) => { const x = stsCostSortKey(a), y = stsCostSortKey(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || String(a).localeCompare(String(b)); }) },
+    { key: "type", label: "类型", type: "multi", opts: stsOrderedPresent(STS_TYPE_ORDER, new Set(STS.flatMap(r => r.types || []))) },
+    { key: "rarity", label: "稀有度", type: "multi", opts: stsOrderedPresent(STS_RARITY_ORDER, new Set(STS.flatMap(r => r.rarities || []))) },
+    { key: "keywords", label: "自身词条", type: "multi", opts: stsUiOpts("keywords", STS_KW_ORDER) },
+    { key: "status", label: "状态词", type: "multi", sparse: true, opts: stsUiOpts("status", STS_STATUS_ORDER) },
+    { key: "version", label: "版本", type: "multi", opts: ["1代", "2代"] },
+    { key: "other", label: "其他效果", type: "multi", sparse: true, opts: stsUiOpts("other", STS_OTHER_ORDER) },
+  ];
+  const STS_DIM_BY_KEY = Object.fromEntries(STS_DIMS.map(d => [d.key, d]));
+  const STS_BY_COST = new Map();
+  for (const r of STS) (r.costs || []).forEach((label, i) => {
+    if (!STS_BY_COST.has(label)) STS_BY_COST.set(label, { costSpecs: [r.costSpecs?.[i] || { energy: label, star: null }] });
+  });
+  const STS_COST_SIGNATURES = [...new Map(STS.map(r => [r.costs.join("|"), { costs: r.costs, costSpecs: r.costSpecs }])).values()];
+  // 各集合维度在题库里实际出现过的「值集合」；识图用它做精确比较，按钮仍只按图上确认的勾/叉显示。
+  const STS_VALUE_SIGNATURES = {};
+  for (const d of STS_DIMS) {
+    if (d.key === "cost" || d.key === "version") continue;
+    const map = new Map();
+    for (const r of STS) {
+      const vals = stsValues(r, d.key);
+      if (vals == null) continue;
+      const sig = [...new Set(vals.map(String))].sort();
+      map.set(sig.join("|"), sig);
+    }
+    STS_VALUE_SIGNATURES[d.key] = [...map.values()];
+  }
   // ---------- 本机校正 ----------
   const OV_KEY = "mcsolver.overrides.v1";
   let overrides = {};
@@ -378,6 +731,7 @@
   }
   const isUnknown = (c, d) => {
     if (!c) return true;
+    if (Array.isArray(c.allowed)) return false; // 识图精确枚举（即使允许集合为空也算已填条件）
     if (d.type === "multi") return !c.values.length && !(c.ex || []).length;
     if (d.type === "text") return !(c.text || "").trim();
     if (c.mode === "exact") return c.v == null && !(c.ex || []).length;
@@ -451,6 +805,26 @@
     return out;
   }
   function refreshSummaries() {
+    if (state.parser === "sts") {
+      const sum = summarizeSts();
+      for (const sec of document.querySelectorAll("section.dim")) {
+        const hit = sum.find(s => s.key === sec.dataset.key);
+        const badge = sec.querySelector(".state");
+        if (badge) {
+          badge.textContent = hit ? hit.text : "未填";
+          badge.classList.toggle("set", !!hit);
+        }
+      }
+      const bar = document.getElementById("countBar");
+      if (state.sts.ocrUsed && state.sts.results?.fromOcr) {
+        bar.textContent = "识图线索：" + (state.sts.ocr.resultSummary || `已按 ${state.sts.ocr.done ? "彩格" : "截图"} 推演`);
+      } else if (!sum.length) {
+        bar.textContent = "未选线索 → 点「分析」列出全部卡牌";
+      } else {
+        bar.textContent = `${sum.length} 项线索：${sum.map(s => `${s.label} ${s.text}`).join("，")}`;
+      }
+      return;
+    }
     const tab = state.tab;
     const sum = tab === "all" ? summarizeAll() : summarize(tab);
     for (const sec of document.querySelectorAll("section.dim")) {
@@ -544,6 +918,7 @@
     for (const o of d.opts) {
       const b = el("button", "chip" + cls(o), o);
       b.onclick = () => {
+        if (c.allowed) delete c.allowed; // 用户手动改按钮后，按看到的勾/叉走普通三态语义
         const inc = c.values, ex = (c.ex ||= []);
         const ii = inc.indexOf(o), ei = ex.indexOf(o);
         if (ii >= 0) { inc.splice(ii, 1); ex.push(o); }      // 选中 → 排除
@@ -632,6 +1007,15 @@
 
   // ---------- 编辑后：清空结果、刷新摘要 ----------
   function onEditState() {
+    if (state.parser === "sts") {
+      if (state.sts.results) {
+        state.sts.results = null;
+        document.getElementById("results")?.remove();
+      }
+      state.sts.ocrUsed = false;
+      refreshSummaries();
+      return;
+    }
     if (state.results) {
       state.results = null;
       const r = document.getElementById("results");
@@ -913,6 +1297,103 @@
     document.getElementById("app").append(wrap);
   }
 
+  // ========== 杀戮尖塔：手动线索分析、OCR 结果渲染（共用一套结果卡片） ==========
+  function summarizeSts() {
+    const out = [];
+    for (const d of STS_DIMS) {
+      const c = condOf("sts")[d.key];
+      if (!c || isUnknown(c, d)) continue;
+      const inc = c.values || [], ex = c.ex || [];
+      const parts = [];
+      if (Array.isArray(c.allowed) && (d.key === "cost" || d.key === "version")) {
+        if (d.key === "cost") {
+          // 费用：勾选黄/绿格显示的档位、只叉选红格确认的档位；真正的精确比较由 allowed 在分析时执行。
+          parts.push("按识图费用规则");
+        } else {
+          const sigs = c.allowed.map(sig => sig.join("+"));
+          if (!sigs.length) parts.push("无可行组合");
+          else if (sigs.length === 1) parts.push("仅 " + sigs[0]);
+          else if (sigs.length <= 3) parts.push(sigs.join(" 或 ") + "（二选一）");
+          else parts.push(`共 ${sigs.length} 种可行组合`);
+        }
+      } else {
+        if (inc.length) parts.push(inc.join("+") + (inc.length > 1 ? "（全含）" : ""));
+        if (ex.length) parts.push("排除:" + ex.join("+"));
+      }
+      out.push({ key: d.key, label: d.label, text: parts.join(" 且 ") });
+    }
+    return out;
+  }
+  function stsDimText(row, d) {
+    const arr = stsValues(row, d.key);
+    if (arr == null) return "未知";
+    if (!arr.length) return "无";
+    return arr.join(["owner", "version", "cost", "type", "rarity"].includes(d.key) ? " / " : "、");
+  }
+  function stsBrief(row) {
+    return `${row.owners.join(" / ")} · ${row.costs.join(" / ")} · ${row.types.join(" / ")} · ${row.rarities.join(" / ")}`;
+  }
+  const stsVersionTag = row => row.versions.length > 1 ? "1代+2代" : (row.versions[0] || "版本?");
+  const stsUpgradeText = row => row.upgradeState === "merged" ? "基础与升级线索相同（(+)）" : row.upgradeState === "plus" ? "升级版（卡名后 +）" : (row.upgrades ? "基础版（有升级版）" : "基础版（不可升级）");
+  function runStsAnalysis() {
+    state.sts.ocrUsed = false;
+    const built = stsFilterRows(STS, STS_DIMS, condOf("sts"));
+    state.sts.results = { tab: "sts", ...built, fromOcr: false };
+    refreshSummaries();
+    renderStsResults();
+  }
+  function renderStsResults() {
+    document.getElementById("results")?.remove();
+    const r = state.sts.results;
+    if (!r || state.parser !== "sts") return;
+    const wrap = el("div");
+    wrap.id = "results";
+    const head = el("div", "note");
+    head.innerHTML = (r.fromOcr ? "识图推演：" : "")
+      + `列出 <b style="color:var(--accent)">${r.hits.length}</b> / 共 ${r.total} 条`
+      + (r.fromOcr && r.ocrSummary ? `　<span style="color:#d8bd8c">${r.ocrSummary}</span>` : "")
+      + (r.gapRows
+        ? `<br><span class="miss">其中 ${r.gapRows} 条在你已填的线索上数据缺失，共 ${r.gapCells} 格：已保留、黄字标出，按未知维度从少到多排在后面。</span>`
+        : "");
+    wrap.append(head);
+    if (!r.hits.length) {
+      wrap.append(el("div", "empty", r.fromOcr
+        ? "没有符合这些颜色线索的卡牌。请确认截图清晰、猜牌名识别正确；黄色费用线索按「普通费用差 1 / 耗辉星只对上一项」处理。"
+        : "没有命中。所有维度的多选都表示「必须同时包含所选值」；红色标签表示排除。也可以点「重置」重新选。"));
+    }
+    for (const h of r.hits.slice(0, 300)) {
+      const row = h.row;
+      const gapSet = new Set(h.gap);
+      const card = el("div", "card" + (h.gap.length ? " gap" : ""));
+      card.style.setProperty("--rc", row.rarities.map(x => STS_RARITY_COLOR[x]).find(Boolean) || "#9a8465");
+      const ch = el("div", "ch");
+      ch.append(el("div", "nm", row.name), el("div", "sub", stsBrief(row)));
+      const vt = el("span", "tag", stsVersionTag(row));
+      vt.title = "这张牌出现的代数：" + row.versions.join("、");
+      ch.append(vt);
+      if (h.gap.length) ch.append(el("span", "tag warn", `缺 ${h.gap.length} 维`));
+      const cb = el("div", "cb");
+      for (const d of STS_DIMS) {
+        const c = condOf("sts")[d.key];
+        const miss = !stsKnown(row, d.key);
+        const active = !r.fromOcr && !isUnknown(c, d);
+        const kv = detailRow(d.label, stsDimText(row, d), active && !miss, miss && active);
+        if (miss && !active) kv.classList.add("unk");
+        if (gapSet.has(d.key)) kv.title = r.fromOcr
+          ? "截图的这条线索指向该格，但这个词条的数据还没补进本机数据：已保留并标黄，排在后面"
+          : "你填了这个维度，但这条数据里没有值——这就是要补的数据";
+        cb.append(kv);
+      }
+      cb.append(detailRow("升级 / 合并", stsUpgradeText(row)));
+      cb.append(detailRow("英文名", row.enNames.join(" / ") || "—"));
+      ch.onclick = () => card.classList.toggle("open");
+      card.append(ch, cb);
+      wrap.append(card);
+    }
+    if (r.hits.length > 300) wrap.append(el("div", "note", `（只显示前 300 条，共 ${r.hits.length} 条；可继续补充线索缩小范围）`));
+    document.getElementById("app").append(wrap);
+  }
+
   // ---------- 数据概况（并入「全部」页底部） ----------
   function dataPanel() {
     const wrap = el("div");
@@ -1012,13 +1493,15 @@
   function blankOcr() {
     return { busy: false, done: false, status: "", progress: 0, previewUrl: "", fileName: "", kind: null, notes: [], warnings: [], rawText: "", error: "" };
   }
+  const activeOcr = () => state.parser === "sts" ? state.sts.ocr : state.ocr;
   function setOcrStatus(text, pct) {
-    state.ocr.status = text;
-    if (pct != null) state.ocr.progress = Math.max(0, Math.min(1, pct));
-    const st = document.getElementById("ocrStatus");
+    const o = activeOcr();
+    o.status = text;
+    if (pct != null) o.progress = Math.max(0, Math.min(1, pct));
+    const st = document.getElementById(state.parser === "sts" ? "stsOcrStatus" : "ocrStatus");
     if (st) st.textContent = text;
-    const bar = document.getElementById("ocrProgress");
-    if (bar) bar.style.width = Math.round((state.ocr.progress || 0) * 100) + "%";
+    const bar = document.getElementById(state.parser === "sts" ? "stsOcrProgress" : "ocrProgress");
+    if (bar) bar.style.width = Math.round((o.progress || 0) * 100) + "%";
   }
   function loadScriptWithTimeout(src, timeoutMs) {
     return new Promise((resolve, reject) => {
@@ -1076,7 +1559,7 @@
         ocrLastTick = Date.now();
         if (!m || !m.status) return;
         ocrStage = m.status;
-        if (!state.ocr.busy) return;
+        if (!activeOcr().busy) return;
         const cn = OCR_STATUS_CN[m.status] || m.status;
         const p = typeof m.progress === "number" ? m.progress : 0;
         setOcrStatus("加载模型：" + cn + " " + Math.round(p * 100) + "%", 0.02 + p * 0.13);
@@ -1711,12 +2194,655 @@
     sec.append(drop);
     return sec;
   }
+
+  // ========== 杀戮尖塔猜卡牌：截图识图（7 列无版本 / 8 列带版本） ==========
+  const STS_OCR_DIM_KEYS = ["owner", "cost", "type", "rarity", "keywords", "status", "other"];
+  const STS_OCR_DIM_KEYS_VER = ["owner", "cost", "type", "rarity", "keywords", "status", "version", "other"];
+  function analyzeStsTableLayout(img) {
+    const { width: W, height: H, data } = img;
+    const colored = new Uint8Array(W * H);
+    for (let i = 0, j = 0; j < W * H; j++, i += 4) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (mx - mn >= 30 && lum >= 42 && lum <= 250) colored[j] = 1;
+    }
+    const rowCnt = new Int32Array(H);
+    for (let y = 0; y < H; y++) {
+      let c = 0; const off = y * W;
+      for (let x = 0; x < W; x++) c += colored[off + x];
+      rowCnt[y] = c;
+    }
+    const rowFlag = new Uint8Array(H);
+    for (let y = 0; y < H; y++) rowFlag[y] = rowCnt[y] > Math.max(18, W * 0.17) ? 1 : 0;
+    const rawBands = runsOf(rowFlag, 0);
+    if (!rawBands.length) return null;
+    const maxBandH = Math.max(...rawBands.map(([a, b]) => b - a + 1));
+    const bands = rawBands.filter(([a, b]) => b - a + 1 >= Math.max(7, maxBandH * 0.22));
+    if (!bands.length) return null;
+    const totalH = bands.reduce((s, [a, b]) => s + b - a + 1, 0);
+    const colCnt = new Int32Array(W);
+    for (const [a, b] of bands) {
+      for (let y = a; y <= b; y++) {
+        const off = y * W;
+        for (let x = 0; x < W; x++) if (colored[off + x]) colCnt[x]++;
+      }
+    }
+    const colFlag = new Uint8Array(W);
+    for (let x = 0; x < W; x++) colFlag[x] = colCnt[x] > totalH * 0.5 ? 1 : 0;
+    const cGap = Math.max(2, Math.round(W * 0.003));
+    const cols = runsOf(colFlag, cGap).filter(([a, b]) => b - a + 1 >= Math.max(9, W * 0.012));
+    if (cols.length !== 8 && cols.length !== 7) return { W, H, bands, cols, mode: null, dimKeys: [] };
+    const mode = cols.length === 8 ? "withVersion" : "noVersion";
+    return { W, H, bands, cols, mode, dimKeys: mode === "withVersion" ? STS_OCR_DIM_KEYS_VER : STS_OCR_DIM_KEYS };
+  }
+  // 彩格底色判定：StS 截图可能是深色底白字，不能用“最亮像素”代表底色。
+  function classifyStsCellColor(img, rect) {
+    const { width: W, data } = img;
+    const [x0, y0, x1, y1] = rect;
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    const ix = Math.max(1, Math.round(w * 0.1)), iy = Math.max(1, Math.round(h * 0.12));
+    const rs = [], gs = [], bs = [];
+    for (let y = y0 + iy; y <= y1 - iy; y += 2) for (let x = x0 + ix; x <= x1 - ix; x += 2) {
+      const i = (y * W + x) * 4, r = data[i], g = data[i + 1], b = data[i + 2];
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (mx - mn >= 25 && lum >= 32 && lum <= 250) { rs.push(r); gs.push(g); bs.push(b); }
+    }
+    if (!rs.length) return null;
+    const med = a => { a.sort((x, y) => x - y); return a[a.length >> 1]; };
+    const r = med(rs), g = med(gs), b = med(bs);
+    if (g > r * 1.1 && g > b * 1.04) return "green";
+    if (r > b * 1.4 && g > b * 1.4 && r < g * 1.6 && g < r * 1.6) return "yellow";
+    if (r > g * 1.16 && r > b * 1.08) return "red";
+    return classifyCellColor(img, rect);
+  }
+  function makeStsOcrCanvas(img, rect) {
+    const { width: W, data } = img;
+    const [x0, y0, x1, y1] = rect;
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    if (w < 3 || h < 3) return null;
+    const lum = new Float32Array(w * h);
+    const vals = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = ((y0 + y) * W + (x0 + x)) * 4;
+      const l = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      lum[y * w + x] = l; vals.push(l);
+    }
+    vals.sort((a, b) => a - b);
+    const bg = vals[vals.length >> 1] || 0;
+    const scale = h < 50 ? 3 : 2;
+    const g = new Float32Array(w * h).fill(255);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (x < 1 || y < 1 || x > w - 2 || y > h - 2) continue;
+      const l = lum[y * w + x];
+      let v;
+      if (bg < 135) v = 255 - Math.max(0, Math.min(255, ((l - bg - 16) * 255) / 90));
+      else v = Math.max(0, Math.min(255, ((l - (bg - 55)) * 255) / 55));
+      g[y * w + x] = v;
+    }
+    const cw = w * scale, ch = h * scale;
+    const canvas = document.createElement("canvas");
+    canvas.width = cw; canvas.height = ch;
+    const ctx = canvas.getContext("2d");
+    const out = ctx.createImageData(cw, ch);
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const sx = (x + 0.5) / scale - 0.5, sy = (y + 0.5) / scale - 0.5;
+      const xf = Math.floor(sx), yf = Math.floor(sy), tx = sx - xf, ty = sy - yf;
+      const gv = (xx, yy) => g[Math.max(0, Math.min(h - 1, yy)) * w + Math.max(0, Math.min(w - 1, xx))];
+      const v = gv(xf, yf) * (1 - tx) * (1 - ty) + gv(xf + 1, yf) * tx * (1 - ty) +
+        gv(xf, yf + 1) * (1 - tx) * ty + gv(xf + 1, yf + 1) * tx * ty;
+      const j = (y * cw + x) * 4;
+      out.data[j] = out.data[j + 1] = out.data[j + 2] = Math.max(0, Math.min(255, Math.round(v)));
+      out.data[j + 3] = 255;
+    }
+    ctx.putImageData(out, 0, 0);
+    return canvas;
+  }
+  const stsNormName = s => String(s || "").replace(/[「」『』“”"'‘’]/g, "").replace(/＋/g, "+").replace(/（/g, "(").replace(/）/g, ")")
+    .replace(/！/g, "!").replace(/？/g, "?").replace(/，/g, ",").replace(/：/g, ":").replace(/\s+/g, "");
+  const STS_BY_EXACT = new Map();
+  for (const q of STS) {
+    const k = stsNormName(q.name);
+    if (!STS_BY_EXACT.has(k)) STS_BY_EXACT.set(k, []);
+    STS_BY_EXACT.get(k).push(q);
+  }
+  function lookupStsGuessText(text) {
+    let raw = stsNormName(text);
+    if (!raw) return { raw, questions: [] };
+    // OCR 常把 (+) 的一边吞掉；尽量把尾部修饰符单独拆出来。
+    raw = raw.replace(/\(＋\)$/, "(+)");
+    const direct = STS_BY_EXACT.get(raw);
+    if (direct) return { raw, questions: direct };
+    if (raw.endsWith("(+)") || raw.endsWith("+")) {
+      const b = raw.endsWith("(+)") ? raw.slice(0, -3) : raw.slice(0, -1);
+      for (const suffix of ["(+)", "+", ""]) {
+        const hit = STS_BY_EXACT.get(stsNormName(b + suffix));
+        if (hit) return { raw, questions: hit };
+      }
+      return { raw, questions: [] };
+    }
+    // 基础版写法：优先基础版，其次合并题 (+)（“基础/升级同线索”时基础版也会归到合并题）。
+    for (const suffix of ["", "(+)"]) {
+      const hit = STS_BY_EXACT.get(stsNormName(raw + suffix));
+      if (hit) return { raw, questions: hit };
+    }
+    // 少量 OCR 错字：只在唯一最近、且误差很小时接受。
+    let best = null, bestD = Infinity, second = Infinity;
+    for (const k of STS_BY_EXACT.keys()) {
+      const d = levenshtein(raw, k);
+      if (d < bestD) { second = bestD; bestD = d; best = k; }
+      else if (d < second) second = d;
+    }
+    // 名字容错保持保守：OCR 只读到「形态」这类别的牌名片段时绝不能猜成「拟态」，交给彩格文字兜底。
+    const partialOfOther = [...STS_BY_EXACT.keys()].some(k => k !== raw && k.includes(raw));
+    const maxD = raw.length <= 1 || partialOfOther ? 0 : raw.length <= 4 ? 1 : raw.length <= 8 ? 1 : 2;
+    if (best && bestD <= maxD && bestD < second) return { raw, questions: STS_BY_EXACT.get(best) };
+    return { raw, questions: [] };
+  }
+  async function ocrStsGuessName(imgData, layout, band) {
+    const [y0, y1] = band;
+    const firstX = layout.cols[0][0];
+    const cw = layout.cols[0][1] - firstX + 1;
+    const narrowX = Math.max(0, firstX - Math.round(cw * 1.42));
+    const rects = [
+      [narrowX, y0, Math.max(narrowX + 5, firstX - 3), y1],
+      [0, y0, Math.max(6, firstX - 3), y1],
+    ];
+    let best = { text: "", questions: [] };
+    for (const psm of ["7", "6", "11"]) {
+      try { await ocrChi.setParameters({ tessedit_pageseg_mode: psm, preserve_interword_spaces: "0", tessedit_char_whitelist: "" }); } catch { continue; }
+      for (const rect of rects) {
+        const canvas = makeStsOcrCanvas(imgData, rect);
+        if (!canvas) continue;
+        let data;
+        try { ({ data } = await ocrChi.recognize(canvas, {}, { text: true })); } catch { continue; }
+        const raw = cleanOcrText(data.text);
+        const lines = String(raw).split(/\s+/).filter(Boolean);
+        for (const line of [raw, ...lines.reverse()]) {
+          const m = lookupStsGuessText(line);
+          if (m.questions.length) return { text: m.raw, questions: m.questions };
+          if (!best.text || (data.confidence || 0) > 0) best = { text: raw, questions: [] };
+        }
+      }
+    }
+    return best;
+  }
+  // __STS_TEXT_START__
+  // 猜牌名认不出时的兜底：照样识别每个彩格里的文字，并映射成该维度的选项值。
+  function stsMapOneOcrToken(tok, key, opts) {
+    let t = String(tok || "").replace(/[\s\u3000]+/g, "").replace(/[「」『』“”"'‘’]/g, "")
+      .replace(/＋/g, "+").replace(/（/g, "(").replace(/）/g, ")");
+    if (!t) return null;
+    if (key === "keywords" && t === "不能被打出") return "不能打出";
+    if (key === "cost") {
+      const fixed = t.replace(/[工Il|｜]/g, "1").replace(/[Oo〇]/g, "0").replace(/[Ss]/g, "5").replace(/[Zz]/g, "2");
+      if (opts.includes(fixed)) return fixed;
+      if (/^[xX×✕✖]$/.test(t) && opts.includes("X")) return "X";
+      if (/^不能.*出$/.test(t) && opts.includes("不能打出")) return "不能打出";
+      t = fixed;
+    }
+    let best = null, bestD = Infinity, second = Infinity;
+    for (const o of opts) {
+      const d = levenshtein(t, o);
+      if (d < bestD) { second = bestD; bestD = d; best = o; }
+      else if (d < second) second = d;
+    }
+    const maxD = t.length <= 1 ? 0 : t.length <= 6 ? 1 : 2;
+    return best && bestD <= maxD && bestD < second ? best : null;
+  }
+  function mapStsCellText(raw, key) {
+    const opts = STS_DIM_BY_KEY[key]?.opts || [];
+    const s = cleanOcrText(raw).replace(/[|｜]/g, " ").replace(/[，,、；;]/g, " ").replace(/\s+/g, " ").trim();
+    if (!s) return { values: [], unknown: [] };
+    if (key === "version") {
+      const c = s.replace(/\s+/g, "").replace(/[１]/g, "1").replace(/[２]/g, "2")
+        .replace(/一代/g, "1代").replace(/二代/g, "2代");
+      const values = [];
+      if (/1代/.test(c)) values.push("1代");
+      if (/2代/.test(c)) values.push("2代");
+      return { values: [...new Set(values)], unknown: values.length ? [] : [s] };
+    }
+    const whole = s.replace(/\s+/g, "");
+    const one = stsMapOneOcrToken(whole, key, opts);
+    if (one) return { values: [one], unknown: [] };
+    const values = [], unknown = [];
+    for (const tok of s.split(/\s+/).filter(Boolean)) {
+      const m = stsMapOneOcrToken(tok, key, opts);
+      if (m) { values.push(m); continue; }
+      // 两个值被 OCR 连在一起（如「消耗保留」）时按词表做最长前缀切分
+      let pos = 0, parts = [], ok = true;
+      while (pos < tok.length) {
+        let hit = null;
+        for (const o of opts) if (tok.startsWith(o, pos) && (!hit || o.length > hit.length)) hit = o;
+        if (!hit) { ok = false; break; }
+        parts.push(hit); pos += hit.length;
+      }
+      if (ok && parts.length > 1) values.push(...parts); else unknown.push(tok);
+    }
+    return { values: [...new Set(values)], unknown };
+  }
+  // __STS_TEXT_END__
+  async function ocrStsClueTexts(imgData, layout, band) {
+    const out = {};
+    for (let ci = 0; ci < layout.dimKeys.length; ci++) {
+      const key = layout.dimKeys[ci], [x0, x1] = layout.cols[ci];
+      const canvas = makeStsOcrCanvas(imgData, [x0, band[0], x1, band[1]]);
+      if (!canvas) continue;
+      let best = null, bestScore = -Infinity;
+      // 单行与块模式都读一次，按「对上选项的个数 → 置信度 → 文本长度」择优；多值格在块模式下更完整。
+      for (const psm of ["7", "6", "11"]) {
+        try {
+          await ocrChi.setParameters({ tessedit_pageseg_mode: psm, preserve_interword_spaces: "1", tessedit_char_whitelist: "" });
+          const { data } = await ocrChi.recognize(canvas, {}, { text: true });
+          const t = cleanOcrText(data.text);
+          const m = mapStsCellText(t, key);
+          const conf = Number(data.confidence) || 0;
+          const score = m.values.length * 1000 + (m.unknown.length ? 0 : 40) + conf + Math.min(30, t.length);
+          if (score > bestScore) { bestScore = score; best = { raw: t, ...m }; }
+        } catch {}
+      }
+      out[key] = best || { raw: "", values: [], unknown: [] };
+    }
+    return out;
+  }
+  // __STS_INFER_START__
+  function stsInferFromGuesses(guesses, dimKeys) {
+    const hits = [];
+    let gapRows = 0, gapCells = 0;
+    for (const row of STS) {
+      let okAll = true;
+      const missing = new Set();
+      for (const g of guesses) {
+        let okGuess = false, bestMiss = null;
+        for (const q of g.questions) {
+          let ok = true; const miss = [];
+          for (const key of dimKeys) {
+            const col = g.colors[key];
+            if (col == null) continue;
+            const r = stsObservedConsistent(q, row, key, col);
+            if (!r.ok) { ok = false; break; }
+            if (r.missing) miss.push(key);
+          }
+          if (ok && (!bestMiss || miss.length < bestMiss.length)) { okGuess = true; bestMiss = miss; }
+        }
+        if (!okGuess) { okAll = false; break; }
+        for (const k of bestMiss || []) missing.add(k);
+      }
+      if (!okAll) continue;
+      if (missing.size) { gapRows++; gapCells += missing.size; }
+      hits.push({ row, score: 0, gap: [...missing], i: hits.length });
+    }
+    hits.sort((a, b) => (a.gap.length - b.gap.length) || (a.i - b.i));
+    return { hits, gapRows, gapCells };
+  }
+  // __STS_INFER_END__
+  // __STS_AUTO_START__
+  // 彩格 → 与 MC 相同的三态选项：绿=勾选，红=叉选；费用黄按近似规则，版本黄只可能是「单代↔两代」。
+  // 费用与版本的值集合可能是多值；用 allowed（精确允许集合）保证普通「分析」的结果不误伤。
+  function stsBuildOcrConditions(guesses, dimKeys, costSignatures = [], costByLabel = null, valueSignatures = null) {
+    const acc = Object.fromEntries(dimKeys.map(k => [k, { values: new Set(), ex: new Set() }]));
+    const notes = [], warnings = [];
+    const versionSignatures = [["1代"], ["2代"], ["1代", "2代"]];
+    const costOpts = STS_DIM_BY_KEY.cost.opts;
+    let costRed = false, costYellow = false, versionYellow = false;
+    let costAllowed = null, costSeen = false, versionAllowed = null, versionSeen = false;
+    // 费用按钮只做「图上确定的」：绿/黄格显示的档位勾选，只有红格显示的费用才叉选；其余费用档位不替用户叉。
+    const costChecked = new Set(), costRedValues = new Set();
+    const allowedByKey = {};
+    const intersectAllowed = (current, rowSet) => current == null ? rowSet : new Set([...current].filter(x => rowSet.has(x)));
+    const guessForSig = (key, vals) => key === "owner" ? { owners: vals } : key === "type" ? { types: vals } :
+      key === "rarity" ? { rarities: vals } : key === "keywords" ? { keywords: vals } :
+      key === "status" ? { status: vals } : key === "other" ? { other: vals } : {};
+    const add = (key, color, vals) => {
+      const box = acc[key]; if (!box) return;
+      const target = color === "red" ? box.ex : box.values;
+      for (const v of vals) if (v != null) target.add(String(v));
+    };
+    for (let ri = 0; ri < guesses.length; ri++) {
+      const g = guesses[ri];
+      const questions = Array.isArray(g.questions) ? g.questions : [];
+      if (questions.length) {
+        const costColor = g.colors.cost;
+        if (costColor === "green" || costColor === "yellow" || costColor === "red") {
+          costSeen = true;
+          if (costColor === "yellow") costYellow = true;
+          if (costColor === "red") costRed = true;
+          // 允许的是「整张牌的费用集合」；同一行多个解释取并，不同猜牌行取交。
+          const rowAllowed = new Set();
+          for (const q of questions) for (const sig of costSignatures) {
+            if (stsCostCompare(q, sig) === costColor) rowAllowed.add(sig.costs.join("|"));
+          }
+          for (const q of questions) for (const c of (q.costs || [])) {
+            if (costColor === "red") costRedValues.add(c); else if (costColor === "green" || costColor === "yellow") costChecked.add(c);
+          }
+          costAllowed = intersectAllowed(costAllowed, rowAllowed);
+        }
+        const versionColor = g.colors.version;
+        if (versionColor === "green" || versionColor === "yellow" || versionColor === "red") {
+          versionSeen = true;
+          if (versionColor === "yellow") versionYellow = true;
+          const rowAllowed = new Set();
+          for (const q of questions) for (const sig of versionSignatures) {
+            if (stsDimColor(q, { versions: sig }, "version") === versionColor) rowAllowed.add(sig.join("|"));
+          }
+          versionAllowed = intersectAllowed(versionAllowed, rowAllowed);
+        }
+        // 集合维度：除了给按钮勾/叉，还求「所有猜牌行都满足」的精确值集合族（与费用/版本同样由 allowed 执行）。
+        // 这样绿色格要求集合完全相同，不会把「故障机器人+其他归属」的多归属档案误当成绿色命中。
+        if (valueSignatures) {
+          for (const key of dimKeys) {
+            if (key === "cost" || key === "version") continue;
+            const color = g.colors[key];
+            if (color !== "green" && color !== "red") continue; // 黄格不识别
+            const universe = valueSignatures[key] || [];
+            const rowAllowed = new Set();
+            let any = false;
+            for (const q of questions) {
+              const tv = stsKnown(q, key) ? null : (g.texts?.[key]?.values || []);
+              const guess = stsKnown(q, key) ? q : (tv.length ? guessForSig(key, tv) : null);
+              if (!guess) continue;
+              any = true;
+              for (const sig of universe) if (stsDimColor(guess, guessForSig(key, sig), key) === color) rowAllowed.add(sig.join("|"));
+            }
+            if (any) allowedByKey[key] = intersectAllowed(allowedByKey[key] == null ? null : allowedByKey[key], rowAllowed);
+          }
+        }
+        for (const q of questions) {
+          for (const key of dimKeys) {
+            const color = g.colors[key];
+            if (color !== "green" && color !== "red" && color !== "yellow") continue;
+            if (key === "cost" || key === "version") continue;
+            if (color === "yellow") continue; // 其余维度的黄色：规则不识别，不填
+            const d = STS_DIM_BY_KEY[key];
+            if (!stsKnown(q, key)) {
+              // 档案里这两个稀疏字段还没补，但截图彩格里的文字可能已经读到：照样勾/叉选，未知行由普通分析排到最后。
+              const tv = g.texts?.[key]?.values || [];
+              if (tv.length) add(key, color, tv);
+              else warnings.push(`第${ri + 1}行猜牌「${q.name}」的${d.label}尚未收录且彩格文字未读出，这一格没有自动勾/叉选`);
+              continue;
+            }
+            add(key, color, stsValues(q, key));
+          }
+        }
+      } else {
+        // 猜牌名没认出来：完全不依赖名字，改用该行彩格里的 OCR 文字 + 颜色。
+        const texts = g.texts || {};
+        for (const key of dimKeys) {
+          const color = g.colors[key];
+          if (color !== "green" && color !== "red" && color !== "yellow") continue;
+          const d = STS_DIM_BY_KEY[key];
+          const cell = texts[key];
+          const vals = cell && cell.values ? cell.values : [];
+          if (!vals.length) {
+            if (color !== "yellow" || key === "cost" || key === "version")
+              warnings.push(`第${ri + 1}行猜牌名未识别，且「${d.label}」格文字${cell && cell.raw ? `「${cell.raw}」` : ""}未能对上选项，这一格跳过`);
+            continue;
+          }
+          if (key === "cost") {
+            if (!costByLabel) continue;
+            costSeen = true;
+            if (color === "yellow") costYellow = true;
+            if (color === "red") costRed = true;
+            for (const label of vals) {
+              if (color === "red") costRedValues.add(label); else if (color === "green" || color === "yellow") costChecked.add(label);
+            }
+            const specs = [], seenSpecs = new Set();
+            for (const label of vals) {
+              const rec = costByLabel.get(label);
+              for (const sp of (rec?.costSpecs || [])) {
+                const sk = `${sp.energy}|${sp.star ?? ""}`;
+                if (!seenSpecs.has(sk)) { seenSpecs.add(sk); specs.push(sp); }
+              }
+            }
+            const guessCost = { costSpecs: specs };
+            const rowAllowed = new Set();
+            for (const sig of costSignatures) if (specs.length && stsCostCompare(guessCost, sig) === color) rowAllowed.add(sig.costs.join("|"));
+            costAllowed = intersectAllowed(costAllowed, rowAllowed);
+          } else if (key === "version") {
+            versionSeen = true;
+            if (color === "yellow") versionYellow = true;
+            const rowAllowed = new Set();
+            for (const sig of versionSignatures) if (stsDimColor({ versions: vals }, { versions: sig }, "version") === color) rowAllowed.add(sig.join("|"));
+            versionAllowed = intersectAllowed(versionAllowed, rowAllowed);
+          } else {
+            if (color === "yellow") continue; // 其余维度黄色仍不识别
+            add(key, color, vals);
+            if (valueSignatures) {
+              const rowAllowed = new Set();
+              const guess = guessForSig(key, vals);
+              for (const sig of (valueSignatures[key] || [])) if (stsDimColor(guess, guessForSig(key, sig), key) === color) rowAllowed.add(sig.join("|"));
+              allowedByKey[key] = intersectAllowed(allowedByKey[key] == null ? null : allowedByKey[key], rowAllowed);
+            }
+          }
+        }
+      }
+    }
+    const conds = {};
+    for (const key of dimKeys) {
+      if (key === "cost" || key === "version") continue;
+      const d = STS_DIM_BY_KEY[key];
+      const box = acc[key];
+      let inc = d.opts.filter(x => box.values.has(x));
+      const ex = d.opts.filter(x => box.ex.has(x));
+      const conflict = inc.filter(x => ex.includes(x));
+      inc = inc.filter(x => !ex.includes(x)); // 排除优先；同一选项既被要求相同又被要求不同时按红处理
+      if (conflict.length) warnings.push(`${d.label}：不同猜牌行对「${conflict.join("、")}」既有绿格又有红格，已按排除优先处理`);
+      const allowed = valueSignatures && allowedByKey[key] != null
+        ? (valueSignatures[key] || []).filter(sig => allowedByKey[key].has(sig.join("|"))) : null;
+      if (inc.length || ex.length || allowed) conds[key] = allowed ? { values: inc, ex, allowed } : { values: inc, ex };
+    }
+    const specialCond = (d, allowedKeys, universe) => {
+      const allowed = universe.filter(sig => allowedKeys && allowedKeys.has(sig.join("|")));
+      const values = d.opts.filter(x => allowed.some(sig => sig.includes(x)));
+      const ex = d.opts.filter(x => !allowed.some(sig => sig.includes(x)));
+      return { values, ex, allowed };
+    };
+    if (costSeen) {
+      const allowed = costSignatures.filter(sig => costAllowed && costAllowed.has(sig.costs.join("|"))).map(sig => sig.costs);
+      const values = costOpts.filter(x => costChecked.has(x) && !costRedValues.has(x));
+      const ex = costOpts.filter(x => costRedValues.has(x));
+      conds.cost = { values, ex, allowed };
+      if (!conds.cost.allowed.length) warnings.push("费用线索：所有猜牌行没有共同可取的组合，请核对识图结果");
+    }
+    if (versionSeen) {
+      conds.version = specialCond(STS_DIM_BY_KEY.version, versionAllowed, versionSignatures);
+      if (!conds.version.allowed.length) warnings.push("版本线索：所有猜牌行没有共同可取的版本组合，请核对识图结果");
+    }
+    if (costYellow) notes.push("费用黄色：已按近似规则自动勾选可选费用档位");
+    if (costRed) notes.push("费用红色：已自动叉选同费及近似档位，只保留符合「完全不同」的费用");
+    if (versionYellow) notes.push("版本黄色：只可能是两种情况——猜单代时答案是两代都有；猜两代时答案是一代或二代之一");
+    return { conds, notes, warnings };
+  }
+  // __STS_AUTO_END__
+  function stsGridRaw(layout, seen) {
+    const cmap = { green: "绿", yellow: "黄", red: "红" };
+    return seen.map((r, i) => {
+      const who = r.questions.length ? `（${r.questions.map(q => q.name).join(" / ")}）`
+        : (r.texts ? `（名字未识别；彩格文字→ ${layout.dimKeys.map(k => `${STS_DIM_BY_KEY[k].label}:${r.texts[k]?.values?.join("/") || "∅"}`).join("，")}）` : "");
+      return `第${i + 1}行  ${r.text || "∅"}${who}  ` +
+        layout.dimKeys.map(k => `${STS_DIM_BY_KEY[k].label}:${cmap[r.colors[k]] || "?"}`).join(" | ");
+    }).join("\n");
+  }
+  async function handleStsOcrFile(file) {
+    if (!file) return;
+    if (file.type && file.type.indexOf("image/") !== 0) {
+      state.sts.ocr.error = "不是图片文件：" + (file.name || file.type);
+      state.sts.ocr.status = "识别失败：" + state.sts.ocr.error;
+      render(); return;
+    }
+    if (state.sts.ocr.busy) return;
+    const token = ++ocrRunToken;
+    if (state.sts.ocr.previewUrl) { try { URL.revokeObjectURL(state.sts.ocr.previewUrl); } catch {} }
+    state.conds.sts = {}; state.sts.results = null; state.sts.ocrUsed = false;
+    state.sts.ocr = { ...blankOcr(), busy: true, fileName: file.name || "", status: "正在读取图片…", progress: 0.01 };
+    render();
+    const alive = () => token === ocrRunToken && state.parser === "sts";
+    try {
+      const loaded = await loadImageForOcr(file);
+      if (!alive()) return;
+      state.sts.ocr.previewUrl = loaded.url;
+      render();
+      const img = loaded.img;
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+      const ctx = cv.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const layout = analyzeStsTableLayout(imgData);
+      if (!layout || !layout.mode) {
+        const got = layout && layout.cols ? layout.cols.length : 0;
+        throw new Error(`未识别出猜卡牌彩格线索表：检测到 ${got} 个彩色属性列，应为 7 列（无版本）或 8 列（带版本）。截图需完整包含所有彩色线索格和左侧猜牌名；手动选线索不受影响。`);
+      }
+      if (!alive()) return;
+      state.sts.ocr.kind = layout.mode;
+      state.sts.ocr.layout = layout;
+      setOcrStatus(`识别为猜卡牌线索表：${layout.bands.length} 行 × ${layout.cols.length} 列彩格（${layout.mode === "withVersion" ? "带版本列" : "无版本列 → 按卡牌识别代数"}），准备加载识别模型…`, 0.05);
+      render();
+      await ensureOcrWorkers();
+      if (!alive()) return;
+      setOcrStatus(`识别猜牌名 0/${layout.bands.length}…`, 0.15);
+      const seen = [], notes = [], warnings = [];
+      for (let ri = 0; ri < layout.bands.length; ri++) {
+        if (!alive()) return;
+        const band = layout.bands[ri];
+        const nameInfo = await ocrStsGuessName(imgData, layout, band);
+        const colors = {};
+        const rowLabel = `第${ri + 1}行`;
+        for (let ci = 0; ci < layout.dimKeys.length; ci++) {
+          const key = layout.dimKeys[ci];
+          const [x0, x1] = layout.cols[ci];
+          const color = classifyStsCellColor(imgData, [x0, band[0], x1, band[1]]);
+          colors[key] = color;
+          if (color == null) warnings.push(`${rowLabel} ${STS_DIM_BY_KEY[key].label}：未识别出彩格颜色，这一格已跳过`);
+          else if (color === "yellow") {
+            if (key === "cost") notes.push(`${rowLabel} 费用黄色：已按费用接近规则纳入（都不耗辉星时普通能量差 1；至少一张耗辉星时能量/辉星有一项相同）`);
+            else if (key === "version") notes.push(`${rowLabel} 版本黄色：按单代↔两代规则识别（猜单代→答案两代都有；猜两代→答案是一代或二代之一）`);
+            else notes.push(`${rowLabel} ${STS_DIM_BY_KEY[key].label}黄色：规则不自动识别黄色，此格已忽略`);
+          }
+        }
+        let texts = null;
+        const needCellText = !nameInfo.questions.length || layout.dimKeys.some(k =>
+          (k === "status" || k === "other") && nameInfo.questions.some(q => !stsKnown(q, k)));
+        if (needCellText) {
+          // 名字认不出不再整行作废；档案里状态词/其他效果未收录时也读彩格文字，能对上就照常勾/叉选。
+          texts = await ocrStsClueTexts(imgData, layout, band);
+          if (!alive()) return;
+        }
+        seen.push({ ...nameInfo, colors, texts });
+        if (!nameInfo.questions.length) {
+          const hasText = texts && Object.values(texts).some(t => t.values && t.values.length);
+          warnings.push(`${rowLabel}：猜牌名${nameInfo.text ? `「${nameInfo.text}」` : "（空）"}没有对上卡牌库；` +
+            (hasText ? "这一行改为只按彩格文字和颜色分析（名字不参与）" : "且彩格文字也没能对上选项，这一行无法参与筛选"));
+        }
+        setOcrStatus(`识别猜牌名 ${ri + 1}/${layout.bands.length}…`, 0.15 + 0.85 * (ri + 1) / layout.bands.length);
+      }
+      if (!alive()) return;
+      const usable = seen.filter(x => x.questions.length || (x.texts && Object.values(x.texts).some(t => t.values && t.values.length)));
+      const fallbackCount = usable.filter(x => !x.questions.length).length;
+      const built = stsBuildOcrConditions(usable, layout.dimKeys, STS_COST_SIGNATURES, STS_BY_COST, STS_VALUE_SIGNATURES);
+      const condCount = Object.keys(built.conds).length;
+      const modeText = layout.mode === "withVersion" ? "带版本列：逐格比较版本线索" : "无版本列：版本按卡牌识别，同一牌两代都有则标 1代+2代";
+      const summary = `${usable.length} 行猜牌${fallbackCount ? `（${fallbackCount} 行名字未识别→按彩格文字兜底）` : ""} · ${layout.cols.length} 列彩格（${layout.mode === "withVersion" ? "带版本" : "无版本→按卡牌识别代数"}）`;
+      notes.unshift(modeText);
+      notes.push(...built.notes); warnings.push(...built.warnings);
+      state.sts.ocr.busy = false; state.sts.ocr.done = true; state.sts.ocr.progress = 1; state.sts.ocr.error = "";
+      state.sts.ocr.notes = notes; state.sts.ocr.warnings = warnings;
+      state.sts.ocr.rawText = stsGridRaw(layout, seen);
+      state.sts.ocr.resultSummary = summary;
+      state.sts.ocr.status = `已完成：猜牌 ${layout.bands.length} 行 × ${layout.cols.length} 列彩格（${layout.mode === "withVersion" ? "带版本" : "无版本"}）；${usable.length} 行可用` +
+        (fallbackCount ? `（其中 ${fallbackCount} 行名字未识别，已按彩格文字兜底）` : "");
+      state.sts.results = null; state.sts.ocrUsed = false;
+      if (usable.length && condCount) {
+        // 与 MC 解析器一致：把颜色翻译成下方三态选项（绿=勾选，红=叉选，费用黄=勾选可选费用档位），再走普通「分析」。
+        state.conds.sts = built.conds;
+        state.sts.ocr.status += `；已自动勾选/叉选 ${condCount} 项线索`;
+        render();
+        runStsAnalysis();
+        document.getElementById("results")?.scrollIntoView({ block: "start", behavior: "smooth" });
+      } else if (usable.length) {
+        state.sts.ocr.status += "；没有可自动填入的线索（可能全是黄色）";
+        render();
+      } else {
+        state.sts.ocr.status += "；没有可用猜牌行";
+        render();
+      }
+    } catch (err) {
+      if (!alive()) return;
+      const o = state.sts.ocr;
+      o.busy = false; o.done = false; o.progress = 0;
+      let emsg = String((err && err.message) || err);
+      if (OCR_IS_FILE && /Worker|fetch|Failed|NetworkError|加载|Load/i.test(emsg)) {
+        emsg += "。本地直接双击打开（file://）时需联网从线上网页加载识图模型；若网络不通，请在项目目录运行 node serve.mjs 后访问 http://127.0.0.1:8080/mc-solver.html";
+      }
+      o.error = emsg; o.status = "识别失败：" + o.error; o.notes = []; o.warnings = [];
+      render();
+    }
+  }
+  function renderStsOcrBox() {
+    const o = state.sts.ocr;
+    const sec = el("section", "ocr-sec");
+    const head = el("div", "dimhead");
+    head.append(el("span", "name", "截图识图"));
+    const st = el("span", "state", o.busy ? "识别中" : o.done ? `已识别 · ${o.layout ? (o.layout.mode === "withVersion" ? "带版本列" : "无版本列") : ""}` : "未上传");
+    if (o.done) st.classList.add("set");
+    head.append(st); sec.append(head);
+    const drop = el("div", "ocr-drop");
+    const input = el("input"); input.type = "file"; input.accept = "image/*"; input.id = "stsOcrFile";
+    input.style.position = "absolute"; input.style.width = "1px"; input.style.height = "1px"; input.style.opacity = "0"; input.style.pointerEvents = "none";
+    input.disabled = !!o.busy;
+    input.onchange = () => { const f = input.files && input.files[0]; if (f) handleStsOcrFile(f); };
+    drop.append(input);
+    drop.ondragover = e => { if (o.busy) return; e.preventDefault(); drop.classList.add("drag"); };
+    drop.ondragleave = () => drop.classList.remove("drag");
+    drop.ondrop = e => {
+      e.preventDefault(); drop.classList.remove("drag"); if (o.busy) return;
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleStsOcrFile(f);
+    };
+    if (o.previewUrl) {
+      const wrap = el("label", "ocr-preview-wrap" + (o.busy ? " busy" : ""));
+      wrap.htmlFor = "stsOcrFile";
+      const img = el("img", "ocr-preview"); img.src = o.previewUrl; img.alt = o.fileName || "截图预览";
+      wrap.title = o.busy ? "" : "点击更换截图，或把新截图拖到这里";
+      wrap.append(img); drop.append(wrap);
+    } else if (!o.busy) {
+      const label = el("label", "ocr-btn", "选择截图 / 相册"); label.htmlFor = "stsOcrFile"; drop.append(label);
+    }
+    if (o.busy) {
+      const bar = el("div", "ocr-progress"); bar.id = "stsOcrProgress";
+      const fill = el("i"); fill.style.width = Math.round((o.progress || 0) * 100) + "%"; bar.append(fill); drop.append(bar);
+    } else {
+      const status = el("div", "ocr-status" + (o.error ? " err" : "")); status.id = "stsOcrStatus";
+      status.textContent = o.error ? "识别失败：" + o.error : (o.status || "上传猜卡牌的彩格线索截图：7 列（无版本）或 8 列（含版本）都能识别；首次约加载 15 MB 本地模型。");
+      drop.append(status);
+    }
+    if ((o.notes && o.notes.length) || (o.warnings && o.warnings.length)) {
+      const notes = el("div", "ocr-notes");
+      for (const n of o.notes || []) notes.append(el("div", /黄色/.test(n) ? "y" : "g", n));
+      for (const w of o.warnings || []) notes.append(el("div", "w", "需核对：" + w));
+      drop.append(notes);
+    }
+    if (o.done) {
+      drop.append(el("div", "ocr-notes", "已按 MC 解析器的方式自动填下方选项：绿色=勾选，红色=叉选；费用黄色按「普通费用差 1 / 耗辉星只对上一项」识别，版本黄色只在「单代↔两代」两种情况出现，其余黄色忽略。猜牌名认不出时仍会按彩格文字和颜色照样分析，名字不参与。没有版本列的表格会在结果卡片上按卡牌标出 1代 / 2代 / 1代+2代。"));
+      if (o.rawText) {
+        const det = el("details");
+        det.append(el("summary", "ocr-hint", "查看识别文本与颜色（可校对）"));
+        det.append(el("pre", "ocr-raw", o.rawText));
+        drop.append(det);
+      }
+    }
+    sec.append(drop);
+    return sec;
+  }
+  function handleActiveOcrFile(f) {
+    if (state.parser === "sts") handleStsOcrFile(f); else handleOcrFile(f);
+  }
   document.addEventListener("paste", e => {
     const items = (e.clipboardData && e.clipboardData.items) || [];
     for (const it of items) {
       if (it.type && it.type.indexOf("image/") === 0) {
         const f = it.getAsFile();
-        if (f) { e.preventDefault(); handleOcrFile(f); break; }
+        if (f) { e.preventDefault(); handleActiveOcrFile(f); break; }
       }
     }
   });
@@ -1725,11 +2851,43 @@
 
   // ---------- 主渲染 ----------
   const app = document.getElementById("app");
+  function renderTabs() {
+    const tabs = document.getElementById("tabs");
+    if (state.parser === "sts") {
+      tabs.innerHTML = '<button type="button" data-tab="sts" class="on">猜卡牌</button>';
+    } else {
+      tabs.innerHTML = '<button type="button" data-tab="mobs" class="on">猜生物</button><button type="button" data-tab="items">猜物品</button><button type="button" data-tab="blocks">猜方块</button><button type="button" data-tab="all">全部</button>';
+    }
+  }
+  function renderStsPage() {
+    app.append(renderStsOcrBox());
+    const lg = el("div", "sts-legend");
+    lg.innerHTML = '<span><i class="dot g"></i>绿：相同</span><span><i class="dot y"></i>黄：费用近似 / 版本单双代识别，其余忽略</span><span><i class="dot r"></i>红：不同</span><span class="sp"></span><span>升级 <b>＋</b></span><span>基础/升级同线索 <b>(+)</b></span>';
+    app.append(lg);
+    for (const d of STS_DIMS) {
+      const sec = el("section", "dim");
+      sec.dataset.key = d.key;
+      const head = el("div", "dimhead");
+      head.append(el("span", "name", d.label), el("span", "state", "未填"));
+      sec.append(head, multiControl("sts", d));
+      app.append(sec);
+    }
+    refreshSummaries();
+    renderStsResults();
+  }
   function render() {
+    document.documentElement.dataset.parser = state.parser;
+    renderTabs();
     app.innerHTML = "";
-    for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.tab === state.tab);
-    document.getElementById("metaInfo").textContent =
-      `基准 ${DATA.meta?.baseVersion ?? "?"} · ${VER.length} 版本`;
+    for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", state.parser === "sts" ? b.dataset.tab === "sts" : b.dataset.tab === state.tab);
+    if (state.parser === "sts") {
+      document.getElementById("appTitle").textContent = "杀戮尖塔猜谜解析器";
+      document.getElementById("metaInfo").textContent = `数据 ${DATA.stsMeta?.dataVersion ?? "?"} · ${STS.length} 条线索`;
+      renderStsPage();
+      return;
+    }
+    document.getElementById("appTitle").textContent = "MC 猜谜解析器";
+    document.getElementById("metaInfo").textContent = `基准 ${DATA.meta?.baseVersion ?? "?"} · ${VER.length} 版本`;
     if (state.tab === "all") {
       renderAllTab();
       refreshSummaries();
@@ -1756,23 +2914,95 @@
 
   document.getElementById("tabs").onclick = e => {
     const b = e.target.closest("button[data-tab]");
-    if (!b) return;
+    if (!b || state.parser === "sts") return;
     state.tab = b.dataset.tab;
     state.results = null;
     render();
     window.scrollTo({ top: 0 });
   };
   document.getElementById("btnRun").onclick = () => {
-    if (state.tab === "all") runAll(); else runAnalysis(state.tab);
+    if (state.parser === "sts") runStsAnalysis();
+    else if (state.tab === "all") runAll(); else runAnalysis(state.tab);
     document.getElementById("results")?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
   document.getElementById("btnReset").onclick = () => {
     ocrRunToken++;
+    if (state.parser === "sts") {
+      state.conds.sts = {};
+      if (state.sts.ocr.previewUrl) { try { URL.revokeObjectURL(state.sts.ocr.previewUrl); } catch {} }
+      state.sts.ocr = blankOcr();
+      state.sts.results = null; state.sts.ocrUsed = false;
+      render();
+      window.scrollTo({ top: 0 });
+      return;
+    }
     state.conds[state.tab] = {};
     state.ocr = blankOcr();
     state.results = null;
     render();
   };
+  // ---------- 「切换」弹窗、解析器记忆 ----------
+  const modal = document.getElementById("parserModal");
+  const modalDialog = modal.querySelector(".modal-dialog");
+  const btnSwitch = document.getElementById("btnSwitch");
+  function syncModalCards() {
+    for (const card of modal.querySelectorAll("[data-parser-pick]")) {
+      const on = card.dataset.parserPick === state.parser;
+      card.classList.toggle("current", on);
+      if (on) card.setAttribute("aria-current", "true"); else card.removeAttribute("aria-current");
+      const cur = card.querySelector(".pc-current"); if (cur) cur.hidden = !on;
+    }
+  }
+  function openSwitchModal() {
+    state.modalOpen = true; syncModalCards();
+    modal.hidden = false; modal.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => {
+      const cur = modal.querySelector(`[data-parser-pick="${state.parser}"]`) || modalDialog;
+      try { cur.focus({ preventScroll: true }); } catch {}
+    });
+  }
+  function closeSwitchModal(refocus = true) {
+    if (!state.modalOpen && modal.hidden) return;
+    state.modalOpen = false; modal.hidden = true; modal.setAttribute("aria-hidden", "true");
+    if (refocus) { try { btnSwitch.focus({ preventScroll: true }); } catch {} }
+  }
+  function switchParser(pick) {
+    if (pick !== "mc" && pick !== "sts") return;
+    if (pick === state.parser) { closeSwitchModal(); return; }
+    ocrRunToken++;
+    for (const key of ["ocr", "sts"]) {
+      const old = key === "ocr" ? state.ocr : state.sts.ocr;
+      if (old.busy) {
+        if (old.previewUrl) { try { URL.revokeObjectURL(old.previewUrl); } catch {} }
+        const fresh = blankOcr();
+        if (key === "ocr") state.ocr = fresh; else state.sts.ocr = fresh;
+      }
+    }
+    state.parser = pick;
+    try { localStorage.setItem(PARSER_KEY, pick); } catch {}
+    closeSwitchModal(false);
+    render();
+    window.scrollTo({ top: 0 });
+  }
+  btnSwitch.onclick = openSwitchModal;
+  document.getElementById("modalClose").onclick = () => closeSwitchModal();
+  modal.addEventListener("click", e => {
+    if (e.target.closest("[data-modal-close]")) { closeSwitchModal(); return; }
+    const pick = e.target.closest("[data-parser-pick]");
+    if (pick) switchParser(pick.dataset.parserPick);
+  });
+  document.addEventListener("keydown", e => {
+    if (!state.modalOpen) return;
+    if (e.key === "Escape") { e.preventDefault(); closeSwitchModal(); return; }
+    if (e.key === "Tab") {
+      const fs = [...modal.querySelectorAll('button:not([disabled]):not([hidden])')];
+      if (!fs.length) return;
+      const first = fs[0], last = fs[fs.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  syncModalCards();
   render();
 })();
 </script>
